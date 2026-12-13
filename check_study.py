@@ -96,6 +96,42 @@ def check(folder):
             assert (peak,span(events,edges))==(a['peak'],a['span'])
             if arm!='oracle':assert a['feasible']==(peak<=row['budget'])
             proof.append({'seed':t['seed'],'fraction':row['fraction'],'arm':arm,'peak':peak,'event_ids':witness})
+    summary=json.loads((folder/'summary.json').read_text())
+    deltas=[];clusters=[]
+    for seed in range(64):
+        group=[]
+        for r in rows:
+            if r['seed']!=seed:continue
+            a,b=r['candidate'],r['baseline']
+            expected=(a['span']-b['span'])/r['oracle']['span'] if a['feasible'] and b['feasible'] else None
+            assert r['normalized_delta']==expected
+            if expected is not None:group.append(expected);deltas.append(expected)
+        if group:clusters.append(sum(group)/len(group))
+    assert summary['joint_feasible']==len(deltas)
+    assert summary['candidate_failures']==sum(not r['candidate']['feasible'] for r in rows)
+    assert summary['baseline_failures']==sum(not r['baseline']['feasible'] for r in rows)
+    assert summary['primary_mean']==(sum(clusters)/len(clusters) if clusters else None)
+    import random,math
+    rng=random.Random(8173)
+    if clusters:
+        samples=sorted(sum(clusters[rng.randrange(len(clusters))] for _ in range(len(clusters)))/len(clusters) for _ in range(10000))
+        ci=[]
+        for q in [.025,.975]:
+            pos=9999*q;lo=math.floor(pos);hi=math.ceil(pos)
+            ci.append(samples[lo]+(samples[hi]-samples[lo])*(pos-lo))
+        assert summary['bootstrap_ci']==ci
+    for key,test in [('wins',lambda x:x < -1e-12),('ties',lambda x:abs(x)<=1e-12),('losses',lambda x:x > 1e-12)]:
+        assert summary[key]==sum(test(x) for x in deltas)
+    # Exhaustive closed-subset reference for a two-leaf control, all three orders.
+    tiny={'nodes':[{'id':0,'scratch':10,'output':2,'pre':1,'post':1,'children':[1,2]},
+        {'id':1,'scratch':7,'output':3,'pre':1,'post':1,'leaf_work':1,'children':[]},
+        {'id':2,'scratch':5,'output':4,'pre':1,'post':1,'leaf_work':1,'children':[]}]}
+    for mode in 'PLR':
+        ev,ed=graph(tiny,{'0':mode});best=0
+        for mask in range(1<<len(ev)):
+            if all(not (mask>>b&1) or (mask>>a&1) for a,b in ed):
+                best=max(best,sum(e['delta'] for e in ev if mask>>e['id']&1))
+        assert closure(ev,ed)[0]==best
     (folder/'witnesses.json').write_text(json.dumps(proof,indent=2)+'\n')
     print('Independent event graphs: 576 plan peaks, spans and closed witnesses; 64 x 2187 oracle pairs verified')
 

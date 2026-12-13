@@ -1,0 +1,16 @@
+{
+  "cases": 192,
+  "trees": 64,
+  "joint_feasible": 191,
+  "candidate_failures": 0,
+  "baseline_failures": 1,
+  "cluster_count": 64,
+  "primary_mean": -0.14844405851184356,
+  "bootstrap_ci": [
+    -0.1822222790366016,
+    -0.11655591345853683
+  ],
+  "wins": 108,
+  "ties": 35,
+  "losses": 48
+}

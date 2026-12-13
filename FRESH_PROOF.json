@@ -1,0 +1,17 @@
+{
+  "records.json": {
+    "sha256": "1f3d2be26a00664f3c5628daa0863bbe41a97d6839892a8bd39cec476073c993",
+    "bytes": 301743,
+    "fresh_equal": true
+  },
+  "summary.json": {
+    "sha256": "26955bfa51680946a136a1f5df5e0355cfe13b9b8ba9f91d18783a936b6cada4",
+    "bytes": 295,
+    "fresh_equal": true
+  },
+  "witnesses.json": {
+    "sha256": "0a339202a7d5c002445f589d3b15b9e71ae7d3b419996ce8dc03987c2de2f7b5",
+    "bytes": 164221,
+    "fresh_equal": true
+  }
+}

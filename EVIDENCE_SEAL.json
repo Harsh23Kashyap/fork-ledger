@@ -1,0 +1,12 @@
+{
+  "PROTOCOL.md": "e7d07174a0f60f68ef8c1f164691d001e7434bf603da3a77831b0d91e09746de",
+  "generate_inputs.py": "4888c999903d3de7fea0b34459a44240b77038757a4805395490753ba29570a8",
+  "inputs/trees.json": "f85213753dfcf50fd307f0a45bac0c35374b84ddec508dfa40df4a1a6ce0a833",
+  "study.py": "a2bb81d60542463bdb283ae387ccce7531ea2d9e6e07aba2daafa87b2cdaaafb",
+  "check_study.py": "898803f9a3100ede25e2a264cd2046621522fa0c0399f45d840221afc2ebf016",
+  "results/first/records.json": "1f3d2be26a00664f3c5628daa0863bbe41a97d6839892a8bd39cec476073c993",
+  "results/first/summary.json": "26955bfa51680946a136a1f5df5e0355cfe13b9b8ba9f91d18783a936b6cada4",
+  "results/first/witnesses.json": "0a339202a7d5c002445f589d3b15b9e71ae7d3b419996ce8dc03987c2de2f7b5",
+  "FRESH_PROOF.json": "f819981e714df2ce811eb22c7f174552af89557212c25c78d37fc7cc57162e63",
+  "FINDINGS.md": "f8174804735e53b4ba5c47344b70019bd0f05ae7b459c0a0936edfc95036e33d"
+}

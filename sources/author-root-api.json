@@ -1,0 +1,386 @@
+[
+  {
+    "name": ".clang-format",
+    "path": ".clang-format",
+    "sha": "2c14929e987bb0b103ef191680024c55da023ad8",
+    "size": 1916,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.clang-format?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.clang-format",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/2c14929e987bb0b103ef191680024c55da023ad8",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.clang-format",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.clang-format?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/2c14929e987bb0b103ef191680024c55da023ad8",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.clang-format"
+    }
+  },
+  {
+    "name": ".clang-tidy",
+    "path": ".clang-tidy",
+    "sha": "3389b4caf27e323c07f1b3c779b4446258ee98ed",
+    "size": 734,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.clang-tidy?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.clang-tidy",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/3389b4caf27e323c07f1b3c779b4446258ee98ed",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.clang-tidy",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.clang-tidy?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/3389b4caf27e323c07f1b3c779b4446258ee98ed",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.clang-tidy"
+    }
+  },
+  {
+    "name": ".cppcheck-suppress",
+    "path": ".cppcheck-suppress",
+    "sha": "0bec061805ecdbf932a532242a6e8de9c3ba32b8",
+    "size": 219,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.cppcheck-suppress?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.cppcheck-suppress",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/0bec061805ecdbf932a532242a6e8de9c3ba32b8",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.cppcheck-suppress",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.cppcheck-suppress?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/0bec061805ecdbf932a532242a6e8de9c3ba32b8",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.cppcheck-suppress"
+    }
+  },
+  {
+    "name": ".github",
+    "path": ".github",
+    "sha": "1a3473cc7471d1937e0d935993dc5d3903c6bef8",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.github?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/.github",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/1a3473cc7471d1937e0d935993dc5d3903c6bef8",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.github?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/1a3473cc7471d1937e0d935993dc5d3903c6bef8",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/.github"
+    }
+  },
+  {
+    "name": ".gitignore",
+    "path": ".gitignore",
+    "sha": "babbbab66251d5a5830bbef443b83dff8255730f",
+    "size": 344,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.gitignore?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.gitignore",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/babbbab66251d5a5830bbef443b83dff8255730f",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.gitignore",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.gitignore?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/babbbab66251d5a5830bbef443b83dff8255730f",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.gitignore"
+    }
+  },
+  {
+    "name": ".gitmodules",
+    "path": ".gitmodules",
+    "sha": "e98e851f073de3ab051bdc118f2c03cb0148f924",
+    "size": 487,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.gitmodules?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.gitmodules",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/e98e851f073de3ab051bdc118f2c03cb0148f924",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.gitmodules",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.gitmodules?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/e98e851f073de3ab051bdc118f2c03cb0148f924",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.gitmodules"
+    }
+  },
+  {
+    "name": ".sanitizer-blacklist",
+    "path": ".sanitizer-blacklist",
+    "sha": "fc6906c9f4e7b7bf1a61d41d77b9a0eb49088c64",
+    "size": 83,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.sanitizer-blacklist?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.sanitizer-blacklist",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/fc6906c9f4e7b7bf1a61d41d77b9a0eb49088c64",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.sanitizer-blacklist",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.sanitizer-blacklist?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/fc6906c9f4e7b7bf1a61d41d77b9a0eb49088c64",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.sanitizer-blacklist"
+    }
+  },
+  {
+    "name": ".valgrind-suppress",
+    "path": ".valgrind-suppress",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.valgrind-suppress?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.valgrind-suppress",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/.valgrind-suppress",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/.valgrind-suppress?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/.valgrind-suppress"
+    }
+  },
+  {
+    "name": "CITATION.cff",
+    "path": "CITATION.cff",
+    "sha": "c0fffa518dd382fd8c022d68dde333c019ea6118",
+    "size": 1788,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/CITATION.cff?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/CITATION.cff",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/c0fffa518dd382fd8c022d68dde333c019ea6118",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/CITATION.cff",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/CITATION.cff?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/c0fffa518dd382fd8c022d68dde333c019ea6118",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/CITATION.cff"
+    }
+  },
+  {
+    "name": "CMakeLists.txt",
+    "path": "CMakeLists.txt",
+    "sha": "1cb13de29fc4a7fe6897ef84186634192fdaa347",
+    "size": 11313,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/CMakeLists.txt?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/CMakeLists.txt",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/1cb13de29fc4a7fe6897ef84186634192fdaa347",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/CMakeLists.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/CMakeLists.txt?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/1cb13de29fc4a7fe6897ef84186634192fdaa347",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/CMakeLists.txt"
+    }
+  },
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "sha": "cd090647ee7418700a660135472dd879121de192",
+    "size": 1100,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/LICENSE?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/LICENSE",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/cd090647ee7418700a660135472dd879121de192",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/LICENSE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/LICENSE?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/cd090647ee7418700a660135472dd879121de192",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/LICENSE"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "c04890a25e3d2cad16bd33e82f79508aa034b4a9",
+    "size": 5616,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/README.md?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/README.md",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/c04890a25e3d2cad16bd33e82f79508aa034b4a9",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/README.md?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/c04890a25e3d2cad16bd33e82f79508aa034b4a9",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/README.md"
+    }
+  },
+  {
+    "name": "analysis",
+    "path": "analysis",
+    "sha": "44ca6075d6ddd89d88d2d887c8095f9b392fce5b",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/analysis?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/analysis",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/44ca6075d6ddd89d88d2d887c8095f9b392fce5b",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/analysis?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/44ca6075d6ddd89d88d2d887c8095f9b392fce5b",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/analysis"
+    }
+  },
+  {
+    "name": "benchmark",
+    "path": "benchmark",
+    "sha": "46fd2ee21a9142815f17e5a487185e3a9067f342",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/benchmark?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/benchmark",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/46fd2ee21a9142815f17e5a487185e3a9067f342",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/benchmark?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/46fd2ee21a9142815f17e5a487185e3a9067f342",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/benchmark"
+    }
+  },
+  {
+    "name": "cmake",
+    "path": "cmake",
+    "sha": "86ed4600f5616053a44a567c2f264317b566d32f",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/cmake?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/cmake",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/86ed4600f5616053a44a567c2f264317b566d32f",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/cmake?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/86ed4600f5616053a44a567c2f264317b566d32f",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/cmake"
+    }
+  },
+  {
+    "name": "determinism",
+    "path": "determinism",
+    "sha": "eea84b8c3aea84b82ed5813230fccea2f9ccdef3",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/determinism?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/determinism",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/eea84b8c3aea84b82ed5813230fccea2f9ccdef3",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/determinism?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/eea84b8c3aea84b82ed5813230fccea2f9ccdef3",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/determinism"
+    }
+  },
+  {
+    "name": "eval",
+    "path": "eval",
+    "sha": "47f11045806334adfad2fe9749dd89af93a73bb0",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/eval?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/eval",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/47f11045806334adfad2fe9749dd89af93a73bb0",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/eval?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/47f11045806334adfad2fe9749dd89af93a73bb0",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/eval"
+    }
+  },
+  {
+    "name": "example.gif",
+    "path": "example.gif",
+    "sha": "5553aa9a26e713cfdcf484c77019392d9fbfb708",
+    "size": 856554,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/example.gif?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/example.gif",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/5553aa9a26e713cfdcf484c77019392d9fbfb708",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/example.gif",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/example.gif?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/5553aa9a26e713cfdcf484c77019392d9fbfb708",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/example.gif"
+    }
+  },
+  {
+    "name": "examples",
+    "path": "examples",
+    "sha": "c1234ac991ae32b0514607ef7ae6c7fe59452e5d",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/examples?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/examples",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/c1234ac991ae32b0514607ef7ae6c7fe59452e5d",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/examples?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/c1234ac991ae32b0514607ef7ae6c7fe59452e5d",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/examples"
+    }
+  },
+  {
+    "name": "include",
+    "path": "include",
+    "sha": "a0db2b0a075c65657e0f914c69a40727a06ea0ff",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/include?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/include",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/a0db2b0a075c65657e0f914c69a40727a06ea0ff",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/include?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/a0db2b0a075c65657e0f914c69a40727a06ea0ff",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/include"
+    }
+  },
+  {
+    "name": "minimal-example",
+    "path": "minimal-example",
+    "sha": "9db534406a27175f1f8f55f3434332a3daa5d10c",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/minimal-example?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/minimal-example",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/9db534406a27175f1f8f55f3434332a3daa5d10c",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/minimal-example?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/9db534406a27175f1f8f55f3434332a3daa5d10c",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/minimal-example"
+    }
+  },
+  {
+    "name": "pbbs",
+    "path": "pbbs",
+    "sha": "3eef2f61c685b21efdf78a466e34df7975b0647f",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/pbbs?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/pbbs",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/3eef2f61c685b21efdf78a466e34df7975b0647f",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/pbbs?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/3eef2f61c685b21efdf78a466e34df7975b0647f",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/pbbs"
+    }
+  },
+  {
+    "name": "requirements.txt",
+    "path": "requirements.txt",
+    "sha": "ed7b5346edb169f87f1466b2139682dbe02c4082",
+    "size": 31,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/requirements.txt?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/requirements.txt",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/ed7b5346edb169f87f1466b2139682dbe02c4082",
+    "download_url": "https://raw.githubusercontent.com/nyu-parcour/scheduler-augmentation/master/requirements.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/requirements.txt?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/blobs/ed7b5346edb169f87f1466b2139682dbe02c4082",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/blob/master/requirements.txt"
+    }
+  },
+  {
+    "name": "test",
+    "path": "test",
+    "sha": "0c5700581014bd70028ed305d06d643d2461eea4",
+    "size": 0,
+    "url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/test?ref=master",
+    "html_url": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/test",
+    "git_url": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/0c5700581014bd70028ed305d06d643d2461eea4",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/contents/test?ref=master",
+      "git": "https://api.github.com/repos/nyu-parcour/scheduler-augmentation/git/trees/0c5700581014bd70028ed305d06d643d2461eea4",
+      "html": "https://github.com/nyu-parcour/scheduler-augmentation/tree/master/test"
+    }
+  }
+]

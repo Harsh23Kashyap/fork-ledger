@@ -1,0 +1,33 @@
+{
+  "author_repository": "https://github.com/nyu-parcour/scheduler-augmentation",
+  "head": "e89af5563c0417c5c87faa799e3196d954183e74",
+  "branch": "master",
+  "warning": "Development branch dynamic interface; not paper spaa26 branch. No 80-core benchmark reproduced.",
+  "read_files": {
+    "include/parlay/vertices/space_vertex.h": "cf2ceba52fe3e1dfa867ceaf11564b593568d01d10257cd75b31d261118c5f26",
+    "minimal-example/README.md": "430a5ab74d059646a0428d2a0fefe3e7a4e2eb439c699fd9edd36e6c1178da34",
+    "minimal-example/main.cpp": "ec6dc86bd2b34f0bbfdda18148e5b65bff387511fee44fda007ad8b669c0a761",
+    "minimal-example/Makefile": "83f3761d10a05e84bcba5cf8b882aa141a3b8dc459a04d9a3c1c373e9db8fc95",
+    "README.md": "c25c1cd40f0970df5bed72d79f4dfeebcd2fff1a95d18bcdd2c24cdff762eb42",
+    "LICENSE": "4ae228b835015b9cadd76f3ba31bc05918b97448972d33582b1275ddc84bcb08",
+    "CMakeLists.txt": "572639ca616c310a9d741ac80cf8276216a0aafc2632b75f0accf3e091cfd4c3",
+    ".gitmodules": "d0e78abd2129699a25674e5febd8b37c2ca995e083d16daa2e4d092e89b0d6c3"
+  },
+  "build": {
+    "command": "make CXX=clang++",
+    "exit": 0,
+    "compiler_flags": "-O2 -std=c++17 -I../include -pthread"
+  },
+  "smoke": {
+    "command": "PARLAY_NUM_THREADS=2 ./fib 26 100",
+    "exit": 0,
+    "fib_result": 121393,
+    "expected": 121393,
+    "workers": 2,
+    "single_run_elapsed_ms": 0.508,
+    "single_run_work_ms": 0.875,
+    "single_run_burdened_span_ms": 0.731,
+    "performance_claim": false
+  },
+  "figure_review": "Rendered page 6 inspected: Figures 6/7/8, signed delta and worst-case prefix; Figure 7 yields sinf19,gross10."
+}

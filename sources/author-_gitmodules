@@ -1,0 +1,13 @@
+[submodule "include/spdlog"]
+	path = include/spdlog
+	url = https://github.com/gabime/spdlog.git
+[submodule "pbbs/PAM"]
+	path = pbbs/PAM
+	url = https://github.com/cmuparlay/PAM.git
+[submodule "pbbs/benchmarks/comparisonSort/ips4o/ips4oRepository"]
+	path = pbbs/benchmarks/comparisonSort/ips4o/ips4oRepository
+	url = https://github.com/ips4o/ips4o.git
+[submodule "pbbs/nyu-parcour-PAM"]
+	path = pbbs/PAM-gc-optimization
+	url = https://github.com/nyu-parcour/PAM.git
+	branch = parsweep_exp

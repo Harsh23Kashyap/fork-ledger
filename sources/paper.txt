@@ -1,0 +1,1127 @@
+                                                      Scheduler Augmentation
+         A Lightweight, Customizable, Low-Cost Profiling Technique for Fork-Join Parallel Programs
+                   Sam Westrick∗                                    Darshan Dinesh Kumar∗                                 Seong-Heon Jung∗
+              s.westrick@nyu.edu                                         dd3888@nyu.edu                                    jung.s@nyu.edu
+              New York University                                       New York University                              New York University
+            New York, New York, USA                                   New York, New York, USA                          New York, New York, USA
+Abstract                                                                                Keywords
+For performance analysis, optimization, and debugging, it is of-                        work-stealing, scheduling, fork-join, parallelism, lightweight li-
+ten useful to abstract away the low-level details of how a parallel                     braries, profiling
+program is scheduled, and instead focus on the logical structure
+                                                                                        ACM Reference Format:
+of the program’s execution in the form of a computation graph
+                                                                                        Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung. 2026. Sched-
+(a.k.a. “the dag”). However, existing tools for dynamic computation                     uler Augmentation: A Lightweight, Customizable, Low-Cost Profiling Tech-
+graph analysis are tightly integrated with specific compilers and                       nique for Fork-Join Parallel Programs. In 38th ACM Symposium on Paral-
+run-time systems, making them difficult to use in conjunction with                      lelism in Algorithms and Architectures (SPAA ’26), July 06–10, 2026, London,
+lightweight scheduling libraries.                                                       United Kingdom. ACM, New York, NY, USA, 16 pages. https://doi.org/10.
+   We propose scheduler augmentation to address this gap. Our                           1145/3816782.3819212
+approach is to add a vertex interface to the scheduler, enabling it
+to explicitly track vertices in the computation graph. Users then
+                                                                                        1    Introduction
+provide their own definitions of vertex-local data and specify how
+this data should be updated, locally, at forks and joins. We show                       Numerous languages and libraries provide a scheduler to dynami-
+that scheduler augmentation can encode a wide variety of inter-                         cally map parallel tasks onto processors, enabling the programmer
+esting features, including work and span profiling, space profiling,                    to focus on algorithmic concerns and express parallelism at a higher
+and granularity analysis. We specifically consider two case studies:                    level of abstraction. In this general approach, it is possible for a
+(1) identifying subcomputations that are too fine-grained to benefit                    programmer to debug and optimize their program in a schedule-
+from parallelism, and (2) optimizing an application’s worst-case                        oblivious manner: rather than considering the low-level details of
+memory high-water mark.                                                                 how tasks are scheduled onto processors, they instead focus on the
+   We describe how to implement scheduler augmentation as an                            logical structure of the program’s execution, often in the form of a
+extension to standard work-stealing schedulers, and implement our                       computation graph or “dag.”
+approach in ParlayLib, a lightweight scheduling library for C++. No-                       The unifying abstraction of the computation graph has fostered
+tably, our implementation requires no changes to the compiler. In                       a rich ecosystem of schedule-oblivious analysis tools and program-
+an evaluation across 30 benchmarks from PBBS and ParlayLib, we                          ming features. The CilkView [17] and CilkProf [30] tools can make
+show that typical augmentations have very little cost: we measure                       accurate predictions about the running times and scalability of par-
+on average less than 3% overhead across all processor counts (be-                       allel executions using data collected from just a single execution
+tween 𝑃 = 1 and 80), and less than 10% for 27 of the 30 benchmarks.                     trace, essentially by overlaying profiling information onto the com-
+Altogether, our results show that scheduler augmentation is an at-                      putation graph. Similar techniques have also been developed for
+tractive option for supporting a wide variety of user-customizable                      space profiling, such as in CilkMem [19] (which can predict the high-
+dag-based features, without significant overhead or maintenance                         water mark space consumption of a 𝑃-processor execution) and to
+burden.                                                                                 provide a space-cost semantics for pure functional languages [34].
+                                                                                        There is a large body of work on leveraging computation graphs
+                                                                                        to detect determinacy races [7, 14, 18, 24, 37, 39, 40, 44], as well
+CCS Concepts
+                                                                                        as closely related properties such as memory entanglement [42].
+• Software and its engineering → Parallel programming lan-                              Finally, we note that there are interesting programming features
+guages; Software performance; Dynamic analysis; • Theory                                that are closely integrated with computation graphs, such as de-
+of computation → Shared memory algorithms.                                              terministic parallel random number generators [22, 35]. Quite a
+                                                                                        few of these prior works internally use a schedule-oblivious ver-
+∗ All authors contributed equally.
+                                                                                        tex labeling scheme such as offset-span [24], English-Hebrew [26],
+                                                                                        DePa [43], or pedigrees [22].
+                                                                                           Across all of these prior works, we observe a common
+                                                                                        underlying mechanism: during execution, the system explicitly
+                                                                                        builds or incrementally observes the elements of the computation
+This work is licensed under a Creative Commons Attribution 4.0 International License.   graph. The work we present in this paper is motivated by the desire
+SPAA ’26, London, United Kingdom                                                        to abstract this underlying mechanism into a general and reusable
+© 2026 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-2761-0/2026/07                                                      technique, which can be easily integrated across a wide variety of
+https://doi.org/10.1145/3816782.3819212                                                 languages and libraries.
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                               Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+    One especially important motivation is to bring dag-based analy-        how to modify standard work-stealing implementations to enable
+sis and debugging techniques to lightweight parallel libraries, such        augmentation. We implement scheduler augmentation in the Par-
+as ParlayLib [8], Intel Threading Building Blocks [41], the Rust            layLib C++ library [8], and in this setting, we measure the overhead
+Rayon library [28], the Java Fork/Join framework [21], domainslib           of typical augmentations across 30 benchmarks from ParlayLib and
+in multicore OCaml [13, 33], etc. The advantage of these libraries          the Problem-Based Benchmark Suite [8]. Our results show very
+is that they require no special compiler support, and can easily be         little overhead in practice (less than 3% on average, for typical light-
+integrated into a larger project, even just to parallelize a single key     weight augmentations) and almost no impact on scalability. All of
+subroutine. However, as far as we know, no existing lightweight li-         our source code is available online,1 including our modifications to
+brary provides support for incremental observation or maintenance           ParlayLib and our experiments.
+of the computation graph during execution. The reason is two-fold.              Altogether, we argue that scheduler augmentation is an effective
+   (1) Incremental maintenance of a computation graph seems to              and practical technique for extending the functionality of light-
+       require significant modifications to the scheduler, which            weight schedulers and libraries. We encourage the maintainers
+       could impact performance and maintainability. Such modifi-           of lightweight parallel libraries to consider officially supporting
+       cations are generally not desirable in a lightweight library,        scheduler augmentation as a low-maintenance and (essentially)
+       unless the modifications are small, maintainable, and can be         zero-cost option to support a wide variety of user-customizable
+       easily deactivated when not in use.                                  schedule-oblivious features.
+   (2) Prior work has generally focused on full-fledged compilers
+       and run-time systems, such as Cilk/OpenCilk [9, 16, 31],             2    Scheduler Augmentation
+       OpenMP [27], X10 [12], Habanero Java [11], and many oth-                Fork-Join and Computation Graphs. We consider fork-join com-
+       ers. In these settings, it is possible for the compiler to support   putations written in terms of a single primitive: pardo(f,g). A
+       specific features and user-customizable instrumentation (for         call to pardo (1) spawns two child tasks to execute the function
+       example, using instrumentation hooks provided by Open-               calls f() and g() in parallel, (2) waits for both child tasks to return,
+       Cilk [31]). Such support is not available in lightweight li-         and then (3) resumes execution of the caller. Spawning the two
+       braries, which are designed for compilers without built-in           child tasks is called a fork, and the corresponding synchronization
+       support for structured parallelism.                                  point (waiting for both children to complete) is called a join. Calls
+                                                                            to pardo can be freely nested, often recursively. Under the hood,
+   Scheduler Augmentation. In this paper, we present a solution in          a scheduler dynamically manages tasks as they are spawned and
+the form of a general technique called scheduler augmentation.              assigns these tasks to processors.
+Our approach enables the programmer to “augment” the scheduler                 Computations in this style can be modeled as directed acylic
+with custom functions to observe the computation graph during               graphs (“dags”) called computation graphs. Vertices in the dag
+execution. These augmentations can easily be deactivated or left            represent computations that execute sequentially, uninterrupted
+uninstantiated, resulting in zero overhead by default. When in use,         by any forks or joins, and edges indicate scheduling dependencies
+the overhead of augmentation is localized to primitives that the            between these computations. The graphs produced by fork-join
+scheduler already exposes, and is therefore easy to predict. Fur-           computations can be inductively defined in terms of sequential
+thermore, because programmers are already careful to amortize               and parallel composition of subgraphs, and are commonly referred
+the overheads of scheduling (through granularity control and other          to as series-parallel (SP) graphs. Every such graph has a single
+techniques), we find that typical augmentations incur very little           source vertex and a single sink vertex, which could be equal (in
+overhead in practice, even without any changes to existing applica-         the singleton case).
+tion code.
+   We focus in particular on fork-join computation graphs. In our              Scheduler Augmentation. To observe the computation graph dur-
+approach, the programmer defines a custom notion of vertex-local            ing execution, the programmer provides a vertex definition which
+data and specifies how this data is updated at forks and joins, and at      satisfies the vertex interface shown in Figure 1. Specifically, the
+the start and stop of every vertex. The scheduler then automatically        programmer defines a vertex type, V, and four methods on this type:
+calls the programmer-defined functions to incrementally maintain             v.start(): called when the vertex v begins execution.
+the computation graph as directed by the programmer.                         v.stop(): called when v finishes its execution due to either a fork,
+   To demonstrate the expressiveness of scheduler augmentation,                   join, or program termination.
+we discuss how a wide variety of schedule-oblivious features can             v.fork(&vl,&vr): called when a vertex v forks, creating two child
+be implemented only by specifying a custom notion of vertex-local                 vertices vl and vr.
+data. We present a number of examples, and especially focus on two           v.join(&vl,&vr,&vc): called when the two vertices vl and vr
+case studies in detail: a granularity analysis technique (Section 3),             join into a new vertex vc for the resumed caller. The vertex
+and a space profiling technique (Section 4). In both cases, scheduler             v is the vertex of the corresponding fork.
+augmentation enables the programmer to quickly and efficiently
+identify performance issues at the level of the computation graph           The series-parallel structure matches each v.fork(&vl,&vr) call
+(as opposed to a specific schedule of the computation graph).               with a corresponding v.join(&vl_end,&vr_end,&vc) call. The
+   Scheduler augmentation can be implemented by making reason-              vertices vl_end and vr_end are the sinks of the two child tasks;
+ably small and maintainable changes to well-known scheduling
+techniques. We specifically consider work stealing [5, 10], and show        1 https://github.com/nyu-parcour/scheduler-augmentation
+Scheduler Augmentation                                                                             SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+class V {                                                                                                                   v.start()
+  // ... omitted: constructors, etc.                                            foo(0,3)                         v =
+  void start();                                                                                                             v.stop()
+                                                                                             v0
+  void stop();                                                                                            v0.fork(&v1, &v2)
+  void fork(V* left, V* right);
+                                                                                                   v2
+  void join(V* left, V* right, V* afterJoin);                                                             v2.fork(&v3, &v4)
+}
+                                                                                   v1         v3        v4
+Figure 1: Vertex interface. Custom vertex types, provided by
+                                                                                                          v2.join(&v3, &v4, &v5)
+the client, must adhere to this interface.
+                                                                                                   v5
+                                                                                                          v0.join(&v1, &v5, &v6)
+template <typename LF, typename RF>                                                          v6
+void pardo(LF&& left_func, RF&& right_func);
+                                                                           void foo(int lo, int hi) {                V v6 = augment([&]{
+template <typename F>
+                                                                             if (hi-lo <= 1) { ...; return; }          // v0 implicitly here
+V augment(F&& func); // indicate region of interest                          ...; int mid = lo + (hi-lo)/2;            foo(0,3);
+                                                                             pardo([&]{ foo(lo, mid); },               // now at v6
+// can be called inside augmented region                                           [&]{ foo(mid, hi); });            });
+V* getCurrentVtx();                                                        }
+Figure 2: Augmented scheduler interface. Functions augment                Figure 3: Scheduler augmentation example, showing an exe-
+and getCurrentVtx are our additions. The pardo function is                cution of foo(0,3). All omitted code is sequential (no calls
+the main fork-join primitive, and remains unchanged.                      to pardo). Dashed boxes correspond to nested calls to foo().
+
+they may or may not be equal to vl and vr, depending on whether
+                                                                          possible as well. We consider two applications in detail in Section 3
+or not the children performed any nested calls to pardo.
+                                                                          and Section 4, and we leave the exploration of other applications
+    The scheduler implicitly maintains and updates vertices, guar-
+                                                                          to future work.
+anteeing that all user code executes “at” some current vertex v
+sandwiched between calls to v.start() and v.stop(). This facili-             Vertex Labelling. Vertex labelling is one of the core components
+tates lightweight profiling, for example, by starting and stopping        of dag-based analyses. Many vertex labelling strategies can be im-
+a timer for each vertex. The callbacks to v.fork() and v.join()           plemented with scheduler augmentation, with local updates to
+can be used by the programmer to track the evolution of the compu-        the labels at forks and joins. For example, offset-span labels [24]
+tation graph during execution, which has a number of interesting          can be implemented by maintaining a list 𝐿 of (𝑜, 𝑠) pairs at each
+use-cases that we develop further in Sections 2.1, 3, and 4. Often,       vertex. Similarly, the pedigree scheme of Leiserson et al. [22] can
+all augmentation data can be efficiently updated only at forks and        be implemented with a list of rank counters at each vertex, and
+joins, allowing for this data to remain local to vertices and resulting   DePa labels [43] can be implemented with a depth counter and a
+in low cost for a wide variety of augmentations. We also include          bit-vector at each vertex.
+the augment utility function which the programmer may wrap
+around a region of interest. This initializes a fresh vertex before          Computation Graph Visualization. Computation graph visualiza-
+executing the region and returns the final vertex when the region         tion, for example as utilized by Spoonhower et al. [34] and Muller
+finishes execution. Within the region, the programmer may also            [25], can be implemented by emitting a trace of the graph edges dur-
+use getCurrentVtx() to access vertices at runtime.                        ing execution. The graph edges can be specified locally at forks and
+                                                                          joins using one of the vertex labelling strategies described above.
+   Example. Figure 3 illustrates scheduler augmentation through
+a small example function foo(lo,hi) which finds a midpoint mid               Source-Level Profiling of Work and Span. Lightweight profiling
+between lo and hi, and recursively executes foo(lo,mid) and               for work and span (as well as derived metrics such as parallelism)
+foo(mid,hi) in parallel, with an appropriate base case. The exam-         can be accomplished by associating a source-level timer with each
+ple calls foo(0,3), resulting in two splits, first at mid=1 and then      vertex as well as the running total work and span, performing the
+(on the right-hand side) at mid=2. Altogether, executing foo(0,3)         appropriate sums and maxes at joins.
+results in 7 vertices, labeled v0-v6, as shown in Figure 3. The sched-         Burdened Span Analysis. The burdened dag model of He et al. [17]
+uler automatically creates these vertices and calls the corresponding     can be implemented similarly to work and span profiling as sketched
+start, stop, fork, and join methods throughout execution.                 above. At each join-point, the burdened span can be calculated as
+                                                                          𝑠 join = 𝑠𝑝 + max(𝑠𝑙 , 𝑠𝑟 ) + 𝐵 where 𝑠𝑝 is the span of the parent, 𝑠𝑙
+2.1    Use-Cases                                                          and 𝑠𝑟 the spans of the left and right children, and 𝐵 is the chosen
+Scheduler augmentation has a wide variety of potential applications,      burden constant. We note that in comparison to instruction-level
+each of which can be implemented by providing a custom defini-            work and span profiling, this approach is more coarse-grained and
+tion of the vertex type and associated methods. We list a few of          less precise because it relies only on source-level timers. However,
+these applications here, and we note that many other use-cases are        the results can nevertheless be quite useful in practice.
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                          Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+class GrainAnalysisVertex {                                              3.1     Case Study: Parallel Range Query
+  double w = 0.0; int64_t f = 0; time_t t; int p;
+                                                                         To demonstrate the effectiveness of this technique, we apply it
+  void setPhase(int phase){ p = phase; }
+                                                                         to the rangeQuery2d/parallelPlaneSweep benchmark from the
+  void start() { t = now(); }
+                                                                         Problem-Based Benchmark Suite [4]. Our investigation of this
+  void stop() { w += (now() - t); }
+                                                                         benchmark was motivated by an observation that the performance
+  void fork(V* l, V* r) { f++; l->p = r->p = p; }
+                                                                         of the benchmark appeared to be highly sensitive to small changes
+  void join(V* l, V* r, V* c) {
+    c->p = p;                                                            to the scheduler, which hints at a granularity control issue. As
+    c->w = w + l->w + r->w;                                              part of this process, we developed a visualization technique to help
+    c->f = f + l->f + r->f;                                              analyze the results of the granularity analysis, which we present
+    if (c->w > THRESHOLD) writeLog(p, c->w, c->f);                       here.
+  }                                                                          The PBBS parallel plane sweep benchmark. The high-level struc-
+}
+                                                                         ture of the algorithm consists of three phases. (1) First, it builds
+Figure 4: Augmentation to perform granularity analysis by                one range-tree at each 𝑥-coordinate by sweeping across the points.
+tracking the work (w) and number of forks (f) in every sub-              The range trees are provided by the PAM library [36]. (2) Second,
+dag. The “phase” identifier (p) is useful for our case study             it performs the queries in parallel (specifically by binary searching
+and is discussed in Section 3.1.                                         to identify the relevant left and right range trees, splitting these
+                                                                         trees at the top and bottom query range, and taking the difference
+                                                                         in sizes). (3) Finally, it deallocates all of the range trees, which
+                                                                         triggers a reference-counting garbage collector within PAM. The
+3    Application: Granularity Analysis                                   benchmark waits for the GC to finish before returning.
+We present a granularity analysis technique that leverages sched-
+                                                                            Observing a potential granularity control issue. In our experi-
+uler augmentation to identify subcomputations that are too fine-
+                                                                         ments, we noticed that this benchmark was highly sensitive to the
+grained and thus could benefit from coarsening or pruning. Iden-
+                                                                         cost of the pardo function. In particular, artificially inflating the
+tifying such subcomputations can be difficult because they may
+                                                                         cost of pardo by a small amount caused a significant slowdown
+be deeply buried within a complex codebase, for example, hidden
+                                                                         (≈ 20%) in the overall runtime. This led us to suspect that the bench-
+within a library that the programmer did not author. Our technique
+                                                                         mark contains a significant subcomputation that is too fine-grained.
+provides a way to quickly discover these subcomputations, with-
+                                                                         However, it is not immediately obvious where to look to find the of-
+out any major changes to the code and with minimal effort by the
+                                                                         fending subcomputation. Most of the complexity of the benchmark
+programmer.
+                                                                         is offloaded to the PAM library, which handles parallel traversals
+   Classifying sub-dags by 𝑤/𝑓 . The key idea behind this gran-          and manipulations of the range tree data structures.
+ularity analysis technique is to collect information about every
+                                                                            Applying granularity analysis. To investigate, we applied our
+sub-dag of the computation graph, and classify these sub-dags by
+                                                                         granularity analysis technique, which in this case consists of (1)
+how coarse-grained (or fine-grained) they are. In particular, we pro-
+                                                                         augmenting the scheduler with the vertex definitions shown in
+pose classifying sub-dags by the ratio 𝑤/𝑓 , where 𝑤 is the amount
+                                                                         Figure 4, (2) adding three lines of code to the benchmark source,
+of work performed within the sub-dag, and 𝑓 is the number of forks
+                                                                         calling getCurrentVtx->setPhase() immediately before the start of
+within the sub-dag. Intuitively, this ratio can then be compared
+                                                                         each phase of the algorithm, to help track which phase each vertex
+against the (known) cost of a single call to pardo, which we call 𝜏.2
+                                                                         appears within, and finally (3) compiling and running the bench-
+If 𝑤/𝑓 ≫ 𝜏, then the sub-dag is sufficiently granularity-controlled;
+                                                                         mark. This produces a trace of entries (𝑝, 𝑤, 𝑓 ), indicating that in
+if 𝑤/𝑓 ≈ 𝜏 (say, within the same order-of-magnitude), then the
+                                                                         phase 𝑝 of the algorithm there was a sub-dag with work 𝑤 and
+sub-dag is too fine-grained.
+                                                                         number of forks 𝑓 .
+   Calculating 𝑤 and 𝑓 for each sub-dag using scheduler augmenta-
+                                                                            To analyze the resulting trace, we can plot the entries (𝑝, 𝑤, 𝑓 )
+tion is relatively straightforward, as shown in Figure 4. We associate
+                                                                         on a scatter plot, as shown in Figure 5a. Here, we plot each sub-dag
+with each vertex four fields: a work counter 𝑤, a fork counter 𝑓 , a
+                                                                         at position (𝑤, 𝑤/𝑓 ), where 𝑤 and 𝑓 are (respectively) work and
+timestamp 𝑡, and a “phase” identifier 𝑝 (which is useful for our case
+                                                                         number of forks performed within the sub-dag. Such a plot has the
+study and is discussed in Section 3.1, below). Each vertex tracks
+                                                                         following characteristics:
+its own work using a timer in the start and stop methods, and
+updates the 𝑤 and 𝑓 counters appropriately at forks and joins. At              • The granularity of each sub-dag is represented by its
+each join point, we calculate the ratio 𝑤/𝑓 and append this infor-               𝑦-coordinate: higher is coarser, and lower is finer.
+mation to a log, if the ratio exceeds some threshold (to amortize the          • The impact of each sub-dag on the overall runtime of
+cost of logging itself). After the computation finishes, we can then             the computation is represented by its 𝑥-coordinate: larger is
+analyze the log to identify sub-dags that have small 𝑤/𝑓 ratios, and             more impactful, smaller is less impactful.
+are thus too fine-grained.                                               Immediately, we observe a cluster (near the bottom of the plot)
+                                                                         of sub-dags that are very fine-grained, performing only approxi-
+                                                                         mately 100ns of work per fork on average. In comparison to the
+2 On our machine, we measure 𝜏 ≈ 50ns. See Section 6.3 for details.      cost of a fork (𝜏 ≈ 50ns), this ratio of 𝑤/𝑓 ≈ 100ns suggests that
+Scheduler Augmentation                                                                                                                SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+
+                                                         Phase 1                                                        Phase 1                                              105
+                                          107                                                  107       107
+
+
+
+
+   Average work (ns) per fork in subdag
+                                                         Phase 2                                                        Phase 2
+                                                         Phase 3                                                        Phase 3
+
+                                          106                                                  106       106                                                                 104
+
+
+
+
+                                                                                                                                                                                   Number of forks
+                                                                                               105
+                                          105                                                            105
+                                                                                                                                                                             103
+                                                                                                    4
+                                                                                               10
+                                          104                                                            104
+                                                                                               103                                                                           100
+                                               3                                                              3
+                                          10                                                             10
+                                                                                               100
+                                                                                                                                                                             10
+                                          100                                                           100
+                                                                                               10
+
+                                           10                                                  1          10                                                                 1
+                                                   104     105       106   107     108   109                      104     105       106   107      108           109
+                                                                   Subdag work (ns)                                               Subdag work (ns)
+
+  (a) Original benchmark: a large number of sub-dags in the 3rd phase                                   (b) After incorporating a simple granularity control heuristic: the
+  perform only 100ns of work per fork on average.                                                       3rd phase of the algorithm is now coarsened.
+
+Figure 5: Using scheduler augmentation for granularity analysis of every sub-dag in the PBBS rangeQuery2d/parallelPlaneSweep
+benchmark on 1M points. We measure the work 𝑤 and number of forks 𝑓 within each sub-dag, and plot it at (𝑤, 𝑤/𝑓 ).
+
+
+as much as 1/3 of the total cost of this portion of the benchmark                                           Confirming the optimization. After applying the optimization
+can be attributed to the overhead of task creation, management,                                          described above, we then reran our granularity analysis. The re-
+and synchronization. In other words, the benchmark contains a                                            sulting plot is shown in Figure 5b. We can see that the cluster of
+significant subcomputation that is too fine-grained. By tracking the                                     fine-grained sub-dags has been completely eliminated, and the new
+phase of each vertex, we can easily see that all of the fine-grained                                     𝑤/𝑓 ratio for the 3rd phase of the algorithm has increased substan-
+sub-dags appear to be located somewhere within the 3rd phase of                                          tially, up to 100𝜇s or more, which is plenty of work to amortize the
+the algorithm. This analysis immediately directs us towards the                                          cost of the parallelism. This optimized version of the benchmark
+PAM GC implementation.                                                                                   appears in our performance evaluation (Section 6).
+
+    Investigating and optimizing the PAM GC. Looking at the PAM
+GC call in the benchmark source leads to a recursive function in                                         4        Application: Space Profiling
+the PAM source code, called decrement_recursive. This function                                           We present a space profiling technique based on scheduler augmen-
+deallocates a PAM tree node by decrementing an associated refer-                                         tation that can predict the worst-case peak memory consumption
+ence count; if the reference count hits zero, it frees the node and                                      of a parallel execution, regardless of the number of processors. The
+then recursively deallocates the node’s two children in parallel (us-                                    idea is to identify the worst-case prefix of the computation graph
+ing pardo). To control for granularity, PAM uses a heuristic: the                                        that maximizes the amount of memory allocated but not yet freed.
+recursive calls are executed in parallel only if the size (i.e., number                                  As we will show here, this can be computed on-the-fly using 𝑂 (1)
+of nodes within) the left3 child is above some constant threshold.                                       operations at each vertex of the computation graph.
+This constant threshold guarantees that the cost of the parallelism is
+amortized only if the reference counts of the descendant nodes are                                          Space Graph. Our space profiling technique is based on a space
+all 1. If any descendant node has a reference count larger than 1, the                                   graph, which subdivides each vertex of the computation graph into
+recursive call at that node will only perform a single decrement and                                     a chain of one or more space vertices and annotates each space
+then immediately exit, which is not enough work to amortize the                                          vertex with the amount of memory allocated or freed at that vertex.
+call to pardo. To address this, we adjusted the heuristic to check the                                   In the space graph, we can identify a prefix (i.e., a valid partial
+reference counts of the children and grandchildren of the current                                        schedule) of the graph that maximizes the memory allocated but
+node, and only execute the recursive calls in parallel if all of these                                   not yet freed by the (space) vertices in the prefix. This prefix is
+reference counts are 1. This guarantees that each call to pardo is                                       essentially a snapshot of the computation in the worst possible
+amortized against at least a modest amount of work, to process the                                       schedule (in terms of space usage). We define 𝑆 ∞ to be the total
+immediate neighborhood below the current node.                                                           amount of memory in use by this worst-case prefix, and refer to it
+                                                                                                         as the worst-case parallel high-water mark. Intuitively, 𝑆 ∞ is the
+                                                                                                         maximum memory consumption on an arbitrary (possibly infinite)
+3 PAM trees are balanced, so the choice of left versus right is arbitrary.                               number of processors.
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                           Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+class SpaceVertex {                                                        1 seq<int> qh(seq<Point> &pts, seq<int> idxs,
+  int64_t 𝛿 = 0; uint64_t sinf = 0;                                        2             Point l, Point r) {
+  void join(V* vl, V* vr, V* vc) {                                         3 int midIdx = findMid(l, r); Point mid = pts[midIdx];
+    vc->sinf = max(sinf, 𝛿 + vl->sinf + vr->sinf);                         4 seq<int> lIdxs = filter(idxs, aboveLine(l, mid));
+                                                                           5 seq<int> rIdxs = filter(idxs, aboveLine(mid, r));
+    vc->𝛿 = 𝛿 + vl->𝛿 + vr->𝛿;
+                                                                           6 idxs.clear();
+  }                                                                        7 seq<int> lRec, rRec;
+  void alloc(size_t sz) {                                                  8 pardo([&]{lRec = qh(pts, std::move(lIdxs), l, mid);},
+    𝛿 += sz;                                                               9         [&]{rRec = qh(pts, std::move(rIdxs), mid, r);});
+    sinf = max(sinf, 𝛿);                                                  10 seq<seq<int>> nested = {lRec, intseq(1, midIdx), rRec};
+  }                                                                       11 return flatten(nested);
+  void dealloc(size_t sz) { 𝛿 -= sz; }                                    12 }
+}                                                                         Figure 8: ParlayLib’s quickhull implementation. We study
+Figure 6: Augmentation to track space usage in terms of 𝑆 ∞ .             the space impact of the highlighted line in Section 4.1.
+
+
+                                                                          the values from A, B, C. For 𝛿, D simply sums the 𝛿 values from every
+                                                                          vertex and for sinf, it sums 𝛿 (A) and the sinfs of B and C.
+                                                                             Formalization. We have formalized the relationship between
+                                                                          the space graph and computation graph and have proven that the
+                                                                          SpaceVertex definitions correctly track 𝑆 ∞ (Theorem 4.1, below).
+                                                                          For brevity, we only present a sketch of the proof here, and the full
+                                                                          proof is given in the Appendix.The proof inducts over the structure
+                                                                          of the series-parallel computation graph. We first establish a closed-
+                                                                          form formula for 𝑆 ∞ in each of the three structural cases: singleton
+                                                                          graphs, parallel compositions, and series compositions. For instance,
+                                                                          in a parallel composition with source 𝑢, sink 𝑣, and children 𝐿, 𝑅,
+                                                                          𝑆 ∞ (𝐺) = max(ℎ(𝑢), 𝛿 (𝑢) + 𝑆 ∞ (𝐿) + 𝑆 ∞ (𝑅), 𝛿 (𝑢) + Δ𝐿 + Δ𝑅 + ℎ(𝑣))
+                                                                          where ℎ(·) is the local high-water mark (max prefix sum of a single
+                                                                          vertex’s allocations), 𝛿 (𝑣) is the net memory allocated by a com-
+     Figure 7: Example space graph with 𝑆 ∞ calculation.                  putation vertex 𝑣, and Δ𝐻 denotes the sum of the net memory
+                                                                          allocated across all vertices in a subgraph. The three cases corre-
+                                                                          spond to the worst-case prefix terminating within 𝑢, within the
+   Using scheduler augmentation combined with instrumentation             children, or within 𝑣. The inductive step then shows that the alloc,
+of memory allocations and deallocations, we can simulate the space        dealloc, and join methods maintain the invariant that each ver-
+graph. In particular, we add vertex functions (named alloc and            tex’s delta, and sinf fields match Δ𝐺 and 𝑆 ∞ (𝐺) upon completion
+dealloc in Figure 6) and assume that the memory allocator calls           of the enclosing subgraph.
+these functions whenever memory is allocated or freed.
+                                                                              Theorem 4.1. Let 𝐺 be a fork-join computation graph and 𝑣 be
+   Figure 6 gives the specific definitions needed to track 𝑆 ∞ . The
+                                                                          its sink vertex, augmented with SpaceVertex definitions. The vertex
+𝛿 field maintains the net memory allocation of the vertex so far.
+                                                                          𝑣 satisfies 𝑣.delta = Δ𝐺 and 𝑣.sinf = 𝑆 ∞ (𝐺).
+This value can be negative as vertices may free memory that was
+allocated by another vertex. The sinf field holds the 𝑆 ∞ value of the
+                                                                          4.1    Case Study: Quickhull
+immediately enclosing sub-dag. At joins, we add the local 𝑆 ∞ of each
+subgraph and the net allocations prior to the fork, updating 𝑆 ∞ if the   We employ space profiling to evaluate a subtle space optimization
+calculated sum is greater than the previous 𝑆 ∞ . This corresponds to     in ParlayLib’s quickhull implementation. We specifically isolate
+identifying the worst-case prefix on the left and right independently     and analyze intermediate allocations made within the subroutine
+and taking their sum.                                                     for finding the upper hull.
+                                                                              Quickhull is a divide-and-conquer algorithm used to find the
+   Example. An example of the space graph and corresponding               convex semihull of a set of points. ParlayLib provides a fairly stan-
+space profile is shown in Figure 7. Computation vertices (rounded,        dard C++ implementation of quickhull (Figure 8). It takes as input
+gray boxes) are subdivided into one or more space vertices (white         an array of points, a line (given by points l and r), and an array
+boxes), and each space vertex is annotated with some number of            containing the indices of the points above the line. The algorithm
+bytes allocated or deallocated. Vertex A heap allocates 10 bytes of       first identifies a mid, the point furthest from the line to act as a new
+memory before forking subtask B and C. Vertex B and C start with          vertex in the hull. Then, it filters the indices array and produces two
+𝛿 = 0 and sinf = 0. Each vertex updates its values on-the-fly. In         new arrays: the indices of the points above the line from l to mid
+the case of B, the 𝛿 changes at every allocation/deallocation, but its    and the indices of the points above the line from mid to r. It calls
+sinf value changes only once at alloc(5). At the join, D combines         itself recursively in parallel via pardo and combines the results.
+Scheduler Augmentation                                                                                 SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+                                                                                Background. In work-stealing, computations run on a set of
+                                                                             workers, each with a local double-ended task queue (deque) whose
+                                                                             ends are referred to as the top and bottom. At every moment, each
+                                                                             worker is either working on a current task, or it is stealing (and
+                                                                             itself has an empty deque). When stealing, the worker repeatedly
+                                                                             attempts to steal a task from the top of other workers’ deques.
+                                                                                Whenever a worker’s current task executes a fork, the worker
+                                                                             creates the two child tasks, pushes one onto its deque, assigns the
+                                                                             other as its current task, and begins executing it.
+Figure 9: Comparing the 𝑆 ∞ values calculated by space profil-                  Whenever a worker completes a task, it checks the status of
+ing against 𝑆 ∞ as predicted by manual analysis. Solid lines                 the sibling. If the sibling is at the bottom of the worker’s own
+represent results from space profiling.                                      deque, the worker pops it and executes it. If the sibling is not at the
+                                                                             bottom of the deque, there are two cases: (1) the sibling has already
+                                                                             been completed, or (2) the sibling is currently being executed by
+   This implementation includes a subtle but crucial space optimiza-         another worker. In the first case, the worker proceeds with the task
+tion: clearing the idxs sequence before the recursive calls (line 6).        corresponding to the computation after the join-point. In the second
+Without this operation, the qh function incurs O (𝑛 log 𝑛) worst-            case, the worker switches to stealing. Note that in the second case,
+case HWM where 𝑛 is the size of the idxs sequence. To understand             the worker’s deque must be empty. This upholds the invariant that
+why, note how without line 6, the idxs sequence would persist                stealing workers always have empty deques.
+during the recursive calls. In the pathological case where all input
+points are on the hull, the recurrence formula     for the worst-case       5.1    Augmented Work-Stealing
+HWM of qh becomes 𝑆 ∞ (𝑛) = 𝐶𝑛 + 2𝑆 𝑛−1     2   . Accounting for 𝐶 = 4       To incorporate scheduler augmentation into work-stealing, it is
+bytes per index, this comes out to 𝑆 ∞ (𝑛) ≈ 4𝑛 log2 𝑛 (ignoring             necessary to keep track of the vertices of the computation graph
+smaller order terms).                                                        and how they map onto tasks. To do so, we equip each task with
+   Dropping the idxs sequence with clear before the pardo re-                a latest vertex. We say that the current vertex of a worker is
+moves the 𝐶𝑛 term from the recurrence, and shifts the peak memory            the latest vertex of its current task. The augmented work-stealing
+footprint to after the call to pardo, resulting in a worst-case HWM          algorithm proceeds as follows:
+that is linear in the size of the input. A rough analysis yields 12𝑚             Fork: At current vertex v, if the worker encounters a fork, it
+bytes, where 𝑚 is the size of the hull: lRec and rRec together take          first calls v->stop(), and then executes v->fork(l, r) with fresh
+up 4𝑚 bytes, nested deeply copies lRec and rRec (+4𝑚), and the               vertices l and r. It creates a new task for the left and assigns l as its
+return value takes up another 4𝑚 bytes. In the case that all input           latest vertex, and similarly for the right with r. It pushes the right
+                                                       𝑜𝑝𝑡
+points are part of the hull, (𝑚 = 𝑛), so we expect 𝑆 ∞ (𝑛) ≈ 12𝑛.            task to the bottom of its deque, and begins executing the left task.
+   Confirming the Optimization. To verify whether the optimization               Completing a task: At current vertex v, if the worker completes
+actually achieves its stated goal, we run two versions of ParlayLib’s        a task, it first calls v->stop() to mark the end of the current vertex.
+quickhull algorithm4 — one optimized and one de-optimized — with             It then checks the status of the sibling. If the sibling has already
+the SpaceVertex augmentation. To induce an execution where all               completed, the worker proceeds with a Join (see below). If the
+points end up on the hull, the input points are placed uniformly on          sibling is at the bottom of the worker’s own deque, the worker pops
+a unit circle. We use 8 different input sizes (100K–50M points) and          it, calls start() on the sibling’s latest vertex, sets the sibling as its
+run the experiments with the settings described in Section 6.1.              current task, and begins executing the task. Otherwise, the worker
+   Figure 9 compares the 𝑆 ∞ values calculated through augmenta-             begins stealing.
+tion against the 𝑆 ∞ values we derived by hand above (4𝑛 log 𝑛, 12𝑛).            Join: At current vertex v with a completed sibling vertex u, the
+In both cases, we observe that space profiling matches our analysis          worker identifies the latest vertex p of the parent task. The worker
+very closely. This strongly suggests that the optimization indeed            executes p->join(v, u, p’) with a fresh vertex p’, sets the latest
+reduces 𝑆 ∞ from O (𝑛 log 𝑛) to linear, at least for hull-heavy inputs.      vertex of the parent task to p’, calls p’->start(), and resumes the
+As a cherry on top, we report that the optimization translates to            parent task (executing the computation after the join).
+more efficient memory use in practice; on 𝑃 = 80 processors, the                 Steal: When a worker steals a task, it sets its current vertex to
+observed high-water mark of quickhull at 50M points decreased                the latest vertex v of the acquired task, executes v->start(), and
+significantly from ~740MB to ~350MB.                                         then begins executing the task.
+
+5     Implementation                                                         5.2    Extending ParlayLib
+We present our implementation of scheduler augmentation, based               We now walk through how we concretely implement scheduler
+on ParlayLib’s work-stealing scheduler. We first describe how to             augmentation in ParlayLib, with details shown in Figure 10. Our im-
+extend the work-stealing algorithm, and then present details of our          plementation follows the high-level design described in Section 5.1,
+specific changes to ParlayLib.                                               and integrates these into the pardo function of ParlayLib.
+                                                                                We track each worker’s current vertex by a thread local vertex
+4We patch a bug in the original that led to duplicated points in the hull.   pointer (line 1), since ParlayLib allots exactly one pthread per
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                         Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+ 1 static thread_local Vertex* currV;                                    class EvaluationVertex {
+ 2 template<typename L, typename R>                                        double w = 0.0, s = 0.0; int64_t f = 0; time_t t;
+ 3 void pardo(L&& lf, R&& rf) {                                            void start() { t = now(); }
+ 4 currV->stop();                                                          void stop() { double e = now()-t; w += e; s += e; }
+ 5 Vertex* parentV = currV;                                                void fork(V* l, V* r) { f++; }
+ 6 Vertex leftV, rightV;                                                   void join(V* l, V* r, V* c) {
+                                                                             c->w = w + l->w + r->w;
+ 7 WorkStealingJob rightTask = makeJob(rf, &rightV);
+                                                                             c->s = s + max(l->s, r->s);
+ 8 parentV->fork(&leftV, &rightV);
+                                                                             c->f = f + l->f + r->f;
+ 9 deques[myWorkerId()].pushBot(&rightTask);
+                                                                           }
+10 currV = &leftV; leftV.start();
+                                                                         }
+11 lf(); // subtasks may overwrite leftV/rightV
+12 leftV.stop();
+                                                                         Figure 11: A representative lightweight augmentation mea-
+13 // check if job was stolen                                            suring work (w), span (s) and number of forks (f), used
+14 if (deques[myWorkerId()].tryPopBot()) {                               throughout the evaluation in Section 6.
+15     // unstolen case
+16     currV = &rightV; rightV.start();
+17     rf();
+18     rightV.stop();                                                    Problem-Based Benchmark Suite (PBBS) [4] and ParlayLib [8]. We
+19 }                                                                     focus on a representative vertex definition which is designed to
+20 else {                                                                resemble typical (lightweight) augmentations, and measure the
+21     // stolen case                                                    overhead of augmentation across a range of processor counts.
+22     waitUntil(rightTask.finished());                                     The results demonstrate that the augmented scheduler has low
+23 }                                                                     overhead, with an average of 2.6% (geomean) overhead due to aug-
+24 Vertex afterV;                                                        mentation across all benchmarks and processor counts. Our ex-
+25 parentV->join(&leftV, &rightV, &afterV);                              periments also demonstrate that augmentation has little impact
+26 *parentV = std::move(afterV);                                         on scalability, with overheads staying relatively constant across
+27 currV = parentV; currV->start();                                      processor counts for almost all benchmarks.
+28 }
+                                                                         6.1    Experimental Setup
+Figure 10: The parlay::pardo function with augmentation.
+Our modifications highlighted.                                           We performed all our experiments on an 80-core x86_64 Chameleon
+                                                                         bare metal instance [20] with two 2.30GHz Intel Xeon (40-core)
+                                                                         Platinum 8380 CPUs with 256 GiB of RAM running Ubuntu 24.04.2
+                                                                         LTS. We disabled hyperthreading for all the experiments and use the
+worker. Additionally, we add a vertex pointer field to ParlayLib’s
+                                                                         terms core and processor interchangeably. All the benchmarks were
+task object (WorkStealingJob) for storing its latest vertex.
+                                                                         compiled with GCC 13.3.0 and run with numactl -i all. We use
+    The vertices themselves reside in the stack of pardo. At a fork,
+                                                                         ParlayLib’s default memory configuration and disable ParlayLib’s
+we create the initial vertices for the left and right subtasks on the
+                                                                         elasticity feature. To measure timings, we run the benchmarks in
+stack of the parent task (the caller of pardo). The subtasks then
+                                                                         a loop back-to-back, excluding 3s of warmup runs and then take
+reuse this address when updating its latest vertex. We see this in
+                                                                         the average of 20 runs. We exclude loading or generating the input
+the synchronization process. First, a new afterV vertex is created
+                                                                         from measurement.
+(line 24). After calling join on parentV, we std::move afterV
+                                                                            We perform our evaluation on 22 PBBS benchmarks and 8 Par-
+into the address of parentV, effectively overwriting it (line 26).
+                                                                         layLib benchmarks, covering a range of problem domains. We used
+    The safety of this implementation hinges on two implementation
+                                                                         the input generators provided by both benchmark suites, in par-
+details of ParlayLib. Contrary to other frameworks, ParlayLib does
+                                                                         ticular using the R-MAT model for graph inputs, the Kuzmin dis-
+not expose fork and join primitives, instead handling them both
+                                                                         tribution for 2D point sets, and uniformly distributed inputs for
+inside the pardo function. This ensures the stack frame of pardo
+                                                                         1D sequence-based benchmarks, unless indicated otherwise. Full
+strictly outlives the child tasks and makes their vertices safe to
+                                                                         details are provided in the Appendix.
+allocate on the stack. The root vertex is the only exception, as it is
+created at program initialization (and hence before pardo). So, we          Vertex Configuration. Throughout this section we use the vertex
+manually create and free the root vertex at scheduler construction       definition shown in Figure 11. This vertex is designed to resemble
+and destruction.                                                         typical “lightweight” augmentations: each vertex is on the order
+                                                                         of tens of bytes (specifically 32 here), each vertex method executes
+6    Evaluation                                                          a few arithmetic operations, and each start and stop queries the
+In this section, we address the question: What is the performance        system clock (std::chrono::high_resolution_clock). We include
+impact of scheduler augmentation? To answer this question, we            the timers because these are especially useful for profiling, and we
+compare our augmented scheduler (Section 5) against the origi-           imagine many augmentations will require them. In this section, we
+nal, unmodified ParlayLib scheduler on 30 benchmarks from the            do not focus on the specific data collected by this vertex definition,
+Scheduler Augmentation                                                                                      SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+                                                                                            P=1                       P=40                    P=80
+ Suite       Short Name    Benchmark (Input Size)
+                                                                                     Unaug (s)    Aug (%)     Unaug (s)    Aug (%)    Unaug (s)    Aug (%)
+             intSort       integerSort/parallelRadixSort (n=100M)                       1.4575    +8.42%          0.0348     +1.28%       0.0249     +1.27%
+             cmpSort       comparisonSort/sampleSort (n=100M)                           6.7736    +0.48%          0.1719     +1.49%       0.0952     +1.30%
+             rmDup         removeDuplicates/parlayhash (n=100M)                         2.5617    -0.72%          0.0712     -1.01%       0.0449     +0.33%
+             hist          histogram/parallel (n=100M)                                  1.2248    +0.88%          0.0361     -0.04%       0.0241     +2.33%
+             wordCnt       wordCounts/histogram (n=250M)                                5.6066    -1.04%          0.1462     +1.07%       0.0772     +0.97%
+             invIdx        invertedIndex/parallel (n=250M)                              8.2371    +1.23%          0.2306     +1.90%       0.1277     +1.56%
+             suffArr       suffixArray/parallelRange (n=34M)                            9.6545    +1.41%          0.2990     +1.33%       0.1852     +1.60%
+             lrs           longestRepeatedSubstring/doubling (n=34M)                   12.1652    +4.12%          0.3838     +3.88%       0.2418     +3.45%
+             classDT       classify/decisionTree (covtype.data)                         7.2779    +0.07%          0.3544     +1.91%       0.2237     +2.19%
+             msf           minSpanningForest/parallelFilterKruskal (V=16M, E=192M)     17.8063    +1.83%          0.6324     +4.75%       0.4338     +9.23%
+             sf            spanningForest/ndST (V=16M, E=192M)                          4.6902    -9.39%          0.1860     -1.90%       0.1302     +0.32%
+ PBBS
+             bfs           breadthFirstSearch/backForwardBFS (V=16M, E=192M)            1.9045    -0.13%          0.0582     +1.15%       0.0318     +0.56%
+             maxMatch      maximalMatching/incrementalMatching (V=20M, E=200M)          6.7890    +0.66%          0.2440     +1.42%       0.1447     +1.52%
+             mis           maximalIndependentSet/incrementalMIS (V=16M, E=192M)         0.8441    -0.48%          0.0319     +5.42%       0.0212     +7.22%
+             nn            nearestNeighbors/octTree (n=10M)                             5.5899    +2.30%          0.1768     +1.82%       0.1026     +2.62%
+             rayCast       rayCast/kdTree (n=1,087,716)                                 7.1378    +2.39%          0.2568     +2.79%       0.1498     +3.23%
+             cvxHull       convexHull/quickHull (n=100M)                                1.3678    +8.14%          0.0529     +4.82%       0.0423     +3.15%
+             delTri        delaunayTriangulation/incrementalDelaunay (n=10M)           41.6850    -1.75%          1.5513     +5.45%       0.9849     +4.40%
+             delRef        delaunayRefine/incrementalRefine (n=5M)                     40.0717    +3.45%          1.7021     +6.11%       1.1754     +6.50%
+             nBody         nBody/parallelCK (n=1M)                                     21.0450    -0.08%          0.5952     +0.21%       0.3374     +0.15%
+             rq2d          rangeQuery2d/parallelPlaneSweep (n=10M)                     34.2357    +22.31%         1.5487   +13.71%        1.2133     +8.01%
+             rq2d_ours     ** rangeQuery2d/parallelPlaneSweep_ours (n=10M)             33.0361     -1.27%         1.5036    +0.11%        1.1886     -0.73%
+             ldd           graph/low_diameter_decomposition (V=10M, E=200M)             1.0845     -0.17%         0.0427    +2.19%        0.0277    +1.93%
+             triCnt        graph/triangle_count (V=800K, E=16M)                         1.9667    +10.48%         0.0554   +10.30%        0.0298   +12.10%
+             karatsuba     numerical/karatsuba (n=10M)                                  1.2285     +2.93%         0.0333    +3.10%        0.0185    +2.79%
+             mcss          numerical/mcss (n=1000M)                                     1.1716     +0.09%         0.0328    +0.06%        0.0224    -0.11%
+ ParlayLib
+             primes        numerical/primes (n=800M)                                    3.5518     -5.49%         0.0983    -6.30%        0.0604    -6.27%
+             mergeSort     sorting/mergesort (n=10M)                                    1.2148     +6.03%         0.0323    +6.96%        0.0198    +3.25%
+             quickSort     sorting/quicksort (n=10M)                                    1.5726     +1.24%         0.0625    +7.64%        0.0380    +5.44%
+             huffman       string/huffman_tree (n=3M)                                   1.0168     +1.87%         0.0318    +2.35%        0.0195    +2.03%
+ Geometric Mean (All 30 Benchmarks)                                                               +1.86%                     +2.73%                  +2.70%
+Table 1: Overhead of augmentation with the EvaluationVertex for 𝑃 = 1, 40 and 80. Execution times in seconds. The %-differences
+are relative to the unaugmented ParlayLib. The rq2d_ours benchmark is the rq2d with our modifications discussed in Section 6.2.
+
+
+
+and instead focus on the performance characteristics of the aug-                Impact on Scalability. Examining the plots in Figure 12, a “flat”
+mented scheduler under this definition. However, we do note that             curve indicates that augmentation incurs a consistent overhead
+this vertex measures work, span, and the number of forks.                    across all processor counts — in other words, the augmentation
+                                                                             matches the scalability of the baseline. The majority of benchmarks
+6.2      Overhead and Scalability                                            exhibit a flat overhead profile, but we do bring attention to the
+In this section, we investigate the overheads and scalability of sched-      few outliers and explain their behavior. The msf and mis bench-
+uler augmentation. Table 1 captures the execution time overhead              marks exhibit a noticeable increase in overhead as 𝑃 increases. This
+introduced by augmentation compared to the unaugmented Par-                  increase in overhead is primarily due to adaptive parallelism strate-
+layLib scheduler across our two benchmark suites. In Figure 12,              gies within the benchmarks themselves, which adjust their number
+we plot the overhead ratio (augmented vs. unaugmented execution              of spawned tasks based on 𝑃. For example, in mis, the total number
+time) across the full range of processor counts (𝑃 = 1 to 80).               of forks increases by an order of magnitude between sequential
+                                                                             and parallel runs, from 46,927 at 𝑃 = 1 to 582,663 at 𝑃 = 80. In con-
+   Overhead of Augmentation. We observe an average (geomean)                 trast, benchmarks with deterministic task decomposition strategies
+overhead of less than 3% across all benchmarks and processor                 exhibit flatter overhead profiles, as the number of forks (and there-
+counts and 27 out of the 30 benchmarks exhibit less than 10%                 fore the overheads of augmentation) stay constant across processor
+overhead across all processor counts. Only one benchmark, rq2d,              counts. For example, the karatsuba benchmark follows a deter-
+exceeds a threshold of 15%. This is due to granularity control as            ministic divide-and-conquer task decomposition, and has almost
+shown in Section 3.1, and we discuss its performance in more detail          perfectly flat overhead profile; we note that, in this benchmark,
+below. We consider these overheads to be acceptable, especially be-          we have measured that the number of forks stays nearly constant
+cause we envision scheduler augmentation as primarily an analysis            across processor counts.
+technique (as opposed to an “always-on” technique for production
+use).
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                                                           Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+
+                                                    intSort                       rmDup                      wordCnt
+
+
+
+
+Ratio (Aug/Unaug)
+                    1.10
+                                                    cmpSort                       hist                       invIdx
+                    1.05
+
+                    1.00
+
+                    0.95
+                                                                                                                                              suffArr                     classDT
+                    0.90
+                                         Ideal Overhead = 1                                                                                   lrs                         msf
+
+
+                                                            sf
+
+
+
+
+Ratio (Aug/Unaug)
+                    1.10
+
+                    1.05
+
+                    1.00
+
+                    0.95
+                                                                                maxMatch                      nn                             cvxHull                       delRef
+                    0.90
+                                                           bfs                  mis                           rayCast                        delTri                        nBody
+
+
+                                                          rq2d                     triCnt                   karatsuba                      primes                        quicksort
+
+
+
+
+        Ratio (Aug/Unaug)
+                            1.2                                                                             mcss                           mergesort                     huffman
+
+                            1.1
+
+
+                            1.0
+
+
+                            0.9
+                                                   rq2d_ours                           ldd
+
+                                  0      20   40     60      80   0   20   40     60     80   0   20   40     60    80   0     20     40     60     80   0    20    40     60    80
+                                      Processor Count (P)
+
+
+Figure 12: Overhead of augmentation with the EvaluationVertex relative to the original, unaugmented ParlayLib. The x-axis
+ranges from 𝑃 = 1 to 80 at increments of 10. The y-axis scale is consistent within each row.
+
+
+   Re-tuning granularity in rq2d. All benchmarks we consider uti-                                       6.3        Predicting the Cost of Augmentation
+lize granularity control parameters that were tuned (by the original                                    In this section, we demonstrate that it is possible to predict the
+benchmark authors) to amortize the overhead of the original, unaug-                                     overhead of augmentation (at least for augmentations with 𝑂 (1)
+mented scheduler. Typically, such granularity tuning is a manual                                        cost for each operation) through a simple experiment. Our findings
+minimization process: the smallest possible grain size is chosen                                        show that (a) the unaugmented cost of a pardo is approximately
+which still amortizes the overhead of scheduling to ensure the max-                                     50ns, and that (b) the EvaluationVertex adds an overhead of ap-
+imum amount of parallelism is still available. This process naturally                                   proximately 250ns per pardo. By counting the number of forks
+overfits to a particular scheduler, and can make the performance of                                     within a particular benchmark, we can then estimate the overhead
+a benchmark sensitive to any change in the underlying scheduler.                                        of augmentation.
+   The rq2d benchmark in particular exhibits high sensitivity to                                           To measure the cost of pardo, we use a small synthetic bench-
+the overheads introduced by augmentation, with as much as a 22.3%                                       mark which calls pardo recursively up to a configurable depth 𝐷,
+penalty at 𝑃 = 1. This benchmark was the focus of our granularity                                       essentially traversing a full binary tree of tasks where the tasks
+analysis case study (Section 3.1), which details the specific issue                                     themselves perform nearly zero work. The total number of exe-
+and how we addressed it. The re-tuned benchmark is present in                                           cuted pardos is 2𝐷 − 1, and the cost of a single pardo can therefore
+our evaluation, named rq2d_ours, and exhibits significantly lower                                       be estimated by dividing the total execution time by this amount.
+overheads across all processor counts without any loss in raw mea-                                      Running this experiment with the unaugmented scheduler yields
+sured performance. In fact, the absolute timings in Table 1 reveal                                      a measurement of approximately 50ns per pardo. With the aug-
+that rq2d_ours is slightly faster than rq2d at all processor counts                                     mented scheduler (using the vertex in Figure 11), we measure a
+under both schedulers.                                                                                  cost of approximately 300ns per pardo.
+   That being said, it is interesting to note that on the original                                         Given the cost of augmentation per pardo, we can predict the
+rq2d benchmark, the overheads of augmentation steadily decrease                                         overhead of a particular benchmark by multiplying the number of
+as the processor count increases, indicating that the overhead of                                       pardos in the benchmark by the overhead per pardo. For example,
+augmentation itself is highly parallelizable. In particular, rq2d is                                    the karatsuba benchmark executes 189,394 pardos, and therefore
+primarily memory-bound, with only 28x self-speedup at 𝑃 = 80; as                                        we can predict an overhead of approximately 47ms (= 189,394 ×
+the benchmark approaches a memory wall on higher core counts,                                           250ns) due to augmentation. Relative to the unaugmented execution
+the relative overhead of augmentation decreases.                                                        time of 1.23s at 𝑃 = 1, this offers a prediction of 3.8% overhead
+Scheduler Augmentation                                                                                     SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+due to augmentation, and our empirical measurements confirm an            Section 1). All of these libraries feature schedulers based on standard
+overhead of approximately 3%.                                             techniques, especially work-stealing [5, 10]. We believe that sched-
+                                                                          uler augmentation will be applicable across all of these libraries,
+7    Related Work                                                         with only small modifications to the scheduler implementation, and
+   Profiling Parallel Programs. One application of scheduler aug-         we are planning to investigate this in future work.
+mentation is as a source-level profiling technique, which has natural        Cilk Hyperobjects. The implementation of Cilk hyperobjects [15]
+limitations in terms of precision and overhead, especially for time-      bears some resemblance to scheduler augmentation: each hyper-
+based metrics (see discussion in [3]). Nevertheless, it can be a useful   object maintains a small amount of state across workers, and this
+tool for quickly obtaining useful insights about performance. Spe-        state is combined (monoidally) at join-points, automatically. In
+cialized tools for particular languages can offer more precision, such    some sense, the functionality of hyperobjects can be thought of
+as CilkView [17] and CilkProf [30]. Both tools perform incremental        as a form of scheduler augmentation, by viewing the hyperobject
+maintenance of the computation graph by dynamically updating              state as vertex-local data and observing that vertex joining rules
+local information at each executed fork/spawn and join/sync, which        can be derived from the corresponding monoid of the hyperobject.
+is similar to our approach. Basso et al. [6] considered profiling in
+a setting with more expressive fork-join tasks (in particular, fea-       8     Conclusion and Future Work
+tures such as task cancellation). There has also been a large body        We present scheduler augmentation, a technique that enables the
+of work on HPCToolkit [3], which offers a powerful tool suite for         programmer to observe the computation graph of a parallel execu-
+profiling parallel programs based on sampling and binary analysis.        tion by providing vertex-local data definitions to the scheduler. The
+In the context of this prior work, one benefit of scheduler augmen-       technique is applicable even in library-only approaches, with no
+tation is that it enables basic graph-based profiling in languages        special compiler support. Our results show that scheduler augmen-
+and environments where such tools are not available.                      tation can have very low overhead and can be easily customized for
+   OpenCilk Instrumentation. The OpenCilk compiler infrastruc-            a variety of analyses. In this paper, we showcase two applications
+ture provides a user-customizable instrumentation framework [31],         in particular: granularity analysis and space profiling.
+closely integrated with the Tapir intermediate representation [32].          In future work, we plan to explore more use-cases for scheduler
+Using this framework, the user can instrument spawns and syncs            augmentation and also extend the technique beyond the two-way
+and insert custom data structures into call-stack frames. Although        fork primitive we focus on in this paper. In particular, we are in-
+the interface is lower-level than the vertex interface we present         terested in adding explicit support for parallel loops, as well as
+in this paper, we note that many of the graph-based analyses that         exploring primitives beyond fork-join. We believe the dag calcu-
+are possible with scheduler augmentation are also expressible as          lus [2] offers a promising path forward, as it provides a small set
+instrumentations within this framework.                                   of primitives capable of expressing a wide variety of computation
+                                                                          graph “shapes”. By adapting the update rules of scheduler augmen-
+   Scheduler-based Metrics. Collecting performance metrics directly       tation to mirror the dag calculus primitives, our approach could be
+from the scheduler (such as idleness, steal counts, etc.) can be useful   extended to other parallel programming models such as futures or
+for pinpointing particular bottlenecks, especially scheduler over-        async-finish.
+heads and insufficient parallelism [1, 38]. Lifflander et al. [23] de-
+velop a general technique for collecting traces of scheduler events       Acknowledgments
+in work-stealing schedulers, which bears some resemblance to our          Results presented in this paper were obtained using the Chameleon
+approach, except that they seek to incorporate schedule-specific          testbed [20] supported by the National Science Foundation.
+details into trace, whereas we seek to abstract away the schedule
+and instead focus on the underlying computation graph.                    References
+                                                                           [1] Umut A. Acar, Arthur Charguéraud, and Mike Rainey. 2017. Parallel Work
+   Space Profiling. CilkMem [19] offers a powerful tool based on               Inflation, Memory Effects, and their Empirical Analysis. CoRR abs/1709.03767
+compiler instrumentation [29] to upper bound the memory usage                  (2017). arXiv:1709.03767 http://arxiv.org/abs/1709.03767
+                                                                           [2] Umut A. Acar, Arthur Charguéraud, Mike Rainey, and Filip Sieczkowski. 2016.
+of 𝑝-processor Cilk executions. Their approach is based on a notion            Dag-calculus: a calculus for parallel computation. In Proceedings of the 21st ACM
+of a space-annotated dag very similar to the space graph we use                SIGPLAN International Conference on Functional Programming, ICFP 2016, Nara,
+in Section 4. In principle, their algorithms could be applied within           Japan, September 18-22, 2016, Jacques Garrigue, Gabriele Keller, and Eijiro Sumii
+                                                                               (Eds.). ACM, 18–32. doi:10.1145/2951913.2951946
+the scheduler augmentation framework by emitting the full space            [3] Laksono Adhianto, S. Banerjee, Michael W. Fagan, Mark Krentel, Gabriel Marin,
+graph and then separately analyzing it. We note also that the 𝑆 ∞              John M. Mellor-Crummey, and Nathan R. Tallent. 2010. HPCTOOLKIT: tools for
+                                                                               performance analysis of optimized parallel programs. Concurr. Comput. Pract.
+analysis we present could easily and efficiently be incorporated               Exp. 22, 6 (2010), 685–701. doi:10.1002/CPE.1553
+into CilkMem. Space profiling has also been explored in the context        [4] Daniel Anderson, Guy E. Blelloch, Laxman Dhulipala, Magdalen Dobson, and
+of functional languages [34], primarily for the purpose of cost                Yihan Sun. 2022. The problem-based benchmark suite (PBBS), V2. In PPoPP ’22:
+                                                                               27th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming,
+semantics.                                                                     Seoul, Republic of Korea, April 2 - 6, 2022, Jaejin Lee, Kunal Agrawal, and Michael F.
+                                                                               Spear (Eds.). ACM, 445–447. doi:10.1145/3503221.3508422
+   Lightweight Scheduling Libraries. Our implementation is built on        [5] Nimar S. Arora, Robert D. Blumofe, and C. Greg Plaxton. 1998. Thread scheduling
+top of ParlayLib [8], a C++ library offering a parallel scheduler and          for multiprogrammed multiprocessors. In Proceedings of the Tenth Annual ACM
+                                                                               Symposium on Parallel Algorithms and Architectures (Puerto Vallarta, Mexico)
+fundamental parallel primitives. Similar “library-only” aproaches              (SPAA ’98). Association for Computing Machinery, New York, NY, USA, 119–129.
+are available across many languages (we name a few examples in                 doi:10.1145/277651.277678
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                                                   Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+ [6] Matteo Basso, Eduardo Rosales, Filippo Schiavio, Andrea Rosà, and Walter Binder.             Programming, PPOPP 2012, New Orleans, LA, USA, February 25-29, 2012, J. Ra-
+     2022. Accurate Fork-Join Profiling on the Java Virtual Machine. In Euro-Par                  manujam and P. Sadayappan (Eds.). ACM, 193–204. doi:10.1145/2145816.2145841
+     2022: Parallel Processing - 28th International Conference on Parallel and Distributed   [23] Jonathan Lifflander, Sriram Krishnamoorthy, and Laxmikant V. Kalé. 2013. Steal
+     Computing, Glasgow, UK, August 22-26, 2022, Proceedings (Lecture Notes in Com-               Tree: low-overhead tracing of work stealing schedulers. In ACM SIGPLAN Con-
+     puter Science, Vol. 13440), José Cano and Phil Trinder (Eds.). Springer, 35–50.              ference on Programming Language Design and Implementation, PLDI ’13, Seattle,
+     doi:10.1007/978-3-031-12597-3_3                                                              WA, USA, June 16-19, 2013, Hans-Juergen Boehm and Cormac Flanagan (Eds.).
+ [7] Michael A. Bender, Jeremy T. Fineman, Seth Gilbert, and Charles E. Leiserson.                ACM, 507–518. doi:10.1145/2491956.2462193
+     2004. On-the-fly maintenance of series-parallel relationships in fork-join multi-       [24] John M. Mellor-Crummey. 1991. On-the-fly detection of data races for programs
+     threaded programs. In SPAA 2004: Proceedings of the Sixteenth Annual ACM                     with nested fork-join parallelism. In Proceedings Supercomputing ’91, Albuquerque,
+     Symposium on Parallelism in Algorithms and Architectures, June 27-30, 2004,                  NM, USA, November 18-22, 1991, Joanne L. Martin (Ed.). ACM, 24–33. doi:10.1145/
+     Barcelona, Spain, Phillip B. Gibbons and Micah Adler (Eds.). ACM, 133–144.                   125826.125861
+     doi:10.1145/1007912.1007933                                                             [25] Stefan K. Muller. 2022. Static prediction of parallel computation graphs. Proc.
+ [8] Guy E. Blelloch, Daniel Anderson, and Laxman Dhulipala. 2020. ParlayLib - A                  ACM Program. Lang. 6, POPL (2022), 1–31. doi:10.1145/3498708
+     Toolkit for Parallel Algorithms on Shared-Memory Multicore Machines. In SPAA            [26] Itzhak Nudler and Larry Rudolph. 1986. Tools for the efficient development of
+     ’20: 32nd ACM Symposium on Parallelism in Algorithms and Architectures, Virtual              efficient parallel programs. In Proceedings of the first Israeli conference on computer
+     Event, USA, July 15-17, 2020, Christian Scheideler and Michael Spear (Eds.). ACM,            systems engineering. 4–1.
+     507–509. doi:10.1145/3350755.3400254                                                    [27] OpenMP. 2025. OpenMP: The OpenMP API specification for parallel programming.
+ [9] Robert D. Blumofe, Christopher F. Joerg, Bradley C. Kuszmaul, Charles E.                     https://www.openmp.org/
+     Leiserson, Keith H. Randall, and Yuli Zhou. 1996. Cilk: An Efficient Multi-             [28] The Rust Project Developers. 2025. Rayon. https://github.com/rayon-rs/rayon
+     threaded Runtime System. J. Parallel Distributed Comput. 37, 1 (1996), 55–69.           [29] Tao B. Schardl, Tyler Denniston, Damon Doucet, Bradley C. Kuszmaul, I-Ting An-
+     doi:10.1006/JPDC.1996.0107                                                                   gelina Lee, and Charles E. Leiserson. 2018. The CSI Framework for Compiler-
+[10] Robert D. Blumofe and Charles E. Leiserson. 1999. Scheduling multithreaded                   Inserted Program Instrumentation. In Abstracts of the 2018 ACM International
+     computations by work stealing. J. ACM 46, 5 (Sept. 1999), 720–748. doi:10.1145/              Conference on Measurement and Modeling of Computer Systems, SIGMETRICS 2018,
+     324133.324234                                                                                Irvine, CA, USA, June 18-22, 2018, Konstantinos Psounis, Aditya Akella, and Adam
+[11] Vincent Cavé, Jisheng Zhao, Jun Shirako, and Vivek Sarkar. 2011. Habanero-Java:              Wierman (Eds.). ACM, 100–102. doi:10.1145/3219617.3219657
+     the new adventures of old X10. In Proceedings of the 9th International Conference       [30] Tao B. Schardl, Bradley C. Kuszmaul, I-Ting Angelina Lee, William M. Leiserson,
+     on Principles and Practice of Programming in Java, PPPJ 2011, Kongens Lyngby,                and Charles E. Leiserson. 2015. The Cilkprof Scalability Profiler. In Proceedings of
+     Denmark, August 24-26, 2011, Christian W. Probst and Christian Wimmer (Eds.).                the 27th ACM on Symposium on Parallelism in Algorithms and Architectures, SPAA
+     ACM, 51–61. doi:10.1145/2093157.2093165                                                      2015, Portland, OR, USA, June 13-15, 2015, Guy E. Blelloch and Kunal Agrawal
+[12] Philippe Charles, Christian Grothoff, Vijay A. Saraswat, Christopher Donawa,                 (Eds.). ACM, 89–100. doi:10.1145/2755573.2755603
+     Allan Kielstra, Kemal Ebcioglu, Christoph von Praun, and Vivek Sarkar. 2005. X10:       [31] Tao B. Schardl and I-Ting Angelina Lee. 2023. OpenCilk: A Modular and Ex-
+     an object-oriented approach to non-uniform cluster computing. In Proceedings                 tensible Software Infrastructure for Fast Task-Parallel Code. In Proceedings of
+     of the 20th Annual ACM SIGPLAN Conference on Object-Oriented Programming,                    the 28th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel
+     Systems, Languages, and Applications, OOPSLA 2005, October 16-20, 2005, San                  Programming, PPoPP 2023, Montreal, QC, Canada, 25 February 2023 - 1 March 2023,
+     Diego, CA, USA, Ralph E. Johnson and Richard P. Gabriel (Eds.). ACM, 519–538.                Maryam Mehri Dehnavi, Milind Kulkarni, and Sriram Krishnamoorthy (Eds.).
+     doi:10.1145/1094811.1094852                                                                  ACM, 189–203. doi:10.1145/3572848.3577509
+[13] Domainslib Developers. 2026. domainslib: Parallel Programming over Domains              [32] Tao B. Schardl, William S. Moses, and Charles E. Leiserson. 2019. Tapir: Em-
+     for Multicore OCaml. https://github.com/ocaml-multicore/domainslib                           bedding Recursive Fork-join Parallelism into LLVM’s Intermediate Represen-
+[14] Mingdong Feng and Charles E. Leiserson. 1999. Efficient Detection of Deter-                  tation. ACM Trans. Parallel Comput. 6, 4, Article 19 (Dec. 2019), 33 pages.
+     minacy Races in Cilk Programs. Theory Comput. Syst. 32, 3 (1999), 301–326.                   doi:10.1145/3365655
+     doi:10.1007/S002240000120                                                               [33] K. C. Sivaramakrishnan, Stephen Dolan, Leo White, Sadiq Jaffer, Tom Kelly,
+[15] Matteo Frigo, Pablo Halpern, Charles E. Leiserson, and Stephen Lewin-Berlin.                 Anmol Sahoo, Sudha Parimala, Atul Dhiman, and Anil Madhavapeddy. 2020.
+     2009. Reducers and other Cilk++ hyperobjects. In SPAA 2009: Proceedings of                   Retrofitting parallelism onto OCaml. Proc. ACM Program. Lang. 4, ICFP (2020),
+     the 21st Annual ACM Symposium on Parallelism in Algorithms and Architectures,                113:1–113:30. doi:10.1145/3408995
+     Calgary, Alberta, Canada, August 11-13, 2009, Friedhelm Meyer auf der Heide and         [34] Daniel Spoonhower, Guy E. Blelloch, Robert Harper, and Phillip B. Gibbons. 2010.
+     Michael A. Bender (Eds.). ACM, 79–90. doi:10.1145/1583991.1584017                            Space profiling for parallel functional programs. J. Funct. Program. 20, 5-6 (2010),
+[16] Matteo Frigo, Charles E. Leiserson, and Keith H. Randall. 1998. The Implementa-              417–461. doi:10.1017/S0956796810000146
+     tion of the Cilk-5 Multithreaded Language. In Proceedings of the ACM SIGPLAN            [35] Guy L. Steele Jr., Doug Lea, and Christine H. Flood. 2014. Fast splittable pseudoran-
+     ’98 Conference on Programming Language Design and Implementation (PLDI), Mon-                dom number generators. In Proceedings of the 2014 ACM International Conference
+     treal, Canada, June 17-19, 1998, Jack W. Davidson, Keith D. Cooper, and A. Michael           on Object Oriented Programming Systems Languages & Applications, OOPSLA 2014,
+     Berman (Eds.). ACM, 212–223. doi:10.1145/277650.277725                                       part of SPLASH 2014, Portland, OR, USA, October 20-24, 2014, Andrew P. Black and
+[17] Yuxiong He, Charles E. Leiserson, and William M. Leiserson. 2010. The Cilkview               Todd D. Millstein (Eds.). ACM, 453–472. doi:10.1145/2660193.2660195
+     scalability analyzer. In SPAA 2010: Proceedings of the 22nd Annual ACM Symposium        [36] Yihan Sun, Daniel Ferizovic, and Guy E. Blelloch. 2018. PAM: parallel augmented
+     on Parallelism in Algorithms and Architectures, Thira, Santorini, Greece, June 13-           maps. In Proceedings of the 23rd ACM SIGPLAN Symposium on Principles and
+     15, 2010, Friedhelm Meyer auf der Heide and Cynthia A. Phillips (Eds.). ACM,                 Practice of Parallel Programming, PPoPP 2018, Vienna, Austria, February 24-28,
+     145–156. doi:10.1145/1810479.1810509                                                         2018, Andreas Krall and Thomas R. Gross (Eds.). ACM, 290–304. doi:10.1145/
+[18] Feiyang Jin, Lechen Yu, Tiago Cogumbreiro, Jun Shirako, and Vivek Sarkar. 2023.              3178487.3178509
+     Dynamic Determinacy Race Detection for Task-Parallel Programs with Promises.            [37] Rishi Surendran and Vivek Sarkar. 2016. Dynamic Determinacy Race Detection
+     In 37th European Conference on Object-Oriented Programming, ECOOP 2023, Seattle,             for Task Parallelism with Futures. In Runtime Verification - 16th International
+     Washington, United States, July 17-21, 2023 (LIPIcs, Vol. 263), Karim Ali and Guido          Conference, RV 2016, Madrid, Spain, September 23-30, 2016, Proceedings (Lecture
+     Salvaneschi (Eds.). Schloss Dagstuhl - Leibniz-Zentrum für Informatik, 13:1–13:30.           Notes in Computer Science, Vol. 10012), Yliès Falcone and César Sánchez (Eds.).
+     doi:10.4230/LIPICS.ECOOP.2023.13                                                             Springer, 368–385. doi:10.1007/978-3-319-46982-9_23
+[19] Tim Kaler, William Kuszmaul, Tao B. Schardl, and Daniele Vettorel. 2020. Cilk-          [38] Nathan R. Tallent and John M. Mellor-Crummey. 2009. Identifying Performance
+     mem: Algorithms for Analyzing the Memory High-Water Mark of Fork-Join                        Bottlenecks in Work-Stealing Computations. Computer 42, 11 (2009), 44–50.
+     Parallel Programs. In 1st Symposium on Algorithmic Principles of Computer Sys-               doi:10.1109/MC.2009.396
+     tems, APOCS 2020, Salt Lake City, UT, USA, January 8, 2020, Bruce M. Maggs (Ed.).       [39] Robert Utterback, Kunal Agrawal, Jeremy T. Fineman, and I-Ting Angelina Lee.
+     SIAM, 162–176. doi:10.1137/1.9781611976021.12                                                2016. Provably Good and Practically Efficient Parallel Race Detection for Fork-
+[20] Kate Keahey, Jason Anderson, Zhuo Zhen, Pierre Riteau, Paul Ruth, Dan Stanzione,             Join Programs. In Proceedings of the 28th ACM Symposium on Parallelism in
+     Mert Cevik, Jacob Colleran, Haryadi S. Gunawi, Cody Hammock, Joe Mambretti,                  Algorithms and Architectures, SPAA 2016, Asilomar State Beach/Pacific Grove, CA,
+     Alexander Barnes, François Halbach, Alex Rocha, and Joe Stubbs. 2020. Lessons                USA, July 11-13, 2016, Christian Scheideler and Seth Gilbert (Eds.). ACM, 83–94.
+     Learned from the Chameleon Testbed. In Proceedings of the 2020 USENIX Annual                 doi:10.1145/2935764.2935801
+     Technical Conference (USENIX ATC ’20). USENIX Association.                              [40] Robert Utterback, Kunal Agrawal, Jeremy T. Fineman, and I-Ting Angelina Lee.
+[21] Doug Lea. 2000. A Java fork/join framework. In Proceedings of the ACM 2000                   2019. Efficient race detection with futures. In Proceedings of the 24th ACM
+     Java Grande Conference, San Francisco, CA, USA, June 3-5, 2000, Dennis Gannon                SIGPLAN Symposium on Principles and Practice of Parallel Programming, PPoPP
+     and Piyush Mehrotra (Eds.). ACM, 36–43. doi:10.1145/337449.337465                            2019, Washington, DC, USA, February 16-20, 2019, Jeffrey K. Hollingsworth and
+[22] Charles E. Leiserson, Tao B. Schardl, and Jim Sukha. 2012. Deterministic parallel            Idit Keidar (Eds.). ACM, 340–354. doi:10.1145/3293883.3295732
+     random-number generation for dynamic-multithreading platforms. In Proceed-              [41] UXL Foundation. 2025. oneAPI Threading Building Blocks. https://uxlfoundation.
+     ings of the 17th ACM SIGPLAN Symposium on Principles and Practice of Parallel                github.io/oneTBB/
+Scheduler Augmentation                                                                  SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+[42] Sam Westrick, Jatin Arora, and Umut A. Acar. 2022. Entanglement Detection
+     with Near-Zero Cost. Proc. ACM Program. Lang. 6, ICFP, Article 115 (aug 2022),
+     32 pages. doi:10.1145/3547646
+[43] Sam Westrick, Larry Wang, and Umut A. Acar. 2022. DePa: Simple, Provably Effi-
+     cient, and Practical Order Maintenance for Task Parallelism. CoRR abs/2204.14168
+     (2022). arXiv:2204.14168 doi:10.48550/ARXIV.2204.14168
+[44] Yifan Xu, Kunal Agrawal, and I-Ting Angelina Lee. 2021. Efficient Parallel
+     Determinacy Race Detection for Structured Futures. In SPAA ’21: 33rd ACM
+     Symposium on Parallelism in Algorithms and Architectures, Virtual Event, USA,
+     6-8 July, 2021, Kunal Agrawal and Yossi Azar (Eds.). ACM, 398–409. doi:10.1145/
+     3409964.3461815
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                               Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+class SpaceVertex {                                                       and the local high-water mark of 𝑣 ′ is
+  int64_t 𝛿 = 0; uint64_t s1 = 0, sinf = 0;
+  void join(V* vl, V* vr, V* vc) {                                                           ℎ(𝑣 ′ ) = max prefix sum of 𝑓 (𝑣 ′ )
+    vc->s1 = max(s1, 𝛿 + vl->s1, 𝛿 + vl->𝛿 + vr->s1);
+    vc->sinf = max(sinf, 𝛿 + vl->sinf + vr->sinf);                           The local HWM represents the peak memory footprint of a single
+    vc->𝛿 = 𝛿 + vl->𝛿 + vr->𝛿;                                            vertex.
+  }
+                                                                             High-Water Mark. We generalize HWM to a schedule and then
+  void alloc(size_t sz) {
+    𝛿 += sz;                                                              the entire space graph.
+    s1 = max(s1, 𝛿);
+                                                                            Definition A.3. Let 𝑈® be a schedule over the space graph 𝐺. The
+    sinf = max(sinf, 𝛿);
+  }                                                                       high-water mark (HWM) of schedule 𝑈® is
+  void dealloc(size_t sz) { 𝛿 -= sz; }                                                              𝐻𝑊 𝑀 (𝑈® ) = max Δ𝑈𝑖
+}                                                                                                                  𝑖=1,2,··· ,𝑛
+
+                                                                             The HWM represents the peak memory consumption for a spe-
+Figure 13: Augmentation to track space usage in terms of 𝑆 1              cific schedule; it captures the behavior of an individual execution,
+and 𝑆 ∞ .                                                                 but not of the program.
+                                                                               Definition A.4. The worst-case HWM of the space graph 𝐺 on
+A     Proof for the SpaceVertex Augmentation                              is                     n                                    o
+    Figure 13 presents an extended definition of the SpaceVertex                   𝑆 ∞ (𝐺) = max 𝐻𝑊 𝑀 (𝑈® ) | 𝑈® is a schedule over 𝐺
+with the additional capability to track the sequential high-water
+                                                                            On the other hand, the worst-case HWM considers all possible
+mark. Furthermore, we consider the series-parallel graph construc-
+                                                                          ways to execute the graph, strongly upper-bounding the space
+tion where upon series composition, the earlier graph’s sink be-
+                                                                          consumption of the program regardless of the schedule.
+comes the source of the later graph.
+    For a space vertex 𝑣, we define 𝛿 (𝑣) to be the memory allocated           Corollary A.5. Let I (𝐺) be the set of all prefixes of 𝐺.
+by 𝑣. If 𝑣 deallocated, 𝛿 (𝑣) < 0 and if 𝑣 is a fork or join vertex,                                  𝑆 ∞ (𝐺) = max Δ𝑈
+𝛿 (𝑣) = 0. As a shorthand, we also define Δ𝑇 = 𝑣 ∈𝑇 𝛿 (𝑣) where 𝑇
+                                                    Í
+                                                                                                                 𝑈 ∈ I (𝐺 )
+is a set of vertices.                                                          Corollary A.6.
+    A set of vertices 𝑈 is a prefix (also called an initial segment) of                                    𝑆 ∞ (𝐺) ≥ Δ𝐺
+𝐺 if and only if for every 𝑣 ∈ 𝑈 , the ancesters of 𝑣 are also members
+of 𝑈 . A schedule 𝑈® over 𝐺 is the ordered sequence of prefixes           A.2      Computing 𝑆 1 and 𝑆 ∞
+𝑈 1, 𝑈 2, · · · , 𝑈𝑛 where 𝑈𝑖 ⊂ 𝑈𝑖+1 . Each 𝑈𝑖 represents vertices that
+                                                                          Now, we present formulae for deriving the 𝑆 1 and 𝑆 ∞ values of a
+have been completed at timestep 𝑖.
+                                                                          computation graph. We approach this inductively, starting with the
+                                                                          singleton graph.
+A.1      Mapping to Computation Graphs
+Let 𝐺 be a space graph with corresponding computation graph 𝐺 ′ .           Lemma A.7 (Singleton Graph). Let 𝐺 ′ = {𝑣 } be a singleton
+We introduce, for the purposes of the proof, the function 𝑓 , which       computation graph. Then, 𝑆 ∞ (𝐺 ′ ) = 𝑆 1 (𝐺 ′ ) = ℎ(𝑣 ′ ).
+given a computation vertex 𝑣 ′ ∈ 𝐺 ′ , retrieves the corresponding          Lemma A.8 (𝑆 ∞ Parallel Composition). Let 𝐺 ′ be a parallel
+chain of space vertices of 𝑣 ′ .                                          composition of 𝐺 𝐿′ , 𝐺𝑅′ with source 𝑣 and sink 𝑤. Then
+   Because the space graph subdivides a computation vertex into
+multiple vertices, a prefix 𝑈 ⊆ 𝐺 may represent transient states                                     
+                                                                                                     
+                                                                                                      ℎ(𝑣)                                        (1a)
+                                                                                       𝑆 ∞ (𝐺 ) = max 𝛿 (𝑣) + 𝑆 ∞ (𝐺 𝐿′ ) + 𝑆 ∞ (𝐺 𝑅′ ),
+                                                                                             ′
+                                                                                                     
+                                                                                                     
+where a computation vertex has only partially completed. To ad-                                                                                    (1b)
+                                                                                                      𝛿 (𝑣) + Δ𝐺 ′ + Δ𝐺 ′ + ℎ(𝑤),
+                                                                                                     
+dress this gap, we introduce 𝐷𝑜𝑛𝑒 to represent computation vertices                                  
+                                                                                                                                                    (1c)
+                                                                                                                 𝐿         𝑅
+that have to completion and 𝑅𝑢𝑛𝑛𝑖𝑛𝑔 to represent those that have
+only partially executed.                                                     Proof. By Corollary A.5, 𝑆 ∞ (𝐺 ′ ) is the maximum Δ𝑈 over all
+                                                                          prefixes 𝑈 of 𝐺 ′ . We case-split on the structure of 𝑈 .
+   Definition A.1. Let the 𝐺 ′ be the computation graph representing
+                                                                             (a) 𝑈 does not extend past 𝑣. Then 𝑈 contains only a prefix of
+the space graph 𝐺. Let 𝑈 be a prefix of 𝐺.
+                                                                                 𝑣’s space vertices, so Δ𝑈 ≤ ℎ(𝑣).
+          𝐷𝑜𝑛𝑒 (𝑈 ) = {𝑣 ′ ∈ 𝐺 ′ | 𝑓 (𝑣 ′ ) ⊆ 𝑈 }                            (b) 𝑈 extends into 𝐺 𝐿 and/or 𝐺 𝑅 but does not reach 𝑤. Then 𝑈
+      𝑅𝑢𝑛𝑛𝑖𝑛𝑔(𝑈 ) = {𝑤 ′ ∈ 𝐺 ′ | 𝑓 (𝑤 ′ ) ∩ 𝑈 ≠ ∅ ∧ 𝑓 (𝑤 ′ ) ⊄ 𝑈 }               contributes 𝛿 (𝑣) from the completed source, plus prefixes
+                                                                                 𝑈𝐿 ⊆ 𝐺 𝐿 and 𝑈𝑅 ⊆ 𝐺 𝑅 . Thus Δ𝑈 = 𝛿 (𝑣) + Δ𝑈𝐿 + Δ𝑈𝑅 . Since
+  Additionally, we extend the 𝛿 function to computation vertices                 𝑈𝐿 and 𝑈𝑅 are independent prefixes, this is maximized at
+and introduce the notion of a local high-water mark (HWM).                       𝛿 (𝑣) + 𝑆 ∞ (𝐺 𝐿′ ) + 𝑆 ∞ (𝐺 𝑅′ ).
+                                                                             (c) 𝑈 reaches 𝑤. Both 𝐺 𝐿 and 𝐺 𝑅 must be fully completed for 𝑤
+    Definition A.2. Let 𝑣 ′ ∈ 𝐺 ′ .
+                                           ∑︁                                    to become ready, so Δ𝑈 = 𝛿 (𝑣) + Δ𝐺 𝐿′ + Δ𝐺 𝑅′ + Δ𝑈 𝑤 where
+                            𝛿 (𝑣 ′ ) =                  𝛿 (𝑣)                    𝑈 𝑤 is a prefix of 𝑤’s space vertices. This is maximized when
+                                         𝑣 ∈ 𝑓 (𝑣 ′ )                            Δ𝑈 𝑤 = ℎ(𝑤).
+Scheduler Augmentation                                                                                     SPAA ’26, July 06–10, 2026, London, United Kingdom
+
+
+Taking the maximum over all three cases gives the stated formula.             value. Then, we argue that this invariant is upheld by subsequent
+                                                               □              allocations and deallocations in 𝑣.
+                                                                                   Net memory. Immediately after joining, 𝑢.𝑑𝑒𝑙𝑡𝑎 = 𝑣 .𝑑𝑒𝑙𝑡𝑎 +
+  Lemma A.9 (𝑆 1 Parallel Composition). Let 𝐺 ′ be a parallel                 𝑣 𝐿 .𝑑𝑒𝑙𝑡𝑎 + 𝑣 𝑅 .𝑑𝑒𝑙𝑡𝑎. By induction, 𝑣 𝐿 .𝑑𝑒𝑙𝑡𝑎 = Δ𝐺 𝐿 and 𝑣 𝑅 .𝑑𝑒𝑙𝑡𝑎 =
+composition of 𝐺 𝐿′ , 𝐺𝑅′ with source 𝑣 and sink 𝑤. Then                      Δ𝐺 𝑅 . Thus, at the moment of the join, 𝑣.𝑑𝑒𝑙𝑡𝑎 correctly reflects the
+                             
+                              ℎ(𝑣),                                  (2a)    net memory allocated by the computation until that point. This
+                             
+                              𝛿 (𝑣) + 𝑆 1 (𝐺 𝐿′ ),
+                                                                             invariant is preserved up until 𝑣 is completed. Therefore, upon
+                                                                     (2b)
+            𝑆 1 (𝐺 ′ ) = max
+                             
+                                                                              completion of 𝐺, 𝑣.𝑑𝑒𝑙𝑡𝑎 = Δ𝐺.
+                              𝛿 (𝑣) + Δ𝐺 𝐿′ + 𝑆 1 (𝐺 𝑅′ ),           (2c)
+                                                                                   Parallel HWM. The join method sets
+                             
+                             
+                              𝛿 (𝑣) + Δ𝐺 ′ + Δ𝐺 ′ + ℎ(𝑤)
+                             
+                                                                      (2d)
+                                           𝐿       𝑅                                                                                        
+                                                                                        𝑣.𝑠𝑖𝑛𝑓 = max 𝑢.𝑠𝑖𝑛𝑓 , 𝑢.𝑑𝑒𝑙𝑡𝑎 + 𝑣 𝐿 .𝑠𝑖𝑛𝑓 + 𝑣 𝑅 .𝑠𝑖𝑛𝑓 .
+  Proof. In a sequential left-to-right schedule, the execution first
+completes 𝑣’s space vertices, then all of 𝐺 𝐿 , then all of 𝐺 𝑅 , then 𝑤’s    By the inductive hypothesis, 𝑣 𝐿 .𝑠𝑖𝑛𝑓 = 𝑆 ∞ (𝐺 𝐿 ) and 𝑣 𝑅 .𝑠𝑖𝑛𝑓 =
+space vertices. We case-split based on when the peak occurs.                  𝑆 ∞ (𝐺 𝑅 ). By Lemma A.7, 𝑢.𝑠𝑖𝑛𝑓 = 𝑆 ∞ ({𝑢}) = ℎ(𝑢). Substituting
+                                                                              these values, we have
+   (a) During 𝑣: The peak is at most ℎ(𝑣).
+                                                                                                                                              
+   (b) During 𝐺 𝐿 : The accumulated memory is 𝛿 (𝑣) plus 𝐺 𝐿 ’s con-                       𝑣.𝑠𝑖𝑛𝑓 = max ℎ(𝑢), 𝛿 (𝑢) + 𝑆 ∞ (𝐺 𝐿 ) + 𝑆 ∞ (𝐺 𝑅 )
+       tributions, yielding at most 𝛿 (𝑣) + 𝑆 1 (𝐺 𝐿′ ).
+                                                                              and 𝑣.𝑑𝑒𝑙𝑡𝑎 = 𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅 . Since no allocations have yet
+   (c) During 𝐺 𝑅 : Since we consider a sequential left-to-right sched-
+                                                                              occurred in 𝑣 at this point, ℎ(𝑣) = 0. By Corollary A.6,
+       ule, 𝐺 𝐿 must have fully completed prior to the start of 𝐺 𝑅 .
+       So, the baseline is 𝛿 (𝑣) + Δ𝐺 𝐿′ , yielding at most 𝛿 (𝑣) + Δ𝐺 𝐿′ +                          𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅 + ℎ(𝑣)
+       𝑆 1 (𝐺 𝑅′ ).                                                                                  = 𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅
+   (d) During 𝑤: Both children are done, giving baseline 𝛿 (𝑣) +
+                                                                                                     ≤ 𝛿 (𝑢) + 𝑆 ∞ (𝐺 𝐿 ) + 𝑆 ∞ (𝐺 𝑅 )
+       Δ𝐺 𝐿′ + Δ𝐺 𝑅′ , yielding at most 𝛿 (𝑣) + Δ𝐺 𝐿′ + Δ𝐺 𝑅′ + ℎ(𝑤).
+Taking the maximum gives the stated formula.                              □   Therefore, at join time, case (1b) does not dominate the other two
+                                                                              terms.
+   Lemma A.10 (Series Composition). Let 𝐺 ′ be a series composi-                 As subsequent allocations and deallocations occur in 𝑣, the alloc
+tion of 𝐺 1′ , 𝐺 2′ sharing vertex 𝑢. Then for 𝑝 ∈ {1, ∞},                    method updates 𝑣.𝑠𝑖𝑛𝑓 ← max(𝑣.𝑠𝑖𝑛𝑓 , 𝑣.𝑑𝑒𝑙𝑡𝑎). Starting from
+              𝑆𝑝 (𝐺 ′ ) = max 𝑆𝑝 (𝐺 1′ ), Δ(𝐺 1′ \ {𝑢}) + 𝑆𝑝 (𝐺 2′ )
+                                                                     
+                                                                                                    𝑣.𝑑𝑒𝑙𝑡𝑎 = 𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅
+   Proof. Any prefix 𝑈 of 𝐺 is either a prefix of 𝐺 1 , yielding the          the maximum value 𝑣.𝑑𝑒𝑙𝑡𝑎 attains over 𝑣’s own space vertices is
+first argument to max, or it is the entire 𝐺 1 (excluding the shared          𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅 + ℎ(𝑣). Therefore, upon completion,
+vertex 𝑢 to avoid double-counting) combined with a prefix of 𝐺 2 ,
+yielding the second argument to max.                               □                     𝑣.𝑠𝑖𝑛𝑓 = max ℎ(𝑢) , 𝛿 (𝑢) + 𝑆 ∞ (𝐺 𝐿 ) + 𝑆 ∞ (𝐺 𝑅 ),
+                                                                                                      |{z} |              {z              }
+                                                                                                             (1𝑎)                    (1𝑏 )
+    Theorem A.11. Let 𝐺 be a fork-join computation graph and 𝑣 be                                          𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅 + ℎ(𝑣)
+                                                                                                                                             
+its sink vertex, augmented with SpaceVertex definitions. The vertex                                        |           {z          }
+𝑣 satisfies                                                                                                              (1𝑐 )
+
+                           𝑣.delta = Δ𝐺                                       matching (1a)–(1c) of Lemma A.8.
+                                                                                Sequential HWM. The join method sets
+                               𝑣.s1 = 𝑆 1 (𝐺)                                                                                                    
+                            𝑣.sinf = 𝑆 ∞ (𝐺)                                   𝑣.𝑠1 = max 𝑢.𝑠1, 𝑢.𝑑𝑒𝑙𝑡𝑎 + 𝑣 𝐿 .𝑠1, 𝑢.𝑑𝑒𝑙𝑡𝑎 + 𝑣 𝐿 .𝑑𝑒𝑙𝑡𝑎 + 𝑣 𝑅 .𝑠1 .
+                                                                              By induction, 𝑣 𝐿 .𝑠1 = 𝑆 1 (𝐺 𝐿 ), 𝑣 𝑅 .𝑠1 = 𝑆 1 (𝐺 𝑅 ), and 𝑣 𝐿 .𝑑𝑒𝑙𝑡𝑎 = Δ𝐺 𝐿 .
+                                                                              By Lemma A.7, 𝑢.𝑠1 = ℎ(𝑢). Thus, immediately after the join,
+   Proof. We prove by structural induction on the series-parallel
+                                                                                   𝑣.𝑠1 = max ℎ(𝑢), 𝛿 (𝑢) + 𝑆 1 (𝐺 𝐿 ), 𝛿 (𝑢) + Δ𝐺 𝐿 + 𝑆 1 (𝐺 𝑅 ) .
+                                                                                                                                                       
+dag 𝐺.
+   Base case. Let 𝐺 be the singleton graph with vertex 𝑣.                     By the same argument as for 𝑆 ∞ , subsequent allocations at 𝑣 con-
+   Net memory. The alloc and dealloc methods update the delta                 tribute the additional term (2d): 𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺𝑅 + ℎ(𝑣). Upon
+field cumulatively. Therefore, at the end of the computation, delta           completion,
+contains the sum of the 𝛿 values of its internal space vertices. Defi-
+nition A.2 then gives 𝑣.𝑑𝑒𝑙𝑡𝑎 = Δ𝐺.                                                          𝑣.𝑠1 = max ℎ(𝑢) , 𝛿 (𝑢) + 𝑆 1 (𝐺 𝐿 ),
+                                                                                                        |{z} |       {z        }
+   Parallel & Sequential HWM. Since the alloc method updates                                                  (2𝑎)               (2𝑏 )
+s1 and sinf at every call by taking the larger amongst the new                                               𝛿 (𝑢) + Δ𝐺 𝐿 + 𝑆 1 (𝐺 𝑅 ),
+delta value and the old s1/sinf, 𝑣.𝑠1 = 𝑣.𝑠𝑖𝑛𝑓 = ℎ(𝑣). Then, by                                              |        {z            }
+Lemma A.7, 𝑣 .𝑠1 = 𝑣.𝑠𝑖𝑛𝑓 = 𝑆 ∞ (𝐺) = 𝑆 1 (𝐺).                                                                          (2𝑐 )
+   Parallel Composition. Assume 𝐺 is a parallel composition                                                  𝛿 (𝑢) + Δ𝐺 𝐿 + Δ𝐺 𝑅 + ℎ(𝑣)
+                                                                                                                                                 
+of subgraphs 𝐺 𝐿 and 𝐺 𝑅 with source 𝑢 and sink 𝑣. Let 𝐺 𝐿 and                                               |           {z          }
+                                                                                                                           (2𝑑 )
+𝐺 𝑅 have sink 𝑣 𝐿 and 𝑣 𝑅 respectively. We first show that at the
+moment of joining, the join method correctly calculates the desired           matching (2a)–(2d) of Lemma A.9.
+SPAA ’26, July 06–10, 2026, London, United Kingdom                                                                     Sam Westrick, Darshan Dinesh Kumar, and Seong-Heon Jung
+
+
+ Suite       Short Name   Benchmark                                   Input Size          Input Details
+             intSort      integerSort/parallelRadixSort               𝑛 = 100M            randomSeq_100M_int: n ints generated uniformly at random in the range [0:n)
+             cmpSort      comparisonSort/sampleSort                   𝑛 = 100M            randomSeq_100M_double: n doubles generated uniformly at random in the range [0:1]
+             rmDup        removeDuplicates/parlayhash                 𝑛 = 100M            randomSeq_100M_int: n ints generated uniformly at random in the range [0:n)
+             hist         histogram/parallel                          𝑛 = 100M            randomSeq_100M_int: n ints generated uniformly at random in the range [0:n)
+             wordCnt      wordCounts/histogram                        𝑛 = 250M            wikipedia250M.txt: A sample from wikipedia’s xml source files
+             invIdx       invertedIndex/parallel                      𝑛 = 250M            wikipedia250M.txt: A sample from wikipedia’s xml source files
+             suffArr      suffixArray/parallelRange                   𝑛 = 34M             chr22.dna: A DNA sequence consisting only of the characters C,G,C,A,N
+             lrs          longestRepeatedSubstring/doubling           𝑛 = 34M             chr22.dna: A DNA sequence consisting only of the characters C,G,C,A,N
+             classDT      classify/decisionTree                       covtype.data        covtype.data: A data set used to predict the cover type of forests from cartographic variables
+             msf          minSpanningForest/parallelFilterKruskal     𝑉 = 16M, 𝐸 = 192M   rMatGraph_WE_12_16000000: Weighted undirected RMAT graph with parameters (.2,.125,.125,.55)
+             sf           spanningForest/ndST                         𝑉 = 16M, 𝐸 = 192M   rMatGraph_E_12_16000000: Undirected RMAT graph with parameters (.2,.125,.125,.55)
+ PBBS
+             bfs          breadthFirstSearch/backForwardBFS           𝑉 = 16M, 𝐸 = 192M   rMatGraph_J_12_16000000: Directed RMAT graph with parameters (.2,.125,.125,.55)
+             maxMatch     maximalMatching/incrementalMatching         𝑉 = 20M, 𝐸 = 200M   rMatGraph_E_10_20000000: Undirected RMAT graph with parameters (.2,.125,.125,.55)
+             mis          maximalIndependentSet/incrementalMIS        𝑉 = 16M, 𝐸 = 192M   rMatGraph_JR_12_16000000: Undirected RMAT graph with parameters (.2,.125,.125,.55)
+             nn           nearestNeighbors/octTree                    𝑛 = 10M             2Dkuzmin_10M: n 2D points chosen at random from the Kuzmin distribution
+             rayCast      rayCast/kdTree                              𝑛 = 1, 087, 716     happyTriangles happyRays: The “happy Buddha” mesh from the Stanford 3D Scanning Repository
+             cvxHull      convexHull/quickHull                        𝑛 = 100M            2Dkuzmin_100000000: n 2D points chosen at random from the Kuzmin distribution
+             delTri       delaunayTriangulation/incrementalDelaunay   𝑛 = 10M             2Dkuzmin_10M: n 2D points chosen at random from the Kuzmin distribution
+             delRef       delaunayRefine/incrementalRefine            𝑛 = 5M              2DkuzminDelaunay_5000000: n 2D points chosen at random from the Kuzmin distribution
+             nBody        nBody/parallelCK                            𝑛 = 1M              3DonSphere_1000000: n 3D points chosen uniformly at random on the surface of a unit sphere
+             rq2d         rangeQuery2d/parallelPlaneSweep             𝑛 = 10M             2Dkuzmin_10M: n 2D points chosen at random from the Kuzmin distribution
+             rq2d_ours    rangeQuery2d/parallelPlaneSweep             𝑛 = 10M             2Dkuzmin_10M: n 2D points chosen at random from the Kuzmin distribution
+             ldd          graph/low_diameter_decomposition            𝑉 = 10M, 𝐸 = 200M   Graph generated using the RMAT model
+             triCnt       graph/triangle_count                        𝑉 = 800K, 𝐸 = 16M   Graph generated using the RMAT model
+             karatsuba    numerical/karatsuba                         𝑛 = 10M             2 Bigint Numbers generated independently and uniformly at random in the range [0, 2n-1 ]
+             mcss         numerical/mcss                              𝑛 = 1, 000M         n integers generated uniformly at random in the range [-100, 100]
+ ParlayLib
+             primes       numerical/primes                            𝑛 = 800M            n is the limit of primes to generate
+             mergeSort    sorting/mergesort                           𝑛 = 10M             n longs generated uniformly at random in the range [0, n-1]
+             quickSort    sorting/quicksort                           𝑛 = 10M             n longs generated uniformly at random in the range [0, n-1]
+             huffman      string/huffman_tree                         𝑛 = 3M              Set of n discrete symbols whose probabilities are drawn from a randomized Harmonic distribution
+
+                                Table 2: Description of the PBBS and ParlayLib benchmarks used in Section 6.
+
+
+
+    Series Composition. Assume 𝐺 is a series composition of 𝐺 1
+and 𝐺 2 sharing vertex 𝑢, where 𝑣 is the sink of 𝐺 (and of 𝐺 2 ). By
+the inductive hypothesis, upon completion of 𝐺 1 , 𝑢.𝑑𝑒𝑙𝑡𝑎 = Δ𝐺 1 ,
+𝑢.𝑠1 = 𝑆 1 (𝐺 1 ), and 𝑢.𝑠𝑖𝑛𝑓 = 𝑆 ∞ (𝐺 1 ). Execution then continues with
+𝐺 2 , which has 𝑢 as its source.
+    Net memory. The delta field accumulates all net allocations
+throughout 𝐺. Since every vertex in 𝐺 is processed exactly once,
+𝑣.𝑑𝑒𝑙𝑡𝑎 = Δ𝐺 upon completion.
+    Parallel & Sequential HWM. After 𝐺 1 completes, 𝑢.𝑠𝑝 = 𝑆𝑝 (𝐺 1 )
+by induction. Since the algorithm updates 𝑠𝑝 only via max, 𝑣.𝑠𝑝 ≥
+𝑆𝑝 (𝐺 1 ) at all subsequent times.
+    In the combined execution, 𝑢’s space vertices are processed dur-
+ing 𝐺 1 and not revisited during 𝐺 2 . After 𝑢 completes, delta =
+Δ𝐺 1 = Δ(𝐺 1 \ {𝑢}) + 𝛿 (𝑢), whereas standalone 𝐺 2 would have
+delta = 𝛿 (𝑢) at the same point. Since subsequent operations mod-
+ify delta additively, the offset Δ(𝐺 1 \ {𝑢}) persists, so every post-𝑢
+peak in the combined execution exceeds its standalone counterpart
+by exactly Δ(𝐺 1 \ {𝑢}). Letting 𝑀 denote the maximum post-𝑢 peak
+in standalone 𝐺 2 , the algorithm gives
+
+                 𝑣 .𝑠𝑝 = max 𝑆𝑝 (𝐺 1 ), Δ(𝐺 1 \ {𝑢}) + 𝑀
+                                                                  
+
+
+   Since 𝑆𝑝 (𝐺 2 ) = max(ℎ(𝑢), 𝑀) and Δ(𝐺 1 \ {𝑢}) + ℎ(𝑢) ≤ 𝑆𝑝 (𝐺 1 )
+(the prefix of 𝐺 1 in which 𝐺 1 \ {𝑢} is complete and 𝑢 is at its local
+peak attains exactly this cost), replacing 𝑀 with 𝑆𝑝 (𝐺 2 ) does not
+change the outer max:
+
+              𝑣 .𝑠𝑝 = max 𝑆𝑝 (𝐺 1 ), Δ(𝐺 1 \ {𝑢}) + 𝑆𝑝 (𝐺 2 )
+                                                                      
+
+
+matching Lemma A.10.                                                               □
+
+B    Benchmark Details
+Table 2 presents details of the benchmarks used in our evaluation,
+including specifications of the inputs.
+

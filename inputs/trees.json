@@ -1,0 +1,9922 @@
+[
+  {
+    "seed": 0,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 24,
+        "output": 12,
+        "pre": 10,
+        "post": 14,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 1,
+        "output": 16,
+        "pre": 12,
+        "post": 1,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 12,
+        "output": 11,
+        "pre": 11,
+        "post": 16,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 9,
+        "output": 2,
+        "pre": 10,
+        "post": 15,
+        "children": [],
+        "leaf_work": 23
+      },
+      {
+        "id": 4,
+        "scratch": 24,
+        "output": 17,
+        "pre": 11,
+        "post": 7,
+        "children": [],
+        "leaf_work": 13
+      },
+      {
+        "id": 5,
+        "scratch": 17,
+        "output": 9,
+        "pre": 1,
+        "post": 5,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 14,
+        "output": 4,
+        "pre": 15,
+        "post": 13,
+        "children": [],
+        "leaf_work": 61
+      },
+      {
+        "id": 7,
+        "scratch": 28,
+        "output": 19,
+        "pre": 1,
+        "post": 4,
+        "children": [],
+        "leaf_work": 13
+      },
+      {
+        "id": 8,
+        "scratch": 19,
+        "output": 20,
+        "pre": 8,
+        "post": 8,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 9,
+        "output": 16,
+        "pre": 10,
+        "post": 8,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 22,
+        "output": 19,
+        "pre": 3,
+        "post": 15,
+        "children": [],
+        "leaf_work": 23
+      },
+      {
+        "id": 11,
+        "scratch": 12,
+        "output": 16,
+        "pre": 11,
+        "post": 9,
+        "children": [],
+        "leaf_work": 29
+      },
+      {
+        "id": 12,
+        "scratch": 4,
+        "output": 2,
+        "pre": 3,
+        "post": 7,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 14,
+        "output": 6,
+        "pre": 11,
+        "post": 13,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 14,
+        "scratch": 27,
+        "output": 16,
+        "pre": 11,
+        "post": 4,
+        "children": [],
+        "leaf_work": 26
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 2,
+        "output": 15,
+        "pre": 6,
+        "post": 9,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 26,
+        "output": 17,
+        "pre": 2,
+        "post": 1,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 10,
+        "output": 6,
+        "pre": 1,
+        "post": 11,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 20,
+        "output": 20,
+        "pre": 13,
+        "post": 4,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 4,
+        "scratch": 24,
+        "output": 16,
+        "pre": 7,
+        "post": 8,
+        "children": [],
+        "leaf_work": 44
+      },
+      {
+        "id": 5,
+        "scratch": 16,
+        "output": 7,
+        "pre": 2,
+        "post": 10,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 13,
+        "output": 11,
+        "pre": 9,
+        "post": 15,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 7,
+        "scratch": 31,
+        "output": 23,
+        "pre": 3,
+        "post": 4,
+        "children": [],
+        "leaf_work": 17
+      },
+      {
+        "id": 8,
+        "scratch": 2,
+        "output": 8,
+        "pre": 10,
+        "post": 4,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 9,
+        "output": 7,
+        "pre": 15,
+        "post": 7,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 28,
+        "output": 2,
+        "pre": 4,
+        "post": 8,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 11,
+        "scratch": 16,
+        "output": 22,
+        "pre": 2,
+        "post": 14,
+        "children": [],
+        "leaf_work": 24
+      },
+      {
+        "id": 12,
+        "scratch": 13,
+        "output": 23,
+        "pre": 7,
+        "post": 9,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 11,
+        "output": 14,
+        "pre": 11,
+        "post": 11,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 10,
+        "pre": 11,
+        "post": 5,
+        "children": [],
+        "leaf_work": 6
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 18,
+        "output": 23,
+        "pre": 2,
+        "post": 6,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 9,
+        "output": 16,
+        "pre": 3,
+        "post": 14,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 1,
+        "output": 18,
+        "pre": 13,
+        "post": 13,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 19,
+        "output": 17,
+        "pre": 8,
+        "post": 5,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 4,
+        "scratch": 14,
+        "output": 11,
+        "pre": 10,
+        "post": 3,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 5,
+        "scratch": 6,
+        "output": 15,
+        "pre": 15,
+        "post": 3,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 13,
+        "output": 14,
+        "pre": 3,
+        "post": 9,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 7,
+        "scratch": 1,
+        "output": 19,
+        "pre": 3,
+        "post": 14,
+        "children": [],
+        "leaf_work": 17
+      },
+      {
+        "id": 8,
+        "scratch": 16,
+        "output": 8,
+        "pre": 8,
+        "post": 15,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 13,
+        "output": 17,
+        "pre": 11,
+        "post": 1,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 5,
+        "output": 1,
+        "pre": 16,
+        "post": 11,
+        "children": [],
+        "leaf_work": 7
+      },
+      {
+        "id": 11,
+        "scratch": 17,
+        "output": 10,
+        "pre": 13,
+        "post": 2,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 12,
+        "scratch": 9,
+        "output": 13,
+        "pre": 1,
+        "post": 15,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 22,
+        "output": 19,
+        "pre": 1,
+        "post": 6,
+        "children": [],
+        "leaf_work": 49
+      },
+      {
+        "id": 14,
+        "scratch": 13,
+        "output": 4,
+        "pre": 16,
+        "post": 2,
+        "children": [],
+        "leaf_work": 32
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 17,
+        "output": 2,
+        "pre": 6,
+        "post": 13,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 16,
+        "output": 2,
+        "pre": 13,
+        "post": 7,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 9,
+        "output": 7,
+        "pre": 11,
+        "post": 16,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 1,
+        "output": 11,
+        "pre": 12,
+        "post": 5,
+        "children": [],
+        "leaf_work": 2
+      },
+      {
+        "id": 4,
+        "scratch": 10,
+        "output": 3,
+        "pre": 6,
+        "post": 1,
+        "children": [],
+        "leaf_work": 27
+      },
+      {
+        "id": 5,
+        "scratch": 30,
+        "output": 2,
+        "pre": 14,
+        "post": 14,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 28,
+        "output": 23,
+        "pre": 8,
+        "post": 4,
+        "children": [],
+        "leaf_work": 3
+      },
+      {
+        "id": 7,
+        "scratch": 21,
+        "output": 1,
+        "pre": 4,
+        "post": 6,
+        "children": [],
+        "leaf_work": 13
+      },
+      {
+        "id": 8,
+        "scratch": 28,
+        "output": 17,
+        "pre": 10,
+        "post": 13,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 24,
+        "pre": 5,
+        "post": 2,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 2,
+        "output": 21,
+        "pre": 5,
+        "post": 16,
+        "children": [],
+        "leaf_work": 47
+      },
+      {
+        "id": 11,
+        "scratch": 1,
+        "output": 23,
+        "pre": 5,
+        "post": 10,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 12,
+        "scratch": 1,
+        "output": 12,
+        "pre": 12,
+        "post": 4,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 21,
+        "output": 9,
+        "pre": 10,
+        "post": 10,
+        "children": [],
+        "leaf_work": 37
+      },
+      {
+        "id": 14,
+        "scratch": 22,
+        "output": 1,
+        "pre": 3,
+        "post": 6,
+        "children": [],
+        "leaf_work": 37
+      }
+    ]
+  },
+  {
+    "seed": 4,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 5,
+        "output": 10,
+        "pre": 12,
+        "post": 10,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 2,
+        "output": 3,
+        "pre": 5,
+        "post": 13,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 7,
+        "output": 12,
+        "pre": 8,
+        "post": 5,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 6,
+        "output": 9,
+        "pre": 6,
+        "post": 9,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 4,
+        "scratch": 14,
+        "output": 4,
+        "pre": 14,
+        "post": 5,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 5,
+        "scratch": 8,
+        "output": 3,
+        "pre": 8,
+        "post": 4,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 24,
+        "output": 20,
+        "pre": 5,
+        "post": 11,
+        "children": [],
+        "leaf_work": 17
+      },
+      {
+        "id": 7,
+        "scratch": 18,
+        "output": 3,
+        "pre": 3,
+        "post": 14,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 8,
+        "scratch": 13,
+        "output": 10,
+        "pre": 7,
+        "post": 7,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 14,
+        "output": 9,
+        "pre": 2,
+        "post": 3,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 26,
+        "output": 3,
+        "pre": 13,
+        "post": 5,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 11,
+        "scratch": 1,
+        "output": 19,
+        "pre": 4,
+        "post": 10,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 12,
+        "scratch": 16,
+        "output": 9,
+        "pre": 6,
+        "post": 7,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 6,
+        "output": 18,
+        "pre": 8,
+        "post": 6,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 14,
+        "scratch": 5,
+        "output": 12,
+        "pre": 4,
+        "post": 1,
+        "children": [],
+        "leaf_work": 57
+      }
+    ]
+  },
+  {
+    "seed": 5,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 23,
+        "output": 2,
+        "pre": 15,
+        "post": 6,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 5,
+        "output": 3,
+        "pre": 4,
+        "post": 6,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 5,
+        "output": 23,
+        "pre": 15,
+        "post": 16,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 8,
+        "output": 14,
+        "pre": 16,
+        "post": 9,
+        "children": [],
+        "leaf_work": 22
+      },
+      {
+        "id": 4,
+        "scratch": 21,
+        "output": 22,
+        "pre": 8,
+        "post": 4,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 5,
+        "scratch": 20,
+        "output": 17,
+        "pre": 2,
+        "post": 15,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 2,
+        "output": 5,
+        "pre": 6,
+        "post": 11,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 7,
+        "scratch": 7,
+        "output": 9,
+        "pre": 6,
+        "post": 4,
+        "children": [],
+        "leaf_work": 61
+      },
+      {
+        "id": 8,
+        "scratch": 14,
+        "output": 7,
+        "pre": 2,
+        "post": 9,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 32,
+        "output": 24,
+        "pre": 7,
+        "post": 8,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 24,
+        "output": 6,
+        "pre": 6,
+        "post": 1,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 11,
+        "scratch": 6,
+        "output": 3,
+        "pre": 16,
+        "post": 1,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 12,
+        "scratch": 16,
+        "output": 10,
+        "pre": 13,
+        "post": 11,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 22,
+        "output": 10,
+        "pre": 12,
+        "post": 1,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 14,
+        "scratch": 26,
+        "output": 24,
+        "pre": 3,
+        "post": 1,
+        "children": [],
+        "leaf_work": 48
+      }
+    ]
+  },
+  {
+    "seed": 6,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 22,
+        "output": 12,
+        "pre": 10,
+        "post": 12,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 16,
+        "output": 8,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 13,
+        "output": 19,
+        "pre": 16,
+        "post": 5,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 21,
+        "output": 24,
+        "pre": 16,
+        "post": 4,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 4,
+        "scratch": 14,
+        "output": 23,
+        "pre": 6,
+        "post": 5,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 5,
+        "scratch": 11,
+        "output": 3,
+        "pre": 14,
+        "post": 14,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 25,
+        "output": 11,
+        "pre": 1,
+        "post": 7,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 7,
+        "scratch": 31,
+        "output": 5,
+        "pre": 8,
+        "post": 16,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 4,
+        "pre": 4,
+        "post": 10,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 29,
+        "output": 9,
+        "pre": 2,
+        "post": 11,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 30,
+        "output": 15,
+        "pre": 9,
+        "post": 16,
+        "children": [],
+        "leaf_work": 47
+      },
+      {
+        "id": 11,
+        "scratch": 12,
+        "output": 5,
+        "pre": 4,
+        "post": 13,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 12,
+        "scratch": 31,
+        "output": 16,
+        "pre": 14,
+        "post": 7,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 20,
+        "output": 18,
+        "pre": 1,
+        "post": 10,
+        "children": [],
+        "leaf_work": 49
+      },
+      {
+        "id": 14,
+        "scratch": 8,
+        "output": 15,
+        "pre": 8,
+        "post": 10,
+        "children": [],
+        "leaf_work": 32
+      }
+    ]
+  },
+  {
+    "seed": 7,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 32,
+        "output": 13,
+        "pre": 1,
+        "post": 11,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 7,
+        "output": 15,
+        "pre": 2,
+        "post": 14,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 25,
+        "output": 20,
+        "pre": 4,
+        "post": 15,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 7,
+        "output": 20,
+        "pre": 8,
+        "post": 13,
+        "children": [],
+        "leaf_work": 49
+      },
+      {
+        "id": 4,
+        "scratch": 7,
+        "output": 2,
+        "pre": 6,
+        "post": 5,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 5,
+        "scratch": 10,
+        "output": 18,
+        "pre": 6,
+        "post": 1,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 1,
+        "output": 5,
+        "pre": 4,
+        "post": 15,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 7,
+        "scratch": 8,
+        "output": 7,
+        "pre": 4,
+        "post": 16,
+        "children": [],
+        "leaf_work": 27
+      },
+      {
+        "id": 8,
+        "scratch": 16,
+        "output": 18,
+        "pre": 15,
+        "post": 2,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 32,
+        "output": 4,
+        "pre": 9,
+        "post": 5,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 18,
+        "output": 9,
+        "pre": 15,
+        "post": 13,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 11,
+        "scratch": 25,
+        "output": 15,
+        "pre": 1,
+        "post": 1,
+        "children": [],
+        "leaf_work": 2
+      },
+      {
+        "id": 12,
+        "scratch": 4,
+        "output": 14,
+        "pre": 10,
+        "post": 2,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 19,
+        "output": 12,
+        "pre": 13,
+        "post": 5,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 14,
+        "scratch": 27,
+        "output": 7,
+        "pre": 10,
+        "post": 5,
+        "children": [],
+        "leaf_work": 14
+      }
+    ]
+  },
+  {
+    "seed": 8,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 31,
+        "output": 23,
+        "pre": 3,
+        "post": 15,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 8,
+        "output": 21,
+        "pre": 2,
+        "post": 15,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 15,
+        "output": 22,
+        "pre": 15,
+        "post": 12,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 7,
+        "output": 24,
+        "pre": 6,
+        "post": 15,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 4,
+        "scratch": 4,
+        "output": 20,
+        "pre": 4,
+        "post": 15,
+        "children": [],
+        "leaf_work": 27
+      },
+      {
+        "id": 5,
+        "scratch": 25,
+        "output": 2,
+        "pre": 12,
+        "post": 14,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 20,
+        "output": 11,
+        "pre": 15,
+        "post": 15,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 7,
+        "scratch": 30,
+        "output": 17,
+        "pre": 3,
+        "post": 3,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 1,
+        "pre": 7,
+        "post": 14,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 9,
+        "output": 3,
+        "pre": 16,
+        "post": 1,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 20,
+        "pre": 14,
+        "post": 1,
+        "children": [],
+        "leaf_work": 57
+      },
+      {
+        "id": 11,
+        "scratch": 13,
+        "output": 19,
+        "pre": 16,
+        "post": 12,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 12,
+        "scratch": 9,
+        "output": 14,
+        "pre": 11,
+        "post": 5,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 7,
+        "output": 6,
+        "pre": 11,
+        "post": 4,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 14,
+        "scratch": 29,
+        "output": 24,
+        "pre": 11,
+        "post": 3,
+        "children": [],
+        "leaf_work": 31
+      }
+    ]
+  },
+  {
+    "seed": 9,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 3,
+        "output": 15,
+        "pre": 12,
+        "post": 5,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 15,
+        "output": 15,
+        "pre": 3,
+        "post": 12,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 25,
+        "output": 15,
+        "pre": 2,
+        "post": 8,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 11,
+        "output": 9,
+        "pre": 13,
+        "post": 3,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 4,
+        "scratch": 23,
+        "output": 16,
+        "pre": 11,
+        "post": 2,
+        "children": [],
+        "leaf_work": 42
+      },
+      {
+        "id": 5,
+        "scratch": 6,
+        "output": 18,
+        "pre": 16,
+        "post": 8,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 17,
+        "output": 22,
+        "pre": 13,
+        "post": 12,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 7,
+        "scratch": 15,
+        "output": 13,
+        "pre": 15,
+        "post": 13,
+        "children": [],
+        "leaf_work": 25
+      },
+      {
+        "id": 8,
+        "scratch": 25,
+        "output": 18,
+        "pre": 1,
+        "post": 14,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 23,
+        "pre": 2,
+        "post": 4,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 23,
+        "output": 22,
+        "pre": 9,
+        "post": 13,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 11,
+        "scratch": 5,
+        "output": 9,
+        "pre": 11,
+        "post": 9,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 12,
+        "scratch": 7,
+        "output": 14,
+        "pre": 5,
+        "post": 14,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 12,
+        "output": 15,
+        "pre": 7,
+        "post": 2,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 18,
+        "pre": 8,
+        "post": 16,
+        "children": [],
+        "leaf_work": 63
+      }
+    ]
+  },
+  {
+    "seed": 10,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 1,
+        "output": 6,
+        "pre": 2,
+        "post": 6,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 32,
+        "output": 17,
+        "pre": 11,
+        "post": 7,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 20,
+        "output": 13,
+        "pre": 14,
+        "post": 7,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 4,
+        "output": 17,
+        "pre": 12,
+        "post": 3,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 4,
+        "scratch": 16,
+        "output": 6,
+        "pre": 12,
+        "post": 7,
+        "children": [],
+        "leaf_work": 25
+      },
+      {
+        "id": 5,
+        "scratch": 4,
+        "output": 19,
+        "pre": 3,
+        "post": 3,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 18,
+        "output": 14,
+        "pre": 5,
+        "post": 9,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 7,
+        "scratch": 27,
+        "output": 12,
+        "pre": 14,
+        "post": 15,
+        "children": [],
+        "leaf_work": 2
+      },
+      {
+        "id": 8,
+        "scratch": 11,
+        "output": 24,
+        "pre": 12,
+        "post": 7,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 15,
+        "output": 15,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 5,
+        "output": 22,
+        "pre": 11,
+        "post": 4,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 11,
+        "scratch": 15,
+        "output": 9,
+        "pre": 2,
+        "post": 4,
+        "children": [],
+        "leaf_work": 43
+      },
+      {
+        "id": 12,
+        "scratch": 28,
+        "output": 22,
+        "pre": 9,
+        "post": 1,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 32,
+        "output": 7,
+        "pre": 5,
+        "post": 2,
+        "children": [],
+        "leaf_work": 6
+      },
+      {
+        "id": 14,
+        "scratch": 14,
+        "output": 7,
+        "pre": 5,
+        "post": 11,
+        "children": [],
+        "leaf_work": 24
+      }
+    ]
+  },
+  {
+    "seed": 11,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 22,
+        "output": 2,
+        "pre": 7,
+        "post": 1,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 4,
+        "output": 21,
+        "pre": 4,
+        "post": 13,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 26,
+        "output": 10,
+        "pre": 5,
+        "post": 12,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 14,
+        "output": 20,
+        "pre": 13,
+        "post": 12,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 4,
+        "scratch": 5,
+        "output": 17,
+        "pre": 14,
+        "post": 2,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 5,
+        "scratch": 27,
+        "output": 10,
+        "pre": 5,
+        "post": 5,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 6,
+        "output": 9,
+        "pre": 6,
+        "post": 6,
+        "children": [],
+        "leaf_work": 42
+      },
+      {
+        "id": 7,
+        "scratch": 26,
+        "output": 11,
+        "pre": 15,
+        "post": 4,
+        "children": [],
+        "leaf_work": 7
+      },
+      {
+        "id": 8,
+        "scratch": 12,
+        "output": 22,
+        "pre": 9,
+        "post": 2,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 7,
+        "output": 19,
+        "pre": 1,
+        "post": 11,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 11,
+        "output": 24,
+        "pre": 16,
+        "post": 1,
+        "children": [],
+        "leaf_work": 29
+      },
+      {
+        "id": 11,
+        "scratch": 30,
+        "output": 21,
+        "pre": 8,
+        "post": 16,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 12,
+        "scratch": 28,
+        "output": 15,
+        "pre": 12,
+        "post": 11,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 16,
+        "pre": 11,
+        "post": 12,
+        "children": [],
+        "leaf_work": 3
+      },
+      {
+        "id": 14,
+        "scratch": 32,
+        "output": 15,
+        "pre": 2,
+        "post": 13,
+        "children": [],
+        "leaf_work": 64
+      }
+    ]
+  },
+  {
+    "seed": 12,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 24,
+        "output": 18,
+        "pre": 13,
+        "post": 16,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 23,
+        "output": 16,
+        "pre": 8,
+        "post": 16,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 7,
+        "output": 19,
+        "pre": 7,
+        "post": 2,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 4,
+        "output": 19,
+        "pre": 2,
+        "post": 4,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 4,
+        "scratch": 7,
+        "output": 4,
+        "pre": 12,
+        "post": 3,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 5,
+        "scratch": 6,
+        "output": 14,
+        "pre": 14,
+        "post": 10,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 12,
+        "output": 18,
+        "pre": 2,
+        "post": 8,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 7,
+        "scratch": 3,
+        "output": 2,
+        "pre": 4,
+        "post": 4,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 8,
+        "scratch": 31,
+        "output": 9,
+        "pre": 11,
+        "post": 10,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 29,
+        "output": 18,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 23,
+        "output": 9,
+        "pre": 13,
+        "post": 4,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 11,
+        "scratch": 21,
+        "output": 4,
+        "pre": 3,
+        "post": 7,
+        "children": [],
+        "leaf_work": 24
+      },
+      {
+        "id": 12,
+        "scratch": 9,
+        "output": 16,
+        "pre": 13,
+        "post": 5,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 17,
+        "output": 13,
+        "pre": 4,
+        "post": 2,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 14,
+        "scratch": 9,
+        "output": 9,
+        "pre": 6,
+        "post": 6,
+        "children": [],
+        "leaf_work": 4
+      }
+    ]
+  },
+  {
+    "seed": 13,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 1,
+        "output": 9,
+        "pre": 14,
+        "post": 15,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 26,
+        "output": 16,
+        "pre": 11,
+        "post": 7,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 12,
+        "output": 13,
+        "pre": 15,
+        "post": 11,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 21,
+        "output": 12,
+        "pre": 3,
+        "post": 15,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 4,
+        "scratch": 15,
+        "output": 3,
+        "pre": 11,
+        "post": 14,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 5,
+        "scratch": 13,
+        "output": 24,
+        "pre": 3,
+        "post": 14,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 22,
+        "output": 20,
+        "pre": 2,
+        "post": 3,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 7,
+        "scratch": 6,
+        "output": 14,
+        "pre": 16,
+        "post": 6,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 11,
+        "pre": 8,
+        "post": 3,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 26,
+        "output": 19,
+        "pre": 7,
+        "post": 7,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 11,
+        "output": 7,
+        "pre": 16,
+        "post": 11,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 11,
+        "scratch": 27,
+        "output": 5,
+        "pre": 6,
+        "post": 6,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 12,
+        "scratch": 22,
+        "output": 18,
+        "pre": 7,
+        "post": 3,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 28,
+        "output": 9,
+        "pre": 12,
+        "post": 16,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 14,
+        "scratch": 17,
+        "output": 23,
+        "pre": 15,
+        "post": 15,
+        "children": [],
+        "leaf_work": 1
+      }
+    ]
+  },
+  {
+    "seed": 14,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 27,
+        "output": 21,
+        "pre": 4,
+        "post": 3,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 23,
+        "output": 5,
+        "pre": 5,
+        "post": 13,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 28,
+        "output": 8,
+        "pre": 11,
+        "post": 11,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 17,
+        "output": 9,
+        "pre": 1,
+        "post": 11,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 4,
+        "scratch": 15,
+        "output": 5,
+        "pre": 1,
+        "post": 3,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 5,
+        "scratch": 2,
+        "output": 11,
+        "pre": 8,
+        "post": 9,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 20,
+        "output": 5,
+        "pre": 9,
+        "post": 16,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 7,
+        "scratch": 15,
+        "output": 13,
+        "pre": 2,
+        "post": 6,
+        "children": [],
+        "leaf_work": 51
+      },
+      {
+        "id": 8,
+        "scratch": 3,
+        "output": 4,
+        "pre": 13,
+        "post": 10,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 8,
+        "output": 17,
+        "pre": 5,
+        "post": 7,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 10,
+        "output": 24,
+        "pre": 2,
+        "post": 5,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 11,
+        "scratch": 10,
+        "output": 18,
+        "pre": 16,
+        "post": 15,
+        "children": [],
+        "leaf_work": 51
+      },
+      {
+        "id": 12,
+        "scratch": 17,
+        "output": 22,
+        "pre": 4,
+        "post": 7,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 6,
+        "output": 13,
+        "pre": 2,
+        "post": 15,
+        "children": [],
+        "leaf_work": 64
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 2,
+        "pre": 4,
+        "post": 14,
+        "children": [],
+        "leaf_work": 30
+      }
+    ]
+  },
+  {
+    "seed": 15,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 11,
+        "output": 17,
+        "pre": 4,
+        "post": 15,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 4,
+        "output": 13,
+        "pre": 9,
+        "post": 4,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 11,
+        "output": 3,
+        "pre": 10,
+        "post": 1,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 26,
+        "output": 24,
+        "pre": 16,
+        "post": 15,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 4,
+        "scratch": 15,
+        "output": 8,
+        "pre": 1,
+        "post": 3,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 5,
+        "scratch": 32,
+        "output": 14,
+        "pre": 15,
+        "post": 2,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 30,
+        "output": 15,
+        "pre": 8,
+        "post": 1,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 7,
+        "scratch": 32,
+        "output": 17,
+        "pre": 5,
+        "post": 5,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 8,
+        "scratch": 5,
+        "output": 15,
+        "pre": 16,
+        "post": 10,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 10,
+        "output": 9,
+        "pre": 9,
+        "post": 11,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 4,
+        "output": 11,
+        "pre": 15,
+        "post": 10,
+        "children": [],
+        "leaf_work": 43
+      },
+      {
+        "id": 11,
+        "scratch": 20,
+        "output": 1,
+        "pre": 2,
+        "post": 2,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 12,
+        "scratch": 2,
+        "output": 1,
+        "pre": 9,
+        "post": 3,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 8,
+        "output": 13,
+        "pre": 12,
+        "post": 10,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 14,
+        "scratch": 8,
+        "output": 9,
+        "pre": 11,
+        "post": 2,
+        "children": [],
+        "leaf_work": 61
+      }
+    ]
+  },
+  {
+    "seed": 16,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 29,
+        "output": 22,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 19,
+        "output": 22,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 24,
+        "output": 21,
+        "pre": 2,
+        "post": 14,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 23,
+        "output": 10,
+        "pre": 10,
+        "post": 7,
+        "children": [],
+        "leaf_work": 14
+      },
+      {
+        "id": 4,
+        "scratch": 22,
+        "output": 3,
+        "pre": 2,
+        "post": 10,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 5,
+        "scratch": 17,
+        "output": 24,
+        "pre": 3,
+        "post": 5,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 1,
+        "output": 9,
+        "pre": 3,
+        "post": 8,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 7,
+        "scratch": 24,
+        "output": 16,
+        "pre": 8,
+        "post": 3,
+        "children": [],
+        "leaf_work": 32
+      },
+      {
+        "id": 8,
+        "scratch": 13,
+        "output": 22,
+        "pre": 11,
+        "post": 16,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 22,
+        "pre": 13,
+        "post": 7,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 3,
+        "output": 15,
+        "pre": 8,
+        "post": 11,
+        "children": [],
+        "leaf_work": 32
+      },
+      {
+        "id": 11,
+        "scratch": 21,
+        "output": 5,
+        "pre": 15,
+        "post": 1,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 12,
+        "scratch": 22,
+        "output": 7,
+        "pre": 2,
+        "post": 13,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 29,
+        "output": 20,
+        "pre": 4,
+        "post": 13,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 14,
+        "scratch": 21,
+        "output": 18,
+        "pre": 11,
+        "post": 14,
+        "children": [],
+        "leaf_work": 27
+      }
+    ]
+  },
+  {
+    "seed": 17,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 18,
+        "output": 19,
+        "pre": 3,
+        "post": 12,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 6,
+        "output": 23,
+        "pre": 4,
+        "post": 11,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 24,
+        "output": 18,
+        "pre": 3,
+        "post": 11,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 1,
+        "output": 17,
+        "pre": 9,
+        "post": 15,
+        "children": [],
+        "leaf_work": 57
+      },
+      {
+        "id": 4,
+        "scratch": 8,
+        "output": 7,
+        "pre": 3,
+        "post": 11,
+        "children": [],
+        "leaf_work": 6
+      },
+      {
+        "id": 5,
+        "scratch": 10,
+        "output": 10,
+        "pre": 2,
+        "post": 7,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 23,
+        "output": 19,
+        "pre": 16,
+        "post": 15,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 7,
+        "scratch": 14,
+        "output": 13,
+        "pre": 13,
+        "post": 14,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 8,
+        "scratch": 32,
+        "output": 17,
+        "pre": 2,
+        "post": 14,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 5,
+        "output": 6,
+        "pre": 8,
+        "post": 10,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 17,
+        "output": 23,
+        "pre": 15,
+        "post": 4,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 11,
+        "scratch": 7,
+        "output": 8,
+        "pre": 13,
+        "post": 2,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 12,
+        "scratch": 29,
+        "output": 13,
+        "pre": 4,
+        "post": 10,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 16,
+        "output": 11,
+        "pre": 15,
+        "post": 16,
+        "children": [],
+        "leaf_work": 40
+      },
+      {
+        "id": 14,
+        "scratch": 22,
+        "output": 5,
+        "pre": 11,
+        "post": 13,
+        "children": [],
+        "leaf_work": 35
+      }
+    ]
+  },
+  {
+    "seed": 18,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 28,
+        "output": 19,
+        "pre": 9,
+        "post": 16,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 14,
+        "output": 14,
+        "pre": 10,
+        "post": 3,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 6,
+        "output": 21,
+        "pre": 13,
+        "post": 9,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 14,
+        "output": 21,
+        "pre": 6,
+        "post": 14,
+        "children": [],
+        "leaf_work": 19
+      },
+      {
+        "id": 4,
+        "scratch": 30,
+        "output": 10,
+        "pre": 7,
+        "post": 1,
+        "children": [],
+        "leaf_work": 44
+      },
+      {
+        "id": 5,
+        "scratch": 28,
+        "output": 10,
+        "pre": 1,
+        "post": 16,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 17,
+        "output": 1,
+        "pre": 15,
+        "post": 3,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 7,
+        "scratch": 24,
+        "output": 14,
+        "pre": 15,
+        "post": 13,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 8,
+        "scratch": 17,
+        "output": 1,
+        "pre": 8,
+        "post": 9,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 28,
+        "output": 2,
+        "pre": 12,
+        "post": 14,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 17,
+        "output": 2,
+        "pre": 4,
+        "post": 7,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 11,
+        "scratch": 18,
+        "output": 18,
+        "pre": 8,
+        "post": 2,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 12,
+        "scratch": 24,
+        "output": 19,
+        "pre": 14,
+        "post": 15,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 4,
+        "output": 15,
+        "pre": 15,
+        "post": 11,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 14,
+        "scratch": 3,
+        "output": 21,
+        "pre": 15,
+        "post": 11,
+        "children": [],
+        "leaf_work": 40
+      }
+    ]
+  },
+  {
+    "seed": 19,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 32,
+        "output": 1,
+        "pre": 3,
+        "post": 3,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 30,
+        "output": 4,
+        "pre": 15,
+        "post": 13,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 28,
+        "output": 13,
+        "pre": 10,
+        "post": 8,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 27,
+        "output": 21,
+        "pre": 14,
+        "post": 14,
+        "children": [],
+        "leaf_work": 51
+      },
+      {
+        "id": 4,
+        "scratch": 25,
+        "output": 10,
+        "pre": 7,
+        "post": 4,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 5,
+        "scratch": 17,
+        "output": 20,
+        "pre": 12,
+        "post": 6,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 10,
+        "output": 22,
+        "pre": 15,
+        "post": 12,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 7,
+        "scratch": 4,
+        "output": 17,
+        "pre": 6,
+        "post": 16,
+        "children": [],
+        "leaf_work": 31
+      },
+      {
+        "id": 8,
+        "scratch": 29,
+        "output": 10,
+        "pre": 12,
+        "post": 11,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 10,
+        "output": 9,
+        "pre": 10,
+        "post": 6,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 15,
+        "output": 2,
+        "pre": 10,
+        "post": 12,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 11,
+        "scratch": 27,
+        "output": 5,
+        "pre": 6,
+        "post": 10,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 12,
+        "scratch": 24,
+        "output": 24,
+        "pre": 2,
+        "post": 10,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 20,
+        "output": 7,
+        "pre": 2,
+        "post": 11,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 14,
+        "scratch": 7,
+        "output": 6,
+        "pre": 5,
+        "post": 14,
+        "children": [],
+        "leaf_work": 23
+      }
+    ]
+  },
+  {
+    "seed": 20,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 30,
+        "output": 8,
+        "pre": 6,
+        "post": 15,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 25,
+        "output": 13,
+        "pre": 12,
+        "post": 5,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 29,
+        "output": 9,
+        "pre": 10,
+        "post": 2,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 28,
+        "output": 12,
+        "pre": 11,
+        "post": 15,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 4,
+        "scratch": 19,
+        "output": 14,
+        "pre": 12,
+        "post": 13,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 5,
+        "scratch": 31,
+        "output": 6,
+        "pre": 12,
+        "post": 11,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 17,
+        "output": 5,
+        "pre": 10,
+        "post": 8,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 7,
+        "scratch": 28,
+        "output": 20,
+        "pre": 15,
+        "post": 8,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 8,
+        "scratch": 6,
+        "output": 21,
+        "pre": 15,
+        "post": 9,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 16,
+        "output": 12,
+        "pre": 15,
+        "post": 3,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 27,
+        "output": 23,
+        "pre": 7,
+        "post": 13,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 11,
+        "scratch": 17,
+        "output": 19,
+        "pre": 15,
+        "post": 10,
+        "children": [],
+        "leaf_work": 37
+      },
+      {
+        "id": 12,
+        "scratch": 16,
+        "output": 4,
+        "pre": 12,
+        "post": 9,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 25,
+        "output": 3,
+        "pre": 11,
+        "post": 5,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 14,
+        "scratch": 20,
+        "output": 19,
+        "pre": 16,
+        "post": 1,
+        "children": [],
+        "leaf_work": 5
+      }
+    ]
+  },
+  {
+    "seed": 21,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 22,
+        "output": 18,
+        "pre": 4,
+        "post": 6,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 4,
+        "output": 9,
+        "pre": 10,
+        "post": 3,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 13,
+        "output": 23,
+        "pre": 9,
+        "post": 1,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 21,
+        "output": 11,
+        "pre": 15,
+        "post": 3,
+        "children": [],
+        "leaf_work": 57
+      },
+      {
+        "id": 4,
+        "scratch": 11,
+        "output": 22,
+        "pre": 9,
+        "post": 3,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 5,
+        "scratch": 29,
+        "output": 15,
+        "pre": 10,
+        "post": 6,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 20,
+        "output": 22,
+        "pre": 8,
+        "post": 9,
+        "children": [],
+        "leaf_work": 5
+      },
+      {
+        "id": 7,
+        "scratch": 32,
+        "output": 11,
+        "pre": 2,
+        "post": 9,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 8,
+        "scratch": 27,
+        "output": 13,
+        "pre": 6,
+        "post": 8,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 31,
+        "output": 9,
+        "pre": 12,
+        "post": 16,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 13,
+        "output": 3,
+        "pre": 2,
+        "post": 7,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 11,
+        "scratch": 5,
+        "output": 18,
+        "pre": 3,
+        "post": 8,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 12,
+        "scratch": 24,
+        "output": 1,
+        "pre": 11,
+        "post": 7,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 25,
+        "output": 23,
+        "pre": 14,
+        "post": 12,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 14,
+        "scratch": 29,
+        "output": 22,
+        "pre": 6,
+        "post": 14,
+        "children": [],
+        "leaf_work": 3
+      }
+    ]
+  },
+  {
+    "seed": 22,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 14,
+        "output": 10,
+        "pre": 3,
+        "post": 4,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 16,
+        "output": 19,
+        "pre": 7,
+        "post": 3,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 8,
+        "output": 14,
+        "pre": 2,
+        "post": 15,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 10,
+        "output": 18,
+        "pre": 9,
+        "post": 8,
+        "children": [],
+        "leaf_work": 3
+      },
+      {
+        "id": 4,
+        "scratch": 20,
+        "output": 9,
+        "pre": 11,
+        "post": 9,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 5,
+        "scratch": 18,
+        "output": 20,
+        "pre": 10,
+        "post": 4,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 28,
+        "output": 15,
+        "pre": 3,
+        "post": 14,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 7,
+        "scratch": 9,
+        "output": 19,
+        "pre": 7,
+        "post": 10,
+        "children": [],
+        "leaf_work": 22
+      },
+      {
+        "id": 8,
+        "scratch": 5,
+        "output": 1,
+        "pre": 2,
+        "post": 3,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 24,
+        "output": 20,
+        "pre": 1,
+        "post": 9,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 4,
+        "output": 22,
+        "pre": 7,
+        "post": 11,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 11,
+        "scratch": 30,
+        "output": 3,
+        "pre": 9,
+        "post": 6,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 12,
+        "scratch": 21,
+        "output": 16,
+        "pre": 14,
+        "post": 8,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 17,
+        "output": 19,
+        "pre": 13,
+        "post": 12,
+        "children": [],
+        "leaf_work": 37
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 17,
+        "pre": 12,
+        "post": 10,
+        "children": [],
+        "leaf_work": 5
+      }
+    ]
+  },
+  {
+    "seed": 23,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 2,
+        "output": 24,
+        "pre": 1,
+        "post": 11,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 5,
+        "output": 7,
+        "pre": 8,
+        "post": 10,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 7,
+        "output": 19,
+        "pre": 3,
+        "post": 4,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 30,
+        "output": 4,
+        "pre": 10,
+        "post": 9,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 4,
+        "scratch": 22,
+        "output": 22,
+        "pre": 13,
+        "post": 11,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 5,
+        "scratch": 18,
+        "output": 10,
+        "pre": 14,
+        "post": 1,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 23,
+        "output": 17,
+        "pre": 14,
+        "post": 8,
+        "children": [],
+        "leaf_work": 53
+      },
+      {
+        "id": 7,
+        "scratch": 20,
+        "output": 21,
+        "pre": 6,
+        "post": 11,
+        "children": [],
+        "leaf_work": 14
+      },
+      {
+        "id": 8,
+        "scratch": 3,
+        "output": 7,
+        "pre": 2,
+        "post": 11,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 10,
+        "output": 9,
+        "pre": 10,
+        "post": 1,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 15,
+        "output": 4,
+        "pre": 13,
+        "post": 3,
+        "children": [],
+        "leaf_work": 61
+      },
+      {
+        "id": 11,
+        "scratch": 14,
+        "output": 6,
+        "pre": 12,
+        "post": 12,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 12,
+        "scratch": 26,
+        "output": 3,
+        "pre": 7,
+        "post": 14,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 30,
+        "output": 23,
+        "pre": 16,
+        "post": 9,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 14,
+        "scratch": 29,
+        "output": 19,
+        "pre": 8,
+        "post": 13,
+        "children": [],
+        "leaf_work": 64
+      }
+    ]
+  },
+  {
+    "seed": 24,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 5,
+        "output": 23,
+        "pre": 2,
+        "post": 8,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 12,
+        "output": 8,
+        "pre": 14,
+        "post": 1,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 29,
+        "output": 11,
+        "pre": 5,
+        "post": 2,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 26,
+        "output": 12,
+        "pre": 2,
+        "post": 11,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 4,
+        "scratch": 1,
+        "output": 8,
+        "pre": 6,
+        "post": 7,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 5,
+        "scratch": 13,
+        "output": 14,
+        "pre": 9,
+        "post": 16,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 14,
+        "output": 9,
+        "pre": 6,
+        "post": 5,
+        "children": [],
+        "leaf_work": 14
+      },
+      {
+        "id": 7,
+        "scratch": 28,
+        "output": 1,
+        "pre": 12,
+        "post": 16,
+        "children": [],
+        "leaf_work": 51
+      },
+      {
+        "id": 8,
+        "scratch": 32,
+        "output": 21,
+        "pre": 12,
+        "post": 8,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 15,
+        "output": 14,
+        "pre": 7,
+        "post": 9,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 17,
+        "output": 6,
+        "pre": 3,
+        "post": 7,
+        "children": [],
+        "leaf_work": 32
+      },
+      {
+        "id": 11,
+        "scratch": 29,
+        "output": 3,
+        "pre": 16,
+        "post": 8,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 12,
+        "scratch": 15,
+        "output": 8,
+        "pre": 5,
+        "post": 15,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 5,
+        "output": 18,
+        "pre": 3,
+        "post": 1,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 14,
+        "scratch": 4,
+        "output": 10,
+        "pre": 10,
+        "post": 6,
+        "children": [],
+        "leaf_work": 23
+      }
+    ]
+  },
+  {
+    "seed": 25,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 10,
+        "output": 9,
+        "pre": 11,
+        "post": 4,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 15,
+        "output": 18,
+        "pre": 14,
+        "post": 2,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 19,
+        "output": 4,
+        "pre": 5,
+        "post": 7,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 16,
+        "output": 7,
+        "pre": 9,
+        "post": 5,
+        "children": [],
+        "leaf_work": 25
+      },
+      {
+        "id": 4,
+        "scratch": 12,
+        "output": 5,
+        "pre": 12,
+        "post": 14,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 5,
+        "scratch": 20,
+        "output": 22,
+        "pre": 3,
+        "post": 4,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 19,
+        "output": 8,
+        "pre": 8,
+        "post": 16,
+        "children": [],
+        "leaf_work": 5
+      },
+      {
+        "id": 7,
+        "scratch": 18,
+        "output": 6,
+        "pre": 3,
+        "post": 11,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 8,
+        "scratch": 22,
+        "output": 11,
+        "pre": 11,
+        "post": 2,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 17,
+        "output": 18,
+        "pre": 9,
+        "post": 5,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 13,
+        "output": 3,
+        "pre": 14,
+        "post": 14,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 11,
+        "scratch": 2,
+        "output": 13,
+        "pre": 14,
+        "post": 6,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 12,
+        "scratch": 30,
+        "output": 9,
+        "pre": 3,
+        "post": 12,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 27,
+        "output": 4,
+        "pre": 3,
+        "post": 14,
+        "children": [],
+        "leaf_work": 6
+      },
+      {
+        "id": 14,
+        "scratch": 12,
+        "output": 14,
+        "pre": 2,
+        "post": 6,
+        "children": [],
+        "leaf_work": 5
+      }
+    ]
+  },
+  {
+    "seed": 26,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 13,
+        "output": 3,
+        "pre": 11,
+        "post": 3,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 9,
+        "output": 23,
+        "pre": 2,
+        "post": 15,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 32,
+        "output": 11,
+        "pre": 10,
+        "post": 15,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 4,
+        "output": 1,
+        "pre": 8,
+        "post": 13,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 4,
+        "scratch": 24,
+        "output": 21,
+        "pre": 1,
+        "post": 16,
+        "children": [],
+        "leaf_work": 14
+      },
+      {
+        "id": 5,
+        "scratch": 29,
+        "output": 8,
+        "pre": 11,
+        "post": 15,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 2,
+        "output": 19,
+        "pre": 3,
+        "post": 11,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 7,
+        "scratch": 6,
+        "output": 10,
+        "pre": 2,
+        "post": 5,
+        "children": [],
+        "leaf_work": 9
+      },
+      {
+        "id": 8,
+        "scratch": 27,
+        "output": 19,
+        "pre": 8,
+        "post": 2,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 32,
+        "output": 24,
+        "pre": 8,
+        "post": 14,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 2,
+        "pre": 1,
+        "post": 12,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 11,
+        "scratch": 18,
+        "output": 7,
+        "pre": 9,
+        "post": 2,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 12,
+        "scratch": 25,
+        "output": 10,
+        "pre": 4,
+        "post": 12,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 10,
+        "pre": 9,
+        "post": 8,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 14,
+        "scratch": 15,
+        "output": 7,
+        "pre": 1,
+        "post": 14,
+        "children": [],
+        "leaf_work": 51
+      }
+    ]
+  },
+  {
+    "seed": 27,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 16,
+        "output": 6,
+        "pre": 10,
+        "post": 14,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 30,
+        "output": 12,
+        "pre": 14,
+        "post": 11,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 16,
+        "output": 21,
+        "pre": 4,
+        "post": 7,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 24,
+        "output": 17,
+        "pre": 14,
+        "post": 9,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 4,
+        "scratch": 22,
+        "output": 3,
+        "pre": 5,
+        "post": 5,
+        "children": [],
+        "leaf_work": 5
+      },
+      {
+        "id": 5,
+        "scratch": 31,
+        "output": 14,
+        "pre": 1,
+        "post": 8,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 17,
+        "output": 13,
+        "pre": 7,
+        "post": 13,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 7,
+        "scratch": 14,
+        "output": 14,
+        "pre": 11,
+        "post": 3,
+        "children": [],
+        "leaf_work": 51
+      },
+      {
+        "id": 8,
+        "scratch": 8,
+        "output": 10,
+        "pre": 2,
+        "post": 11,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 10,
+        "output": 19,
+        "pre": 7,
+        "post": 16,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 28,
+        "output": 20,
+        "pre": 2,
+        "post": 6,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 11,
+        "scratch": 22,
+        "output": 15,
+        "pre": 5,
+        "post": 2,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 12,
+        "scratch": 15,
+        "output": 1,
+        "pre": 16,
+        "post": 2,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 12,
+        "output": 12,
+        "pre": 7,
+        "post": 15,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 14,
+        "scratch": 1,
+        "output": 15,
+        "pre": 7,
+        "post": 15,
+        "children": [],
+        "leaf_work": 28
+      }
+    ]
+  },
+  {
+    "seed": 28,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 29,
+        "output": 4,
+        "pre": 6,
+        "post": 3,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 15,
+        "output": 12,
+        "pre": 4,
+        "post": 12,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 29,
+        "output": 21,
+        "pre": 11,
+        "post": 11,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 3,
+        "output": 22,
+        "pre": 5,
+        "post": 2,
+        "children": [],
+        "leaf_work": 19
+      },
+      {
+        "id": 4,
+        "scratch": 27,
+        "output": 6,
+        "pre": 10,
+        "post": 12,
+        "children": [],
+        "leaf_work": 49
+      },
+      {
+        "id": 5,
+        "scratch": 21,
+        "output": 11,
+        "pre": 8,
+        "post": 2,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 14,
+        "output": 9,
+        "pre": 10,
+        "post": 14,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 7,
+        "scratch": 18,
+        "output": 23,
+        "pre": 7,
+        "post": 16,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 8,
+        "scratch": 8,
+        "output": 17,
+        "pre": 12,
+        "post": 4,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 10,
+        "pre": 15,
+        "post": 10,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 22,
+        "output": 14,
+        "pre": 11,
+        "post": 5,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 11,
+        "scratch": 26,
+        "output": 11,
+        "pre": 7,
+        "post": 11,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 12,
+        "scratch": 5,
+        "output": 14,
+        "pre": 12,
+        "post": 13,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 11,
+        "output": 18,
+        "pre": 8,
+        "post": 8,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 14,
+        "scratch": 9,
+        "output": 7,
+        "pre": 3,
+        "post": 12,
+        "children": [],
+        "leaf_work": 21
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 12,
+        "output": 22,
+        "pre": 2,
+        "post": 14,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 30,
+        "output": 11,
+        "pre": 6,
+        "post": 11,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 25,
+        "output": 13,
+        "pre": 1,
+        "post": 16,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 22,
+        "output": 22,
+        "pre": 11,
+        "post": 15,
+        "children": [],
+        "leaf_work": 22
+      },
+      {
+        "id": 4,
+        "scratch": 26,
+        "output": 16,
+        "pre": 6,
+        "post": 16,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 5,
+        "scratch": 5,
+        "output": 11,
+        "pre": 8,
+        "post": 3,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 29,
+        "output": 20,
+        "pre": 6,
+        "post": 5,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 7,
+        "scratch": 30,
+        "output": 1,
+        "pre": 7,
+        "post": 11,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 8,
+        "scratch": 13,
+        "output": 21,
+        "pre": 1,
+        "post": 9,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 12,
+        "output": 15,
+        "pre": 6,
+        "post": 3,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 22,
+        "output": 17,
+        "pre": 9,
+        "post": 16,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 11,
+        "scratch": 19,
+        "output": 24,
+        "pre": 13,
+        "post": 4,
+        "children": [],
+        "leaf_work": 14
+      },
+      {
+        "id": 12,
+        "scratch": 19,
+        "output": 2,
+        "pre": 3,
+        "post": 4,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 19,
+        "output": 21,
+        "pre": 1,
+        "post": 8,
+        "children": [],
+        "leaf_work": 61
+      },
+      {
+        "id": 14,
+        "scratch": 27,
+        "output": 1,
+        "pre": 12,
+        "post": 14,
+        "children": [],
+        "leaf_work": 35
+      }
+    ]
+  },
+  {
+    "seed": 30,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 17,
+        "output": 24,
+        "pre": 15,
+        "post": 9,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 13,
+        "output": 7,
+        "pre": 4,
+        "post": 11,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 8,
+        "output": 6,
+        "pre": 8,
+        "post": 16,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 16,
+        "output": 20,
+        "pre": 8,
+        "post": 8,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 4,
+        "scratch": 30,
+        "output": 1,
+        "pre": 1,
+        "post": 14,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 5,
+        "scratch": 26,
+        "output": 15,
+        "pre": 16,
+        "post": 3,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 13,
+        "output": 24,
+        "pre": 4,
+        "post": 6,
+        "children": [],
+        "leaf_work": 40
+      },
+      {
+        "id": 7,
+        "scratch": 8,
+        "output": 11,
+        "pre": 15,
+        "post": 14,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 8,
+        "scratch": 32,
+        "output": 1,
+        "pre": 11,
+        "post": 14,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 2,
+        "output": 9,
+        "pre": 2,
+        "post": 16,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 7,
+        "output": 17,
+        "pre": 5,
+        "post": 7,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 11,
+        "scratch": 2,
+        "output": 5,
+        "pre": 4,
+        "post": 4,
+        "children": [],
+        "leaf_work": 61
+      },
+      {
+        "id": 12,
+        "scratch": 15,
+        "output": 3,
+        "pre": 14,
+        "post": 4,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 7,
+        "pre": 13,
+        "post": 13,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 14,
+        "scratch": 6,
+        "output": 22,
+        "pre": 15,
+        "post": 10,
+        "children": [],
+        "leaf_work": 12
+      }
+    ]
+  },
+  {
+    "seed": 31,
+    "shape": "balanced",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 15,
+        "output": 18,
+        "pre": 6,
+        "post": 3,
+        "children": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 22,
+        "output": 5,
+        "pre": 8,
+        "post": 10,
+        "children": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 21,
+        "output": 11,
+        "pre": 16,
+        "post": 1,
+        "children": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 11,
+        "output": 11,
+        "pre": 9,
+        "post": 15,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 4,
+        "scratch": 5,
+        "output": 14,
+        "pre": 10,
+        "post": 6,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 5,
+        "scratch": 22,
+        "output": 19,
+        "pre": 10,
+        "post": 3,
+        "children": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 25,
+        "output": 3,
+        "pre": 2,
+        "post": 14,
+        "children": [],
+        "leaf_work": 64
+      },
+      {
+        "id": 7,
+        "scratch": 13,
+        "output": 20,
+        "pre": 15,
+        "post": 10,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 8,
+        "scratch": 21,
+        "output": 16,
+        "pre": 7,
+        "post": 16,
+        "children": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 5,
+        "pre": 8,
+        "post": 10,
+        "children": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": 10,
+        "scratch": 30,
+        "output": 18,
+        "pre": 15,
+        "post": 3,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 11,
+        "scratch": 22,
+        "output": 18,
+        "pre": 9,
+        "post": 12,
+        "children": [],
+        "leaf_work": 47
+      },
+      {
+        "id": 12,
+        "scratch": 22,
+        "output": 9,
+        "pre": 14,
+        "post": 5,
+        "children": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": 13,
+        "scratch": 10,
+        "output": 9,
+        "pre": 16,
+        "post": 12,
+        "children": [],
+        "leaf_work": 2
+      },
+      {
+        "id": 14,
+        "scratch": 6,
+        "output": 4,
+        "pre": 8,
+        "post": 3,
+        "children": [],
+        "leaf_work": 18
+      }
+    ]
+  },
+  {
+    "seed": 32,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 17,
+        "output": 18,
+        "pre": 15,
+        "post": 16,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 3,
+        "output": 20,
+        "pre": 4,
+        "post": 7,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 24,
+        "output": 7,
+        "pre": 10,
+        "post": 2,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 27,
+        "output": 9,
+        "pre": 7,
+        "post": 6,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 9,
+        "output": 10,
+        "pre": 13,
+        "post": 14,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 29,
+        "output": 11,
+        "pre": 16,
+        "post": 6,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 30,
+        "output": 23,
+        "pre": 1,
+        "post": 2,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 30,
+        "output": 10,
+        "pre": 3,
+        "post": 5,
+        "children": [],
+        "leaf_work": 49
+      },
+      {
+        "id": 8,
+        "scratch": 8,
+        "output": 23,
+        "pre": 2,
+        "post": 9,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 9,
+        "scratch": 28,
+        "output": 7,
+        "pre": 14,
+        "post": 7,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 10,
+        "scratch": 25,
+        "output": 16,
+        "pre": 5,
+        "post": 8,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 11,
+        "scratch": 28,
+        "output": 13,
+        "pre": 9,
+        "post": 9,
+        "children": [],
+        "leaf_work": 40
+      },
+      {
+        "id": 12,
+        "scratch": 26,
+        "output": 22,
+        "pre": 16,
+        "post": 15,
+        "children": [],
+        "leaf_work": 2
+      },
+      {
+        "id": 13,
+        "scratch": 25,
+        "output": 1,
+        "pre": 14,
+        "post": 12,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 14,
+        "scratch": 4,
+        "output": 11,
+        "pre": 2,
+        "post": 16,
+        "children": [],
+        "leaf_work": 61
+      }
+    ]
+  },
+  {
+    "seed": 33,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 13,
+        "output": 24,
+        "pre": 10,
+        "post": 14,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 18,
+        "output": 17,
+        "pre": 1,
+        "post": 3,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 11,
+        "output": 21,
+        "pre": 9,
+        "post": 7,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 20,
+        "output": 9,
+        "pre": 16,
+        "post": 7,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 26,
+        "output": 11,
+        "pre": 14,
+        "post": 4,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 32,
+        "output": 10,
+        "pre": 5,
+        "post": 12,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 12,
+        "output": 13,
+        "pre": 3,
+        "post": 3,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 17,
+        "output": 2,
+        "pre": 7,
+        "post": 5,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 2,
+        "pre": 1,
+        "post": 1,
+        "children": [],
+        "leaf_work": 31
+      },
+      {
+        "id": 9,
+        "scratch": 27,
+        "output": 6,
+        "pre": 2,
+        "post": 11,
+        "children": [],
+        "leaf_work": 5
+      },
+      {
+        "id": 10,
+        "scratch": 9,
+        "output": 7,
+        "pre": 13,
+        "post": 5,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 11,
+        "scratch": 23,
+        "output": 10,
+        "pre": 5,
+        "post": 10,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 12,
+        "scratch": 32,
+        "output": 21,
+        "pre": 3,
+        "post": 4,
+        "children": [],
+        "leaf_work": 43
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 2,
+        "pre": 9,
+        "post": 5,
+        "children": [],
+        "leaf_work": 43
+      },
+      {
+        "id": 14,
+        "scratch": 7,
+        "output": 14,
+        "pre": 7,
+        "post": 8,
+        "children": [],
+        "leaf_work": 20
+      }
+    ]
+  },
+  {
+    "seed": 34,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 30,
+        "output": 12,
+        "pre": 13,
+        "post": 13,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 4,
+        "output": 5,
+        "pre": 12,
+        "post": 7,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 19,
+        "output": 3,
+        "pre": 7,
+        "post": 4,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 18,
+        "output": 10,
+        "pre": 5,
+        "post": 11,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 9,
+        "output": 15,
+        "pre": 7,
+        "post": 6,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 7,
+        "output": 11,
+        "pre": 6,
+        "post": 14,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 8,
+        "output": 16,
+        "pre": 9,
+        "post": 10,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 13,
+        "output": 4,
+        "pre": 4,
+        "post": 9,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 8,
+        "scratch": 8,
+        "output": 17,
+        "pre": 16,
+        "post": 16,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 9,
+        "scratch": 17,
+        "output": 19,
+        "pre": 13,
+        "post": 6,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 10,
+        "scratch": 16,
+        "output": 23,
+        "pre": 12,
+        "post": 13,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 11,
+        "scratch": 7,
+        "output": 18,
+        "pre": 7,
+        "post": 13,
+        "children": [],
+        "leaf_work": 25
+      },
+      {
+        "id": 12,
+        "scratch": 14,
+        "output": 22,
+        "pre": 8,
+        "post": 16,
+        "children": [],
+        "leaf_work": 43
+      },
+      {
+        "id": 13,
+        "scratch": 11,
+        "output": 14,
+        "pre": 7,
+        "post": 11,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 14,
+        "scratch": 27,
+        "output": 18,
+        "pre": 7,
+        "post": 2,
+        "children": [],
+        "leaf_work": 63
+      }
+    ]
+  },
+  {
+    "seed": 35,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 27,
+        "output": 21,
+        "pre": 11,
+        "post": 6,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 28,
+        "output": 8,
+        "pre": 7,
+        "post": 11,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 3,
+        "output": 16,
+        "pre": 8,
+        "post": 16,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 14,
+        "output": 9,
+        "pre": 8,
+        "post": 4,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 32,
+        "output": 17,
+        "pre": 8,
+        "post": 11,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 20,
+        "output": 8,
+        "pre": 11,
+        "post": 15,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 2,
+        "output": 13,
+        "pre": 16,
+        "post": 15,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 25,
+        "output": 22,
+        "pre": 10,
+        "post": 4,
+        "children": [],
+        "leaf_work": 44
+      },
+      {
+        "id": 8,
+        "scratch": 4,
+        "output": 16,
+        "pre": 15,
+        "post": 4,
+        "children": [],
+        "leaf_work": 7
+      },
+      {
+        "id": 9,
+        "scratch": 25,
+        "output": 17,
+        "pre": 6,
+        "post": 11,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 19,
+        "pre": 6,
+        "post": 8,
+        "children": [],
+        "leaf_work": 6
+      },
+      {
+        "id": 11,
+        "scratch": 1,
+        "output": 20,
+        "pre": 8,
+        "post": 14,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 12,
+        "scratch": 6,
+        "output": 10,
+        "pre": 5,
+        "post": 14,
+        "children": [],
+        "leaf_work": 7
+      },
+      {
+        "id": 13,
+        "scratch": 17,
+        "output": 1,
+        "pre": 3,
+        "post": 6,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 14,
+        "scratch": 30,
+        "output": 18,
+        "pre": 4,
+        "post": 10,
+        "children": [],
+        "leaf_work": 46
+      }
+    ]
+  },
+  {
+    "seed": 36,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 26,
+        "output": 15,
+        "pre": 11,
+        "post": 15,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 14,
+        "output": 8,
+        "pre": 14,
+        "post": 16,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 31,
+        "output": 3,
+        "pre": 14,
+        "post": 14,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 32,
+        "output": 21,
+        "pre": 11,
+        "post": 7,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 29,
+        "output": 8,
+        "pre": 12,
+        "post": 9,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 32,
+        "output": 10,
+        "pre": 1,
+        "post": 1,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 22,
+        "output": 12,
+        "pre": 9,
+        "post": 13,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 20,
+        "output": 8,
+        "pre": 12,
+        "post": 5,
+        "children": [],
+        "leaf_work": 44
+      },
+      {
+        "id": 8,
+        "scratch": 31,
+        "output": 7,
+        "pre": 11,
+        "post": 15,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 9,
+        "scratch": 30,
+        "output": 4,
+        "pre": 15,
+        "post": 16,
+        "children": [],
+        "leaf_work": 44
+      },
+      {
+        "id": 10,
+        "scratch": 18,
+        "output": 7,
+        "pre": 4,
+        "post": 2,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 11,
+        "scratch": 20,
+        "output": 14,
+        "pre": 6,
+        "post": 13,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 12,
+        "scratch": 4,
+        "output": 12,
+        "pre": 14,
+        "post": 9,
+        "children": [],
+        "leaf_work": 32
+      },
+      {
+        "id": 13,
+        "scratch": 11,
+        "output": 12,
+        "pre": 11,
+        "post": 11,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 23,
+        "pre": 9,
+        "post": 5,
+        "children": [],
+        "leaf_work": 41
+      }
+    ]
+  },
+  {
+    "seed": 37,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 4,
+        "output": 6,
+        "pre": 7,
+        "post": 10,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 8,
+        "output": 7,
+        "pre": 5,
+        "post": 2,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 27,
+        "output": 16,
+        "pre": 9,
+        "post": 16,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 6,
+        "output": 5,
+        "pre": 16,
+        "post": 16,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 18,
+        "output": 11,
+        "pre": 8,
+        "post": 4,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 17,
+        "output": 18,
+        "pre": 5,
+        "post": 10,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 7,
+        "output": 16,
+        "pre": 16,
+        "post": 11,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 16,
+        "output": 9,
+        "pre": 8,
+        "post": 6,
+        "children": [],
+        "leaf_work": 3
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 16,
+        "pre": 12,
+        "post": 12,
+        "children": [],
+        "leaf_work": 9
+      },
+      {
+        "id": 9,
+        "scratch": 24,
+        "output": 3,
+        "pre": 10,
+        "post": 3,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 1,
+        "pre": 14,
+        "post": 2,
+        "children": [],
+        "leaf_work": 25
+      },
+      {
+        "id": 11,
+        "scratch": 4,
+        "output": 2,
+        "pre": 3,
+        "post": 9,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 12,
+        "scratch": 7,
+        "output": 10,
+        "pre": 1,
+        "post": 8,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 13,
+        "scratch": 29,
+        "output": 22,
+        "pre": 12,
+        "post": 5,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 14,
+        "scratch": 32,
+        "output": 9,
+        "pre": 16,
+        "post": 9,
+        "children": [],
+        "leaf_work": 25
+      }
+    ]
+  },
+  {
+    "seed": 38,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 8,
+        "output": 21,
+        "pre": 12,
+        "post": 12,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 1,
+        "output": 16,
+        "pre": 3,
+        "post": 7,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 28,
+        "output": 10,
+        "pre": 11,
+        "post": 6,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 6,
+        "output": 9,
+        "pre": 7,
+        "post": 1,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 7,
+        "output": 16,
+        "pre": 14,
+        "post": 4,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 14,
+        "output": 19,
+        "pre": 12,
+        "post": 12,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 11,
+        "output": 11,
+        "pre": 1,
+        "post": 13,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 3,
+        "output": 3,
+        "pre": 4,
+        "post": 3,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 8,
+        "scratch": 28,
+        "output": 17,
+        "pre": 11,
+        "post": 8,
+        "children": [],
+        "leaf_work": 17
+      },
+      {
+        "id": 9,
+        "scratch": 8,
+        "output": 15,
+        "pre": 13,
+        "post": 10,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 10,
+        "scratch": 16,
+        "output": 10,
+        "pre": 13,
+        "post": 2,
+        "children": [],
+        "leaf_work": 8
+      },
+      {
+        "id": 11,
+        "scratch": 25,
+        "output": 12,
+        "pre": 13,
+        "post": 10,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 12,
+        "scratch": 3,
+        "output": 14,
+        "pre": 12,
+        "post": 9,
+        "children": [],
+        "leaf_work": 29
+      },
+      {
+        "id": 13,
+        "scratch": 21,
+        "output": 2,
+        "pre": 5,
+        "post": 15,
+        "children": [],
+        "leaf_work": 40
+      },
+      {
+        "id": 14,
+        "scratch": 25,
+        "output": 13,
+        "pre": 1,
+        "post": 13,
+        "children": [],
+        "leaf_work": 44
+      }
+    ]
+  },
+  {
+    "seed": 39,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 32,
+        "output": 11,
+        "pre": 16,
+        "post": 10,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 3,
+        "output": 10,
+        "pre": 9,
+        "post": 16,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 28,
+        "output": 2,
+        "pre": 12,
+        "post": 11,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 31,
+        "output": 2,
+        "pre": 11,
+        "post": 11,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 23,
+        "output": 21,
+        "pre": 1,
+        "post": 13,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 31,
+        "output": 5,
+        "pre": 1,
+        "post": 12,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 16,
+        "output": 9,
+        "pre": 14,
+        "post": 5,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 11,
+        "output": 20,
+        "pre": 5,
+        "post": 12,
+        "children": [],
+        "leaf_work": 23
+      },
+      {
+        "id": 8,
+        "scratch": 22,
+        "output": 3,
+        "pre": 9,
+        "post": 1,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 9,
+        "scratch": 19,
+        "output": 3,
+        "pre": 13,
+        "post": 14,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 10,
+        "scratch": 6,
+        "output": 12,
+        "pre": 12,
+        "post": 4,
+        "children": [],
+        "leaf_work": 29
+      },
+      {
+        "id": 11,
+        "scratch": 5,
+        "output": 23,
+        "pre": 14,
+        "post": 11,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 12,
+        "scratch": 19,
+        "output": 19,
+        "pre": 3,
+        "post": 15,
+        "children": [],
+        "leaf_work": 64
+      },
+      {
+        "id": 13,
+        "scratch": 6,
+        "output": 9,
+        "pre": 1,
+        "post": 8,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 14,
+        "scratch": 3,
+        "output": 9,
+        "pre": 3,
+        "post": 9,
+        "children": [],
+        "leaf_work": 35
+      }
+    ]
+  },
+  {
+    "seed": 40,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 10,
+        "output": 6,
+        "pre": 8,
+        "post": 9,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 15,
+        "output": 12,
+        "pre": 12,
+        "post": 5,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 30,
+        "output": 20,
+        "pre": 14,
+        "post": 15,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 12,
+        "output": 18,
+        "pre": 2,
+        "post": 5,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 10,
+        "output": 19,
+        "pre": 9,
+        "post": 7,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 13,
+        "output": 22,
+        "pre": 15,
+        "post": 1,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 10,
+        "output": 13,
+        "pre": 6,
+        "post": 14,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 26,
+        "output": 19,
+        "pre": 7,
+        "post": 13,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 8,
+        "scratch": 5,
+        "output": 15,
+        "pre": 10,
+        "post": 3,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 9,
+        "scratch": 9,
+        "output": 17,
+        "pre": 15,
+        "post": 8,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 6,
+        "pre": 9,
+        "post": 5,
+        "children": [],
+        "leaf_work": 19
+      },
+      {
+        "id": 11,
+        "scratch": 12,
+        "output": 17,
+        "pre": 9,
+        "post": 15,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 12,
+        "scratch": 10,
+        "output": 5,
+        "pre": 3,
+        "post": 9,
+        "children": [],
+        "leaf_work": 53
+      },
+      {
+        "id": 13,
+        "scratch": 29,
+        "output": 12,
+        "pre": 10,
+        "post": 12,
+        "children": [],
+        "leaf_work": 31
+      },
+      {
+        "id": 14,
+        "scratch": 9,
+        "output": 1,
+        "pre": 2,
+        "post": 15,
+        "children": [],
+        "leaf_work": 19
+      }
+    ]
+  },
+  {
+    "seed": 41,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 26,
+        "output": 12,
+        "pre": 1,
+        "post": 2,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 17,
+        "output": 2,
+        "pre": 5,
+        "post": 9,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 2,
+        "output": 9,
+        "pre": 6,
+        "post": 9,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 14,
+        "output": 11,
+        "pre": 5,
+        "post": 1,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 26,
+        "output": 21,
+        "pre": 7,
+        "post": 8,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 15,
+        "output": 4,
+        "pre": 2,
+        "post": 2,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 11,
+        "output": 22,
+        "pre": 4,
+        "post": 16,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 28,
+        "output": 4,
+        "pre": 8,
+        "post": 1,
+        "children": [],
+        "leaf_work": 37
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 7,
+        "pre": 10,
+        "post": 6,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 9,
+        "scratch": 6,
+        "output": 14,
+        "pre": 12,
+        "post": 6,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 10,
+        "scratch": 25,
+        "output": 19,
+        "pre": 15,
+        "post": 1,
+        "children": [],
+        "leaf_work": 9
+      },
+      {
+        "id": 11,
+        "scratch": 32,
+        "output": 8,
+        "pre": 6,
+        "post": 12,
+        "children": [],
+        "leaf_work": 25
+      },
+      {
+        "id": 12,
+        "scratch": 14,
+        "output": 21,
+        "pre": 12,
+        "post": 3,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 13,
+        "scratch": 5,
+        "output": 17,
+        "pre": 2,
+        "post": 6,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 14,
+        "scratch": 1,
+        "output": 2,
+        "pre": 9,
+        "post": 3,
+        "children": [],
+        "leaf_work": 34
+      }
+    ]
+  },
+  {
+    "seed": 42,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 1,
+        "output": 23,
+        "pre": 13,
+        "post": 5,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 7,
+        "output": 16,
+        "pre": 7,
+        "post": 10,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 25,
+        "output": 15,
+        "pre": 11,
+        "post": 14,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 15,
+        "output": 21,
+        "pre": 4,
+        "post": 12,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 20,
+        "output": 15,
+        "pre": 5,
+        "post": 4,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 19,
+        "output": 18,
+        "pre": 8,
+        "post": 7,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 32,
+        "output": 12,
+        "pre": 16,
+        "post": 16,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 12,
+        "output": 11,
+        "pre": 8,
+        "post": 16,
+        "children": [],
+        "leaf_work": 9
+      },
+      {
+        "id": 8,
+        "scratch": 16,
+        "output": 1,
+        "pre": 9,
+        "post": 12,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 9,
+        "scratch": 20,
+        "output": 16,
+        "pre": 16,
+        "post": 14,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 10,
+        "scratch": 3,
+        "output": 4,
+        "pre": 2,
+        "post": 12,
+        "children": [],
+        "leaf_work": 19
+      },
+      {
+        "id": 11,
+        "scratch": 15,
+        "output": 20,
+        "pre": 9,
+        "post": 12,
+        "children": [],
+        "leaf_work": 13
+      },
+      {
+        "id": 12,
+        "scratch": 32,
+        "output": 4,
+        "pre": 11,
+        "post": 5,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 13,
+        "scratch": 30,
+        "output": 24,
+        "pre": 14,
+        "post": 8,
+        "children": [],
+        "leaf_work": 37
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 24,
+        "pre": 14,
+        "post": 2,
+        "children": [],
+        "leaf_work": 59
+      }
+    ]
+  },
+  {
+    "seed": 43,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 16,
+        "output": 16,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 19,
+        "output": 9,
+        "pre": 2,
+        "post": 10,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 30,
+        "output": 8,
+        "pre": 5,
+        "post": 15,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 25,
+        "output": 13,
+        "pre": 16,
+        "post": 12,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 24,
+        "output": 1,
+        "pre": 4,
+        "post": 16,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 31,
+        "output": 11,
+        "pre": 11,
+        "post": 7,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 28,
+        "output": 6,
+        "pre": 13,
+        "post": 5,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 6,
+        "output": 12,
+        "pre": 7,
+        "post": 8,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 8,
+        "scratch": 11,
+        "output": 9,
+        "pre": 13,
+        "post": 10,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 9,
+        "scratch": 5,
+        "output": 19,
+        "pre": 16,
+        "post": 4,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 10,
+        "scratch": 30,
+        "output": 6,
+        "pre": 16,
+        "post": 7,
+        "children": [],
+        "leaf_work": 40
+      },
+      {
+        "id": 11,
+        "scratch": 21,
+        "output": 4,
+        "pre": 7,
+        "post": 6,
+        "children": [],
+        "leaf_work": 47
+      },
+      {
+        "id": 12,
+        "scratch": 29,
+        "output": 4,
+        "pre": 1,
+        "post": 10,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 13,
+        "scratch": 7,
+        "output": 23,
+        "pre": 16,
+        "post": 14,
+        "children": [],
+        "leaf_work": 31
+      },
+      {
+        "id": 14,
+        "scratch": 31,
+        "output": 20,
+        "pre": 11,
+        "post": 2,
+        "children": [],
+        "leaf_work": 2
+      }
+    ]
+  },
+  {
+    "seed": 44,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 14,
+        "output": 11,
+        "pre": 15,
+        "post": 14,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 3,
+        "output": 10,
+        "pre": 6,
+        "post": 9,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 8,
+        "output": 20,
+        "pre": 8,
+        "post": 2,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 15,
+        "output": 23,
+        "pre": 10,
+        "post": 14,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 2,
+        "output": 4,
+        "pre": 6,
+        "post": 14,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 22,
+        "output": 23,
+        "pre": 6,
+        "post": 11,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 4,
+        "output": 1,
+        "pre": 16,
+        "post": 4,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 10,
+        "output": 7,
+        "pre": 13,
+        "post": 11,
+        "children": [],
+        "leaf_work": 53
+      },
+      {
+        "id": 8,
+        "scratch": 16,
+        "output": 18,
+        "pre": 11,
+        "post": 9,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 9,
+        "scratch": 20,
+        "output": 13,
+        "pre": 4,
+        "post": 11,
+        "children": [],
+        "leaf_work": 64
+      },
+      {
+        "id": 10,
+        "scratch": 7,
+        "output": 11,
+        "pre": 15,
+        "post": 5,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 11,
+        "scratch": 15,
+        "output": 3,
+        "pre": 10,
+        "post": 1,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 12,
+        "scratch": 8,
+        "output": 11,
+        "pre": 10,
+        "post": 16,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 13,
+        "scratch": 14,
+        "output": 22,
+        "pre": 11,
+        "post": 14,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 14,
+        "scratch": 31,
+        "output": 23,
+        "pre": 14,
+        "post": 16,
+        "children": [],
+        "leaf_work": 33
+      }
+    ]
+  },
+  {
+    "seed": 45,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 7,
+        "output": 6,
+        "pre": 1,
+        "post": 6,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 28,
+        "output": 23,
+        "pre": 9,
+        "post": 1,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 10,
+        "output": 5,
+        "pre": 11,
+        "post": 4,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 18,
+        "output": 18,
+        "pre": 2,
+        "post": 3,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 31,
+        "output": 8,
+        "pre": 8,
+        "post": 15,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 31,
+        "output": 15,
+        "pre": 10,
+        "post": 9,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 24,
+        "output": 20,
+        "pre": 12,
+        "post": 12,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 16,
+        "output": 24,
+        "pre": 16,
+        "post": 15,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 8,
+        "scratch": 2,
+        "output": 2,
+        "pre": 1,
+        "post": 8,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 9,
+        "scratch": 17,
+        "output": 6,
+        "pre": 4,
+        "post": 5,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 10,
+        "scratch": 27,
+        "output": 24,
+        "pre": 5,
+        "post": 15,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 11,
+        "scratch": 14,
+        "output": 18,
+        "pre": 5,
+        "post": 16,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 12,
+        "scratch": 18,
+        "output": 5,
+        "pre": 8,
+        "post": 11,
+        "children": [],
+        "leaf_work": 64
+      },
+      {
+        "id": 13,
+        "scratch": 17,
+        "output": 20,
+        "pre": 14,
+        "post": 11,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 14,
+        "scratch": 5,
+        "output": 16,
+        "pre": 2,
+        "post": 4,
+        "children": [],
+        "leaf_work": 39
+      }
+    ]
+  },
+  {
+    "seed": 46,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 7,
+        "output": 10,
+        "pre": 3,
+        "post": 1,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 22,
+        "output": 22,
+        "pre": 9,
+        "post": 11,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 10,
+        "output": 16,
+        "pre": 1,
+        "post": 1,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 25,
+        "output": 17,
+        "pre": 2,
+        "post": 10,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 28,
+        "output": 6,
+        "pre": 7,
+        "post": 10,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 22,
+        "output": 14,
+        "pre": 7,
+        "post": 6,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 28,
+        "output": 11,
+        "pre": 12,
+        "post": 7,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 19,
+        "output": 12,
+        "pre": 13,
+        "post": 1,
+        "children": [],
+        "leaf_work": 17
+      },
+      {
+        "id": 8,
+        "scratch": 28,
+        "output": 23,
+        "pre": 10,
+        "post": 10,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 9,
+        "scratch": 5,
+        "output": 3,
+        "pre": 2,
+        "post": 15,
+        "children": [],
+        "leaf_work": 13
+      },
+      {
+        "id": 10,
+        "scratch": 3,
+        "output": 21,
+        "pre": 8,
+        "post": 15,
+        "children": [],
+        "leaf_work": 40
+      },
+      {
+        "id": 11,
+        "scratch": 7,
+        "output": 12,
+        "pre": 2,
+        "post": 2,
+        "children": [],
+        "leaf_work": 23
+      },
+      {
+        "id": 12,
+        "scratch": 26,
+        "output": 8,
+        "pre": 2,
+        "post": 5,
+        "children": [],
+        "leaf_work": 9
+      },
+      {
+        "id": 13,
+        "scratch": 25,
+        "output": 13,
+        "pre": 14,
+        "post": 7,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 14,
+        "scratch": 20,
+        "output": 8,
+        "pre": 14,
+        "post": 13,
+        "children": [],
+        "leaf_work": 52
+      }
+    ]
+  },
+  {
+    "seed": 47,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 22,
+        "output": 4,
+        "pre": 8,
+        "post": 5,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 22,
+        "output": 23,
+        "pre": 16,
+        "post": 10,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 22,
+        "output": 3,
+        "pre": 16,
+        "post": 12,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 23,
+        "output": 10,
+        "pre": 4,
+        "post": 5,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 19,
+        "output": 16,
+        "pre": 1,
+        "post": 2,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 32,
+        "output": 17,
+        "pre": 7,
+        "post": 7,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 19,
+        "output": 13,
+        "pre": 1,
+        "post": 4,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 3,
+        "output": 21,
+        "pre": 5,
+        "post": 3,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 8,
+        "scratch": 4,
+        "output": 3,
+        "pre": 8,
+        "post": 11,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 9,
+        "scratch": 11,
+        "output": 14,
+        "pre": 8,
+        "post": 15,
+        "children": [],
+        "leaf_work": 56
+      },
+      {
+        "id": 10,
+        "scratch": 32,
+        "output": 10,
+        "pre": 15,
+        "post": 8,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 11,
+        "scratch": 1,
+        "output": 12,
+        "pre": 16,
+        "post": 14,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 12,
+        "scratch": 18,
+        "output": 7,
+        "pre": 6,
+        "post": 10,
+        "children": [],
+        "leaf_work": 23
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 11,
+        "pre": 8,
+        "post": 15,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 14,
+        "scratch": 13,
+        "output": 5,
+        "pre": 6,
+        "post": 9,
+        "children": [],
+        "leaf_work": 48
+      }
+    ]
+  },
+  {
+    "seed": 48,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 30,
+        "output": 22,
+        "pre": 14,
+        "post": 8,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 26,
+        "output": 3,
+        "pre": 15,
+        "post": 16,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 8,
+        "output": 17,
+        "pre": 3,
+        "post": 14,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 1,
+        "output": 18,
+        "pre": 5,
+        "post": 14,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 32,
+        "output": 8,
+        "pre": 6,
+        "post": 2,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 14,
+        "output": 22,
+        "pre": 6,
+        "post": 6,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 21,
+        "output": 22,
+        "pre": 13,
+        "post": 13,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 20,
+        "output": 15,
+        "pre": 6,
+        "post": 11,
+        "children": [],
+        "leaf_work": 57
+      },
+      {
+        "id": 8,
+        "scratch": 19,
+        "output": 8,
+        "pre": 9,
+        "post": 1,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 11,
+        "pre": 14,
+        "post": 6,
+        "children": [],
+        "leaf_work": 37
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 8,
+        "pre": 11,
+        "post": 15,
+        "children": [],
+        "leaf_work": 22
+      },
+      {
+        "id": 11,
+        "scratch": 28,
+        "output": 17,
+        "pre": 16,
+        "post": 16,
+        "children": [],
+        "leaf_work": 29
+      },
+      {
+        "id": 12,
+        "scratch": 2,
+        "output": 1,
+        "pre": 2,
+        "post": 4,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 13,
+        "scratch": 7,
+        "output": 20,
+        "pre": 16,
+        "post": 13,
+        "children": [],
+        "leaf_work": 19
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 6,
+        "pre": 6,
+        "post": 14,
+        "children": [],
+        "leaf_work": 32
+      }
+    ]
+  },
+  {
+    "seed": 49,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 32,
+        "output": 1,
+        "pre": 1,
+        "post": 2,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 3,
+        "output": 19,
+        "pre": 15,
+        "post": 6,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 12,
+        "output": 4,
+        "pre": 10,
+        "post": 11,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 18,
+        "output": 22,
+        "pre": 15,
+        "post": 13,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 19,
+        "output": 9,
+        "pre": 13,
+        "post": 2,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 13,
+        "output": 22,
+        "pre": 15,
+        "post": 14,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 22,
+        "output": 24,
+        "pre": 14,
+        "post": 9,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 12,
+        "output": 6,
+        "pre": 5,
+        "post": 2,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 8,
+        "scratch": 26,
+        "output": 10,
+        "pre": 4,
+        "post": 6,
+        "children": [],
+        "leaf_work": 51
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 14,
+        "pre": 1,
+        "post": 6,
+        "children": [],
+        "leaf_work": 26
+      },
+      {
+        "id": 10,
+        "scratch": 1,
+        "output": 18,
+        "pre": 13,
+        "post": 8,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 11,
+        "scratch": 30,
+        "output": 1,
+        "pre": 13,
+        "post": 13,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 12,
+        "scratch": 9,
+        "output": 3,
+        "pre": 1,
+        "post": 10,
+        "children": [],
+        "leaf_work": 9
+      },
+      {
+        "id": 13,
+        "scratch": 27,
+        "output": 7,
+        "pre": 14,
+        "post": 10,
+        "children": [],
+        "leaf_work": 53
+      },
+      {
+        "id": 14,
+        "scratch": 3,
+        "output": 24,
+        "pre": 13,
+        "post": 6,
+        "children": [],
+        "leaf_work": 63
+      }
+    ]
+  },
+  {
+    "seed": 50,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 10,
+        "output": 19,
+        "pre": 4,
+        "post": 16,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 3,
+        "output": 15,
+        "pre": 14,
+        "post": 9,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 9,
+        "output": 2,
+        "pre": 8,
+        "post": 8,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 30,
+        "output": 4,
+        "pre": 11,
+        "post": 9,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 13,
+        "output": 6,
+        "pre": 10,
+        "post": 9,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 25,
+        "output": 23,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 29,
+        "output": 8,
+        "pre": 3,
+        "post": 14,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 29,
+        "output": 8,
+        "pre": 16,
+        "post": 16,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 8,
+        "scratch": 28,
+        "output": 10,
+        "pre": 15,
+        "post": 8,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 9,
+        "scratch": 21,
+        "output": 24,
+        "pre": 12,
+        "post": 1,
+        "children": [],
+        "leaf_work": 39
+      },
+      {
+        "id": 10,
+        "scratch": 28,
+        "output": 12,
+        "pre": 6,
+        "post": 10,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 11,
+        "scratch": 9,
+        "output": 15,
+        "pre": 8,
+        "post": 14,
+        "children": [],
+        "leaf_work": 59
+      },
+      {
+        "id": 12,
+        "scratch": 22,
+        "output": 9,
+        "pre": 11,
+        "post": 14,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 13,
+        "scratch": 30,
+        "output": 20,
+        "pre": 5,
+        "post": 4,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 14,
+        "scratch": 19,
+        "output": 16,
+        "pre": 4,
+        "post": 8,
+        "children": [],
+        "leaf_work": 63
+      }
+    ]
+  },
+  {
+    "seed": 51,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 31,
+        "output": 18,
+        "pre": 16,
+        "post": 9,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 27,
+        "output": 11,
+        "pre": 3,
+        "post": 13,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 20,
+        "output": 19,
+        "pre": 6,
+        "post": 12,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 12,
+        "output": 7,
+        "pre": 7,
+        "post": 14,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 4,
+        "output": 11,
+        "pre": 4,
+        "post": 12,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 16,
+        "output": 6,
+        "pre": 15,
+        "post": 14,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 29,
+        "output": 6,
+        "pre": 16,
+        "post": 1,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 10,
+        "output": 13,
+        "pre": 4,
+        "post": 13,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 8,
+        "scratch": 4,
+        "output": 14,
+        "pre": 14,
+        "post": 13,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 9,
+        "scratch": 20,
+        "output": 19,
+        "pre": 1,
+        "post": 16,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 10,
+        "scratch": 13,
+        "output": 20,
+        "pre": 6,
+        "post": 1,
+        "children": [],
+        "leaf_work": 41
+      },
+      {
+        "id": 11,
+        "scratch": 29,
+        "output": 13,
+        "pre": 11,
+        "post": 15,
+        "children": [],
+        "leaf_work": 56
+      },
+      {
+        "id": 12,
+        "scratch": 10,
+        "output": 9,
+        "pre": 8,
+        "post": 5,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 13,
+        "scratch": 7,
+        "output": 18,
+        "pre": 9,
+        "post": 13,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 14,
+        "scratch": 10,
+        "output": 20,
+        "pre": 12,
+        "post": 15,
+        "children": [],
+        "leaf_work": 45
+      }
+    ]
+  },
+  {
+    "seed": 52,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 24,
+        "output": 17,
+        "pre": 4,
+        "post": 4,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 31,
+        "output": 10,
+        "pre": 5,
+        "post": 6,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 23,
+        "output": 11,
+        "pre": 13,
+        "post": 1,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 9,
+        "output": 24,
+        "pre": 8,
+        "post": 15,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 17,
+        "output": 7,
+        "pre": 16,
+        "post": 8,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 31,
+        "output": 12,
+        "pre": 4,
+        "post": 1,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 24,
+        "output": 15,
+        "pre": 4,
+        "post": 14,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 9,
+        "output": 5,
+        "pre": 15,
+        "post": 9,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 8,
+        "scratch": 23,
+        "output": 15,
+        "pre": 14,
+        "post": 10,
+        "children": [],
+        "leaf_work": 13
+      },
+      {
+        "id": 9,
+        "scratch": 1,
+        "output": 5,
+        "pre": 12,
+        "post": 10,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 10,
+        "scratch": 3,
+        "output": 6,
+        "pre": 10,
+        "post": 13,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 11,
+        "scratch": 10,
+        "output": 24,
+        "pre": 9,
+        "post": 12,
+        "children": [],
+        "leaf_work": 3
+      },
+      {
+        "id": 12,
+        "scratch": 15,
+        "output": 24,
+        "pre": 9,
+        "post": 12,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 11,
+        "pre": 15,
+        "post": 5,
+        "children": [],
+        "leaf_work": 47
+      },
+      {
+        "id": 14,
+        "scratch": 26,
+        "output": 8,
+        "pre": 14,
+        "post": 7,
+        "children": [],
+        "leaf_work": 53
+      }
+    ]
+  },
+  {
+    "seed": 53,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 7,
+        "output": 3,
+        "pre": 8,
+        "post": 6,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 29,
+        "output": 17,
+        "pre": 1,
+        "post": 14,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 23,
+        "output": 22,
+        "pre": 12,
+        "post": 13,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 10,
+        "output": 1,
+        "pre": 9,
+        "post": 16,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 23,
+        "output": 2,
+        "pre": 6,
+        "post": 14,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 28,
+        "output": 13,
+        "pre": 13,
+        "post": 16,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 30,
+        "output": 3,
+        "pre": 3,
+        "post": 4,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 32,
+        "output": 21,
+        "pre": 12,
+        "post": 7,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 8,
+        "scratch": 17,
+        "output": 22,
+        "pre": 4,
+        "post": 3,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 9,
+        "scratch": 26,
+        "output": 13,
+        "pre": 6,
+        "post": 13,
+        "children": [],
+        "leaf_work": 58
+      },
+      {
+        "id": 10,
+        "scratch": 6,
+        "output": 15,
+        "pre": 13,
+        "post": 4,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 11,
+        "scratch": 6,
+        "output": 6,
+        "pre": 10,
+        "post": 16,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 12,
+        "scratch": 3,
+        "output": 1,
+        "pre": 15,
+        "post": 13,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 13,
+        "scratch": 7,
+        "output": 4,
+        "pre": 4,
+        "post": 1,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 14,
+        "scratch": 21,
+        "output": 21,
+        "pre": 16,
+        "post": 11,
+        "children": [],
+        "leaf_work": 16
+      }
+    ]
+  },
+  {
+    "seed": 54,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 10,
+        "output": 5,
+        "pre": 15,
+        "post": 4,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 32,
+        "output": 2,
+        "pre": 1,
+        "post": 11,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 30,
+        "output": 4,
+        "pre": 5,
+        "post": 3,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 12,
+        "output": 16,
+        "pre": 10,
+        "post": 7,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 26,
+        "output": 4,
+        "pre": 13,
+        "post": 1,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 26,
+        "output": 22,
+        "pre": 8,
+        "post": 10,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 11,
+        "output": 19,
+        "pre": 14,
+        "post": 9,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 10,
+        "output": 11,
+        "pre": 6,
+        "post": 1,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 8,
+        "scratch": 23,
+        "output": 19,
+        "pre": 12,
+        "post": 16,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 9,
+        "scratch": 29,
+        "output": 20,
+        "pre": 12,
+        "post": 12,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 10,
+        "scratch": 6,
+        "output": 17,
+        "pre": 13,
+        "post": 7,
+        "children": [],
+        "leaf_work": 11
+      },
+      {
+        "id": 11,
+        "scratch": 26,
+        "output": 22,
+        "pre": 9,
+        "post": 15,
+        "children": [],
+        "leaf_work": 44
+      },
+      {
+        "id": 12,
+        "scratch": 6,
+        "output": 18,
+        "pre": 15,
+        "post": 5,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 13,
+        "scratch": 1,
+        "output": 4,
+        "pre": 15,
+        "post": 1,
+        "children": [],
+        "leaf_work": 7
+      },
+      {
+        "id": 14,
+        "scratch": 1,
+        "output": 11,
+        "pre": 16,
+        "post": 16,
+        "children": [],
+        "leaf_work": 42
+      }
+    ]
+  },
+  {
+    "seed": 55,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 31,
+        "output": 23,
+        "pre": 2,
+        "post": 16,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 20,
+        "output": 2,
+        "pre": 14,
+        "post": 7,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 8,
+        "output": 19,
+        "pre": 16,
+        "post": 16,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 12,
+        "output": 7,
+        "pre": 7,
+        "post": 1,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 31,
+        "output": 1,
+        "pre": 12,
+        "post": 12,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 11,
+        "output": 1,
+        "pre": 1,
+        "post": 1,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 29,
+        "output": 8,
+        "pre": 6,
+        "post": 8,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 31,
+        "output": 21,
+        "pre": 12,
+        "post": 8,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 8,
+        "scratch": 9,
+        "output": 22,
+        "pre": 14,
+        "post": 7,
+        "children": [],
+        "leaf_work": 33
+      },
+      {
+        "id": 9,
+        "scratch": 24,
+        "output": 4,
+        "pre": 9,
+        "post": 9,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 1,
+        "pre": 2,
+        "post": 1,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 11,
+        "scratch": 21,
+        "output": 11,
+        "pre": 1,
+        "post": 15,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 12,
+        "scratch": 16,
+        "output": 15,
+        "pre": 4,
+        "post": 3,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 13,
+        "scratch": 30,
+        "output": 1,
+        "pre": 14,
+        "post": 16,
+        "children": [],
+        "leaf_work": 20
+      },
+      {
+        "id": 14,
+        "scratch": 28,
+        "output": 24,
+        "pre": 14,
+        "post": 4,
+        "children": [],
+        "leaf_work": 44
+      }
+    ]
+  },
+  {
+    "seed": 56,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 26,
+        "output": 1,
+        "pre": 6,
+        "post": 5,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 27,
+        "output": 16,
+        "pre": 13,
+        "post": 10,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 30,
+        "output": 2,
+        "pre": 8,
+        "post": 10,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 17,
+        "output": 12,
+        "pre": 12,
+        "post": 14,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 8,
+        "output": 17,
+        "pre": 11,
+        "post": 9,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 5,
+        "output": 1,
+        "pre": 5,
+        "post": 5,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 24,
+        "output": 23,
+        "pre": 15,
+        "post": 8,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 31,
+        "output": 15,
+        "pre": 4,
+        "post": 5,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 8,
+        "scratch": 17,
+        "output": 11,
+        "pre": 14,
+        "post": 2,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 9,
+        "scratch": 23,
+        "output": 6,
+        "pre": 13,
+        "post": 12,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 13,
+        "pre": 10,
+        "post": 14,
+        "children": [],
+        "leaf_work": 12
+      },
+      {
+        "id": 11,
+        "scratch": 12,
+        "output": 18,
+        "pre": 16,
+        "post": 3,
+        "children": [],
+        "leaf_work": 49
+      },
+      {
+        "id": 12,
+        "scratch": 9,
+        "output": 19,
+        "pre": 1,
+        "post": 12,
+        "children": [],
+        "leaf_work": 43
+      },
+      {
+        "id": 13,
+        "scratch": 8,
+        "output": 15,
+        "pre": 4,
+        "post": 7,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 14,
+        "scratch": 26,
+        "output": 21,
+        "pre": 15,
+        "post": 9,
+        "children": [],
+        "leaf_work": 20
+      }
+    ]
+  },
+  {
+    "seed": 57,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 31,
+        "output": 15,
+        "pre": 9,
+        "post": 1,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 26,
+        "output": 7,
+        "pre": 5,
+        "post": 3,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 27,
+        "output": 24,
+        "pre": 15,
+        "post": 1,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 2,
+        "output": 7,
+        "pre": 8,
+        "post": 5,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 18,
+        "output": 14,
+        "pre": 2,
+        "post": 10,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 30,
+        "output": 13,
+        "pre": 15,
+        "post": 5,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 29,
+        "output": 14,
+        "pre": 16,
+        "post": 15,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 14,
+        "output": 18,
+        "pre": 6,
+        "post": 14,
+        "children": [],
+        "leaf_work": 23
+      },
+      {
+        "id": 8,
+        "scratch": 10,
+        "output": 12,
+        "pre": 2,
+        "post": 14,
+        "children": [],
+        "leaf_work": 38
+      },
+      {
+        "id": 9,
+        "scratch": 1,
+        "output": 7,
+        "pre": 13,
+        "post": 4,
+        "children": [],
+        "leaf_work": 45
+      },
+      {
+        "id": 10,
+        "scratch": 26,
+        "output": 22,
+        "pre": 7,
+        "post": 13,
+        "children": [],
+        "leaf_work": 10
+      },
+      {
+        "id": 11,
+        "scratch": 18,
+        "output": 3,
+        "pre": 1,
+        "post": 9,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 12,
+        "scratch": 31,
+        "output": 21,
+        "pre": 13,
+        "post": 11,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 13,
+        "scratch": 22,
+        "output": 8,
+        "pre": 7,
+        "post": 2,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 14,
+        "scratch": 24,
+        "output": 3,
+        "pre": 12,
+        "post": 12,
+        "children": [],
+        "leaf_work": 41
+      }
+    ]
+  },
+  {
+    "seed": 58,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 4,
+        "output": 2,
+        "pre": 15,
+        "post": 7,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 4,
+        "output": 9,
+        "pre": 11,
+        "post": 12,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 26,
+        "output": 2,
+        "pre": 16,
+        "post": 13,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 16,
+        "output": 16,
+        "pre": 9,
+        "post": 14,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 4,
+        "output": 24,
+        "pre": 4,
+        "post": 5,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 6,
+        "output": 5,
+        "pre": 4,
+        "post": 13,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 6,
+        "output": 11,
+        "pre": 12,
+        "post": 1,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 16,
+        "output": 11,
+        "pre": 3,
+        "post": 3,
+        "children": [],
+        "leaf_work": 62
+      },
+      {
+        "id": 8,
+        "scratch": 16,
+        "output": 5,
+        "pre": 14,
+        "post": 13,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 9,
+        "scratch": 31,
+        "output": 13,
+        "pre": 14,
+        "post": 10,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 10,
+        "scratch": 3,
+        "output": 16,
+        "pre": 9,
+        "post": 15,
+        "children": [],
+        "leaf_work": 2
+      },
+      {
+        "id": 11,
+        "scratch": 21,
+        "output": 6,
+        "pre": 2,
+        "post": 10,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 12,
+        "scratch": 32,
+        "output": 15,
+        "pre": 15,
+        "post": 13,
+        "children": [],
+        "leaf_work": 22
+      },
+      {
+        "id": 13,
+        "scratch": 31,
+        "output": 16,
+        "pre": 4,
+        "post": 5,
+        "children": [],
+        "leaf_work": 7
+      },
+      {
+        "id": 14,
+        "scratch": 5,
+        "output": 23,
+        "pre": 4,
+        "post": 16,
+        "children": [],
+        "leaf_work": 24
+      }
+    ]
+  },
+  {
+    "seed": 59,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 28,
+        "output": 21,
+        "pre": 7,
+        "post": 1,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 27,
+        "output": 6,
+        "pre": 5,
+        "post": 5,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 20,
+        "output": 3,
+        "pre": 7,
+        "post": 1,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 29,
+        "output": 12,
+        "pre": 15,
+        "post": 2,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 13,
+        "output": 10,
+        "pre": 12,
+        "post": 5,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 27,
+        "output": 10,
+        "pre": 5,
+        "post": 10,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 7,
+        "output": 17,
+        "pre": 7,
+        "post": 2,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 17,
+        "output": 21,
+        "pre": 1,
+        "post": 7,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 8,
+        "scratch": 29,
+        "output": 11,
+        "pre": 3,
+        "post": 1,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 9,
+        "scratch": 3,
+        "output": 17,
+        "pre": 3,
+        "post": 8,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 10,
+        "scratch": 14,
+        "output": 11,
+        "pre": 13,
+        "post": 15,
+        "children": [],
+        "leaf_work": 54
+      },
+      {
+        "id": 11,
+        "scratch": 22,
+        "output": 4,
+        "pre": 7,
+        "post": 5,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 12,
+        "scratch": 17,
+        "output": 19,
+        "pre": 16,
+        "post": 3,
+        "children": [],
+        "leaf_work": 42
+      },
+      {
+        "id": 13,
+        "scratch": 24,
+        "output": 16,
+        "pre": 15,
+        "post": 8,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 14,
+        "scratch": 11,
+        "output": 17,
+        "pre": 2,
+        "post": 10,
+        "children": [],
+        "leaf_work": 41
+      }
+    ]
+  },
+  {
+    "seed": 60,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 14,
+        "output": 3,
+        "pre": 7,
+        "post": 15,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 30,
+        "output": 23,
+        "pre": 6,
+        "post": 4,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 6,
+        "output": 13,
+        "pre": 12,
+        "post": 9,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 23,
+        "output": 19,
+        "pre": 14,
+        "post": 3,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 8,
+        "output": 9,
+        "pre": 11,
+        "post": 1,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 7,
+        "output": 22,
+        "pre": 3,
+        "post": 14,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 21,
+        "output": 19,
+        "pre": 4,
+        "post": 7,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 2,
+        "output": 5,
+        "pre": 9,
+        "post": 4,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 8,
+        "scratch": 15,
+        "output": 17,
+        "pre": 5,
+        "post": 3,
+        "children": [],
+        "leaf_work": 60
+      },
+      {
+        "id": 9,
+        "scratch": 23,
+        "output": 7,
+        "pre": 7,
+        "post": 16,
+        "children": [],
+        "leaf_work": 21
+      },
+      {
+        "id": 10,
+        "scratch": 24,
+        "output": 14,
+        "pre": 11,
+        "post": 16,
+        "children": [],
+        "leaf_work": 27
+      },
+      {
+        "id": 11,
+        "scratch": 14,
+        "output": 1,
+        "pre": 12,
+        "post": 12,
+        "children": [],
+        "leaf_work": 28
+      },
+      {
+        "id": 12,
+        "scratch": 29,
+        "output": 16,
+        "pre": 3,
+        "post": 4,
+        "children": [],
+        "leaf_work": 18
+      },
+      {
+        "id": 13,
+        "scratch": 28,
+        "output": 11,
+        "pre": 14,
+        "post": 5,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 14,
+        "scratch": 11,
+        "output": 7,
+        "pre": 15,
+        "post": 7,
+        "children": [],
+        "leaf_work": 10
+      }
+    ]
+  },
+  {
+    "seed": 61,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 5,
+        "output": 15,
+        "pre": 13,
+        "post": 15,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 30,
+        "output": 8,
+        "pre": 11,
+        "post": 3,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 30,
+        "output": 18,
+        "pre": 12,
+        "post": 16,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 8,
+        "output": 22,
+        "pre": 8,
+        "post": 8,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 16,
+        "output": 16,
+        "pre": 15,
+        "post": 3,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 29,
+        "output": 19,
+        "pre": 16,
+        "post": 16,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 28,
+        "output": 8,
+        "pre": 11,
+        "post": 4,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 7,
+        "output": 6,
+        "pre": 1,
+        "post": 5,
+        "children": [],
+        "leaf_work": 36
+      },
+      {
+        "id": 8,
+        "scratch": 27,
+        "output": 10,
+        "pre": 13,
+        "post": 8,
+        "children": [],
+        "leaf_work": 1
+      },
+      {
+        "id": 9,
+        "scratch": 29,
+        "output": 16,
+        "pre": 11,
+        "post": 5,
+        "children": [],
+        "leaf_work": 50
+      },
+      {
+        "id": 10,
+        "scratch": 10,
+        "output": 16,
+        "pre": 16,
+        "post": 13,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 11,
+        "scratch": 32,
+        "output": 13,
+        "pre": 1,
+        "post": 5,
+        "children": [],
+        "leaf_work": 64
+      },
+      {
+        "id": 12,
+        "scratch": 13,
+        "output": 5,
+        "pre": 5,
+        "post": 16,
+        "children": [],
+        "leaf_work": 4
+      },
+      {
+        "id": 13,
+        "scratch": 13,
+        "output": 21,
+        "pre": 8,
+        "post": 12,
+        "children": [],
+        "leaf_work": 27
+      },
+      {
+        "id": 14,
+        "scratch": 5,
+        "output": 14,
+        "pre": 10,
+        "post": 14,
+        "children": [],
+        "leaf_work": 4
+      }
+    ]
+  },
+  {
+    "seed": 62,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 32,
+        "output": 1,
+        "pre": 9,
+        "post": 10,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 24,
+        "output": 11,
+        "pre": 6,
+        "post": 2,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 3,
+        "output": 2,
+        "pre": 1,
+        "post": 13,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 2,
+        "output": 16,
+        "pre": 12,
+        "post": 11,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 9,
+        "output": 18,
+        "pre": 14,
+        "post": 8,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 32,
+        "output": 11,
+        "pre": 1,
+        "post": 4,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 31,
+        "output": 21,
+        "pre": 16,
+        "post": 1,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 18,
+        "output": 23,
+        "pre": 11,
+        "post": 7,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 8,
+        "scratch": 14,
+        "output": 6,
+        "pre": 3,
+        "post": 14,
+        "children": [],
+        "leaf_work": 46
+      },
+      {
+        "id": 9,
+        "scratch": 9,
+        "output": 1,
+        "pre": 1,
+        "post": 10,
+        "children": [],
+        "leaf_work": 16
+      },
+      {
+        "id": 10,
+        "scratch": 15,
+        "output": 11,
+        "pre": 4,
+        "post": 2,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 11,
+        "scratch": 13,
+        "output": 14,
+        "pre": 16,
+        "post": 13,
+        "children": [],
+        "leaf_work": 15
+      },
+      {
+        "id": 12,
+        "scratch": 1,
+        "output": 13,
+        "pre": 16,
+        "post": 10,
+        "children": [],
+        "leaf_work": 63
+      },
+      {
+        "id": 13,
+        "scratch": 16,
+        "output": 16,
+        "pre": 14,
+        "post": 7,
+        "children": [],
+        "leaf_work": 31
+      },
+      {
+        "id": 14,
+        "scratch": 3,
+        "output": 13,
+        "pre": 4,
+        "post": 2,
+        "children": [],
+        "leaf_work": 47
+      }
+    ]
+  },
+  {
+    "seed": 63,
+    "shape": "left-heavy",
+    "nodes": [
+      {
+        "id": 0,
+        "scratch": 10,
+        "output": 10,
+        "pre": 5,
+        "post": 5,
+        "children": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": 1,
+        "scratch": 13,
+        "output": 16,
+        "pre": 6,
+        "post": 4,
+        "children": [
+          2,
+          13
+        ]
+      },
+      {
+        "id": 2,
+        "scratch": 20,
+        "output": 15,
+        "pre": 3,
+        "post": 2,
+        "children": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "scratch": 19,
+        "output": 13,
+        "pre": 8,
+        "post": 2,
+        "children": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 4,
+        "scratch": 17,
+        "output": 13,
+        "pre": 7,
+        "post": 8,
+        "children": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": 5,
+        "scratch": 11,
+        "output": 16,
+        "pre": 4,
+        "post": 8,
+        "children": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": 6,
+        "scratch": 11,
+        "output": 18,
+        "pre": 14,
+        "post": 16,
+        "children": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 7,
+        "scratch": 18,
+        "output": 23,
+        "pre": 3,
+        "post": 7,
+        "children": [],
+        "leaf_work": 17
+      },
+      {
+        "id": 8,
+        "scratch": 6,
+        "output": 4,
+        "pre": 8,
+        "post": 3,
+        "children": [],
+        "leaf_work": 48
+      },
+      {
+        "id": 9,
+        "scratch": 31,
+        "output": 10,
+        "pre": 6,
+        "post": 5,
+        "children": [],
+        "leaf_work": 34
+      },
+      {
+        "id": 10,
+        "scratch": 30,
+        "output": 9,
+        "pre": 3,
+        "post": 10,
+        "children": [],
+        "leaf_work": 30
+      },
+      {
+        "id": 11,
+        "scratch": 21,
+        "output": 21,
+        "pre": 14,
+        "post": 9,
+        "children": [],
+        "leaf_work": 52
+      },
+      {
+        "id": 12,
+        "scratch": 27,
+        "output": 24,
+        "pre": 14,
+        "post": 11,
+        "children": [],
+        "leaf_work": 35
+      },
+      {
+        "id": 13,
+        "scratch": 14,
+        "output": 3,
+        "pre": 7,
+        "post": 14,
+        "children": [],
+        "leaf_work": 55
+      },
+      {
+        "id": 14,
+        "scratch": 22,
+        "output": 20,
+        "pre": 7,
+        "post": 9,
+        "children": [],
+        "leaf_work": 14
+      }
+    ]
+  }
+]

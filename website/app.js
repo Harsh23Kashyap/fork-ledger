@@ -83,8 +83,24 @@ function filter() {
     $("tree").replaceChildren();
     $("events").replaceChildren();
     row = null;
-    for (const id of ["override", "reset", "reveal", "save", "clear", "export", "note"]) $(id).disabled = true;
-    for (const id of ["case-note", "node-info", "custom", "witness-note", "feedback"]) $(id).textContent = "";
+    for (const id of [
+      "override",
+      "reset",
+      "reveal",
+      "save",
+      "clear",
+      "export",
+      "note",
+    ])
+      $(id).disabled = true;
+    for (const id of [
+      "case-note",
+      "node-info",
+      "custom",
+      "witness-note",
+      "feedback",
+    ])
+      $(id).textContent = "";
     $("note").value = "";
   }
 }
@@ -97,7 +113,8 @@ function select() {
   node = 0;
   custom = false;
   plan = { ...row[arm].plan };
-  for (const id of ["reset", "reveal", "save", "clear", "export", "note"]) $(id).disabled = false;
+  for (const id of ["reset", "reveal", "save", "clear", "export", "note"])
+    $(id).disabled = false;
   feedback("");
   try {
     $("note").value =

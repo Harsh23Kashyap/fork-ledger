@@ -7,3 +7,9 @@ Found and fixed an empty-search bug: previous case actions remained enabled. Fre
 Node projection checker independently checks576 application plan calculations and event-prefix witnesses against saved outputs. Initial checker comparison syntax error retained in history and corrected before the pass. Scientific seal files were not edited.
 
 Pending: complete native case/arm sweep, note persistence after reload, clear, selected node keyboard, finite replay/stop, tablet, actual user-edited export, fetch failure/retry, automated accessibility audit, spoken reader, OS reduced-motion and 200% zoom, formal diagram contrast. No publication or performance-score claim yet.
+
+## Follow-up browser pass
+
+All192 saved case selections rendered their case notes. First72 explicit case/arm interactions (cases0–23 ×threearms) completed. An earlier attempt to sweep all576 timed out aroundcase36 and is retained as incomplete, not a full pass. Review note persisted through reload onseed63/budget.75; clear worked. Actual edited export fork-ledger-63-0.75.json has user_edited=true, rootP override, witness=null and the literal persisted note. Node0 keyboard Enter activation and restore worked. Reveal thenStop returns to enabledReveal/disabledStop.
+
+Expanded axe audit initially found nested-interactive on the SVG and scrollable-region-focusable on the event ledger. Repaired SVG role to group and ledger to named focusable region. The first iframe reload retained cached old markup; that run was not counted as a repair pass. Fresh query document confirms group/0 attributes. Both repaired light and dark audits: zero violations,44passes, aria-prohibited-attr1manualnode and color-contrast50manualnodes remain incomplete. This is not a spoken-screen-reader certification.

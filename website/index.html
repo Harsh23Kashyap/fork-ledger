@@ -128,7 +128,7 @@
                 <svg
                   id="tree"
                   viewBox="0 0 750 400"
-                  role="img"
+                  role="group"
                   aria-label="Selected computation tree"
                 ></svg>
               </div>
@@ -147,7 +147,13 @@
               <p id="witness-note"></p>
               <button id="reveal">Reveal saved prefix</button
               ><button id="stop" disabled>Stop reveal</button>
-              <div id="events" class="events"></div>
+              <div
+                id="events"
+                class="events"
+                tabindex="0"
+                role="region"
+                aria-label="Allocation event ledger"
+              ></div>
             </div>
           </div>
           <div class="review">
